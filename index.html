@@ -130,7 +130,7 @@ const DATA = {
 
   // ---------- GIẢI THƯỞNG ----------
   // Thêm giải mới: copy 1 dòng { ... } rồi sửa. "featured: true" = giải được gắn nhãn Highlight.
-  // photos: ["images/award-1.jpg", ...] ảnh giấy khen / lễ trao giải. video: link YouTube (nếu có).
+  // photos: ["award-1.jpg", ...] ảnh giấy khen / lễ trao giải. video: link YouTube (nếu có).
   awards: [
     { title: "Spirit Award", org: "Navigos Group", year: "Q2/2025", note: "Given to a single employee each quarter, chosen from across Navigos Group nationwide, for the spirit they bring to work and to the people around them.", featured: true, photos: [], video: "" },
     { title: "4th Prize, Logistics Competition", org: "Faculty of Economics, UEF", year: "2019", photos: [], video: "" },
@@ -214,11 +214,11 @@ const DATA = {
       org: "Navigos Group", period: "2023 · 2025 · 2026", tag: "Research Project Lead",
       hook: "A national salary report built with leaders from 16+ industries, then picked up by 300+ media outlets.",
       highlight: { value: 300, suffix: "+", label: "media outlets featured the report" },
-      image: "images/tg-cover.jpg", imageAlt: "Talent Guide 2026 report cover",
+      image: "tg-cover.jpg", imageAlt: "Talent Guide 2026 report cover",
       gallery: [
-        { src: "images/tg-spread.jpg", alt: "Overview of the 169 pages of Talent Guide 2026", caption: "Inside spread" },
-        { src: "images/tg-press.jpg", alt: "Dan Tri article citing the Talent Guide 2025", caption: "In the press" },
-        { src: "images/tg-cover.jpg", alt: "Talent Guide 2026 report cover", caption: "Report cover" }
+        { src: "tg-spread.jpg", alt: "Overview of the 169 pages of Talent Guide 2026", caption: "Inside spread" },
+        { src: "tg-press.jpg", alt: "Dan Tri article citing the Talent Guide 2025", caption: "In the press" },
+        { src: "tg-cover.jpg", alt: "Talent Guide 2026 report cover", caption: "Report cover" }
       ],
       context: "The Talent Guide is Navigos Group’s yearly salary and labour market report, used by employers and the media as a reference on Vietnam’s labour market. [CẦN BỔ SUNG: the question each edition set out to answer]",
       role: "Project lead: owned the report outline and timeline, and coordinated BI, Sales, consultants and industry leaders from start to launch; supervised executives and interns; designed visual assets.",
@@ -249,9 +249,9 @@ const DATA = {
       highlight: { value: 228, prefix: "+", suffix: "%", label: "engagement growth" },
       image: "", imageAlt: "Selected Navigos Search social posts",
       gallery: [
-        { src: "images/social-linkedin.jpg", alt: "Navigos Search LinkedIn post on FDI growth and skills", caption: "LinkedIn post" },
-        { src: "images/social-facebook.jpg", alt: "Navigos Search Facebook carousel on FDI growth", caption: "Facebook post" },
-        { src: "images/social-plan.jpg", alt: "Monthly social content roadmap", caption: "Monthly plan" }
+        { src: "social-linkedin.jpg", alt: "Navigos Search LinkedIn post on FDI growth and skills", caption: "LinkedIn post" },
+        { src: "social-facebook.jpg", alt: "Navigos Search Facebook carousel on FDI growth", caption: "Facebook post" },
+        { src: "social-plan.jpg", alt: "Monthly social content roadmap", caption: "Monthly plan" }
       ],
       context: "[CẦN BỔ SUNG: starting point — audience, goals, budget situation]",
       role: "Led content planning, visual direction, stakeholder communications and team execution.",
@@ -269,9 +269,9 @@ const DATA = {
       chart: { title: "Growth over the period", unit: "%", items: [{ label: "Page likes", value: 125 }, { label: "Engagement", value: 228 }] },
       // posts: bài đăng tiêu biểu (ảnh chụp bài + link bài gốc). Nên 6–12 bài.
       posts: [
-        { src: "images/social-linkedin.jpg", caption: "LinkedIn · Is your skillset aligned with FDI growth in Vietnam?", link: "" },
-        { src: "images/social-facebook.jpg", caption: "Facebook carousel · FDI growth and rising talent demand (Jun 2025)", link: "" },
-        { src: "images/social-plan.jpg", caption: "Monthly content roadmap (November)", link: "" }
+        { src: "social-linkedin.jpg", caption: "LinkedIn · Is your skillset aligned with FDI growth in Vietnam?", link: "" },
+        { src: "social-facebook.jpg", caption: "Facebook carousel · FDI growth and rising talent demand (Jun 2025)", link: "" },
+        { src: "social-plan.jpg", caption: "Monthly content roadmap (November)", link: "" }
       ],
       lessons: "[CẦN BỔ SUNG]",
       links: [{ label: "[CẦN BỔ SUNG: link to page / sample posts]", url: "" }]
@@ -281,18 +281,18 @@ const DATA = {
       title: "Workshops, Webinars & Loyalty Events",
       // events: từng sự kiện. format: "Offline" hoặc "Online". photos: nhiều ảnh (bấm thẻ để xem cả album). video: link YouTube.
       events: [
-        { name: "TECHAT 2023 · Ep. 4: End2End Data Science", date: "May 2023", format: "Online", place: "Zoom webinar", role: "[CẦN BỔ SUNG: your role]", tasks: "[CẦN BỔ SUNG: what you did]", photos: [{ src: "images/ev-webinar.jpg", caption: "TECHAT 2023 key visual" }], video: "" },
-        { name: "Effective Communication with DISC", date: "[CẦN BỔ SUNG]", format: "Offline", place: "Ho Chi Minh City", role: "[CẦN BỔ SUNG]", tasks: "[CẦN BỔ SUNG]", photos: [{ src: "images/ev-workshop.jpg", caption: "Workshop and training participants" }], video: "" },
-        { name: "Appreciation Night", date: "[CẦN BỔ SUNG]", format: "Offline", place: "Ho Chi Minh City", role: "[CẦN BỔ SUNG]", tasks: "[CẦN BỔ SUNG]", photos: [{ src: "images/ev-loyalty.jpg", caption: "Customer appreciation night" }], video: "" }
+        { name: "TECHAT 2023 · Ep. 4: End2End Data Science", date: "May 2023", format: "Online", place: "Zoom webinar", role: "[CẦN BỔ SUNG: your role]", tasks: "[CẦN BỔ SUNG: what you did]", photos: [{ src: "ev-webinar.jpg", caption: "TECHAT 2023 key visual" }], video: "" },
+        { name: "Effective Communication with DISC", date: "[CẦN BỔ SUNG]", format: "Offline", place: "Ho Chi Minh City", role: "[CẦN BỔ SUNG]", tasks: "[CẦN BỔ SUNG]", photos: [{ src: "ev-workshop.jpg", caption: "Workshop and training participants" }], video: "" },
+        { name: "Appreciation Night", date: "[CẦN BỔ SUNG]", format: "Offline", place: "Ho Chi Minh City", role: "[CẦN BỔ SUNG]", tasks: "[CẦN BỔ SUNG]", photos: [{ src: "ev-loyalty.jpg", caption: "Customer appreciation night" }], video: "" }
       ],
       org: "Navigos Search · FBNC Vietnam · Student Clubs", period: "2016 – 2026", tag: "Events & Programmes",
       hook: "Workshops, training, webinars and loyalty nights, from the first action plan to the last guest out the door.",
       highlight: { value: 100, suffix: "%", label: "client & participant satisfaction at Navigos Search" },
       image: "", imageAlt: "Photos from Navigos Search client events",
       gallery: [
-        { src: "images/ev-workshop.jpg", alt: "Workshop and training participants with certificates", caption: "Workshop / Training" },
-        { src: "images/ev-webinar.jpg", alt: "TECHAT 2023 webinar key visual", caption: "Webinar" },
-        { src: "images/ev-loyalty.jpg", alt: "Navigos Search Appreciation Night group photo", caption: "Loyalty Event" }
+        { src: "ev-workshop.jpg", alt: "Workshop and training participants with certificates", caption: "Workshop / Training" },
+        { src: "ev-webinar.jpg", alt: "TECHAT 2023 webinar key visual", caption: "Webinar" },
+        { src: "ev-loyalty.jpg", alt: "Navigos Search Appreciation Night group photo", caption: "Loyalty Event" }
       ],
       context: "[CẦN BỔ SUNG: event goals and audience]",
       role: "Planned and ran client and in-house events end to end, at Navigos Search, at FBNC Vietnam (12+ events) and in Student Clubs.",
@@ -325,9 +325,9 @@ const DATA = {
       highlight: { value: 100, suffix: "+", label: "articles across PR, SEO content and press releases" },
       image: "", imageAlt: "Selected writing samples",
       gallery: [
-        { src: "images/writing-seo.jpg", alt: "SEO product article for Lam Thao Cosmetics", caption: "SEO content" },
-        { src: "images/writing-entertainment.jpg", alt: "Entertainment article on Viet Giai Tri, November 2019", caption: "Entertainment PR" },
-        { src: "images/tg-press.jpg", alt: "Dan Tri article citing the Talent Guide", caption: "Report press release in Dan Tri" }
+        { src: "writing-seo.jpg", alt: "SEO product article for Lam Thao Cosmetics", caption: "SEO content" },
+        { src: "writing-entertainment.jpg", alt: "Entertainment article on Viet Giai Tri, November 2019", caption: "Entertainment PR" },
+        { src: "tg-press.jpg", alt: "Dan Tri article citing the Talent Guide", caption: "Report press release in Dan Tri" }
       ],
       context: "Different clients, one craft: entertainment news for film launches, search-friendly product content for a cosmetics brand, partnership articles for media clients, and press releases for events and reports.",
       role: "Writer and editor across roles: PR & Marketing Intern at IMC Group, SEO writer for Lam Thao Cosmetics [CẦN BỔ SUNG: role & year], Account Executive at FBNC Vietnam, Marketing Supervisor at Navigos Search.",
@@ -356,10 +356,10 @@ const DATA = {
       image: "", imageAlt: "Selected design work",
       // designs: sản phẩm thiết kế. category dùng để lọc (có thể thêm loại khác).
       designs: [
-        { src: "images/design-report.jpg", caption: "Labour market report, first half of 2024", category: "Report" },
-        { src: "images/design-tet.jpg", caption: "Year of the Snake greeting cards, 2025", category: "Social & internal print" },
-        { src: "images/design-social.jpg", caption: "Talent Guide 2026 social post", category: "Social & internal print" },
-        { src: "images/design-event.jpg", caption: "Invitation for Navigos Search North’s 20th anniversary", category: "Event" }
+        { src: "design-report.jpg", caption: "Labour market report, first half of 2024", category: "Report" },
+        { src: "design-tet.jpg", caption: "Year of the Snake greeting cards, 2025", category: "Social & internal print" },
+        { src: "design-social.jpg", caption: "Talent Guide 2026 social post", category: "Social & internal print" },
+        { src: "design-event.jpg", caption: "Invitation for Navigos Search North’s 20th anniversary", category: "Event" }
       ],
       context: "Design started as a side skill at university, with freelance PowerPoint work, and became part of how I run campaigns: when a project needs visuals fast and on a small budget, I make them.",
       role: "Designer for my own projects and for colleagues: slide decks, social and internal print, event design sets, basic videos and web layout.",
@@ -678,6 +678,10 @@ h1,h2,h3,h4,.title,.card h3{text-wrap:balance}
 .fmt li{text-align:center;white-space:nowrap;padding:9px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--hair);font-size:15px;font-weight:500}
 .fmt li:nth-child(3n+2){background:var(--sun-1);border-color:#BFE6D5}.fmt li:nth-child(3n){background:var(--blue-1);border-color:#D3E3FB}
 .d-hero .fmt{align-self:end}
+.card .fmt{margin-top:4px;gap:6px;max-width:400px}
+.card .fmt li{padding:6px 8px;font-size:13px}
+.card .card-text{gap:12px;min-height:0}
+.is-stacked .card .card-text{overflow:hidden}
 img[src*="design-"]{object-fit:contain !important;background:var(--paper)}
 img[src*="writing-"]{object-position:50% 0}
 .book-eyebrow{margin:0 0 14px}
@@ -841,7 +845,7 @@ img[src*="social-"]{object-position:50% 0}
 .d-sec.wide{grid-template-columns:1fr}
 /* Desktop: chế độ xếp chồng + ghim */
 .is-stacked .stage{height:100vh;display:flex;align-items:center;padding-top:var(--nav)}
-.is-stacked .stack{display:block;position:relative;width:100%;height:min(70vh,560px)}
+.is-stacked .stack{display:block;position:relative;width:100%;height:clamp(520px,72vh,580px)}
 .is-stacked .card{position:absolute;inset:0;top:calc(var(--i) * 14px);will-change:transform}
 .is-stacked .card-in{height:100%}
 .counter{position:absolute;right:0;top:calc(var(--nav) + 18px);font-size:14px;color:var(--muted);font-weight:500;display:none}
