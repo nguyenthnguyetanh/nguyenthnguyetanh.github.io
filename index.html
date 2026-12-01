@@ -38,8 +38,8 @@ const DATA = {
     photo: "sticker.webp",            // ảnh vest đã tách nền (bìa)
     photoAlt: "Nguyen Thi Nguyet Anh in a black blazer, smiling with a raised fist",
     photoPro: "portrait.jpg",          // ảnh vest gốc (dùng cho bản in / PDF)
-    photoAbout: "sticker2.webp",       // ảnh áo len đã tách nền, đặt trong khung vòm ở About
-    photoAboutAlt: "Portrait of Nguyen Thi Nguyet Anh in a black turtleneck"
+    photoAbout: "sticker3.webp",       // ảnh áo len đã tách nền, đặt trong khung vòm ở About
+    photoAboutAlt: "Nguyen Thi Nguyet Anh smiling in a playful blazer and denim crown"
   },
 
   experienceLead: "The chapters so far: four roles, one thread. Each one is about helping a brand tell its story well, from press articles and client events to a national salary report.",
@@ -700,6 +700,12 @@ img[src*="writing-"]{object-position:50% 0}
 .ri-list li>span:last-child{color:var(--muted);font-size:14.5px;line-height:1.45}
 @media (max-width:900px){.ri-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.ri-list{grid-template-columns:1fr}}
+@media (max-width:900px){
+  body::after{display:none}
+  .bridge{flex-wrap:wrap;gap:4px 8px;font-size:15px}
+  .bridge .bk{margin-right:0}
+  .nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in srgb,var(--cream) 96%,transparent)}
+}
 /* Lightbox */
 .lb{position:fixed;inset:0;z-index:300;background:rgba(14,24,40,.9);display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;padding:24px}
 .lb[hidden]{display:none}
@@ -1645,7 +1651,7 @@ if (G && FL) G.registerPlugin(FL);
 
 /* Smooth scrolling (Lenis) — tắt nếu giảm chuyển động */
 let lenis = null;
-if (motion && window.Lenis) {
+if (motion && window.Lenis && fine) {
   lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
   lenis.on("scroll", ST.update);
   G.ticker.add(t => lenis.raf(t * 1000));
@@ -1841,9 +1847,14 @@ if (motion) {
   $$(".clist").forEach(c => G.from($$("li", c), { y: 16, opacity: 0, duration: 0.6, ease: "power3.out", stagger: 0.04, scrollTrigger: { trigger: c, start: "top 88%", once: true } }));
 
   // Chuyển cảnh: dòng "cầu nối" cuối section trước lớn dần thành tiêu đề section sau
+  const bigScreen = innerWidth >= 900 && fine;
   $$(".bridge[data-to]").forEach(b => {
     const t = $(`#${b.dataset.to} .title`);
     if (!t) return;
+    if (!bigScreen) {                                      // Điện thoại/máy tính bảng: tiêu đề hiện dần, không bay
+      G.from(t, { y: 24, opacity: 0, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: t, start: "top 88%", once: true } });
+      return;
+    }
     const center = b.dataset.to === "contact";
     G.fromTo(t,
       { y: () => docTop(b) - docTop(t) - 4, scale: 0.34, opacity: 0.5, transformOrigin: center ? "50% 0" : "0 0" },
