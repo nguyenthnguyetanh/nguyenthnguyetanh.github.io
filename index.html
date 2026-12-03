@@ -226,19 +226,32 @@ const DATA = {
       ],
       context: "Talent Guide is Navigos Group’s annual salary and labour market report. Employers, job seekers and the media use it as a reference point on Vietnam’s labour market. Each edition set out to answer a different question:",
       // contextList: câu hỏi chính của từng ấn bản (hiện dạng danh sách dưới Context)
+      // infographic: true -> trang chi tiết hiện dạng infographic (ít chữ, dễ lướt)
+      infographic: true,
       contextList: [
-        { year: "2023", q: "After a year of workforce growth and shifting expectations, what were companies paying and offering, and what did candidates want from a job?", data: "Salary, bonus and welfare data across 23 industries." },
-        { year: "2025", q: "As hiring picked up unevenly, where was demand heading, why were people changing jobs, and which skills and roles would matter through 2030?", data: "3,400+ candidates, 500+ companies, salary tables for 16 industries in Ho Chi Minh City and Hanoi." },
-        { year: "2026", q: "With the labour market entering a new phase, what did workers expect from their careers, how were employers rethinking hiring, training and retention, and where did AI fit for both?", data: "1,600+ candidates, 250+ businesses, salary benchmarks for 15 industries." }
+        { year: "2023", qs: "What were companies paying, and what did candidates want?", q: "After a year of workforce growth and shifting expectations, what were companies paying and offering, and what did candidates want from a job?", data: "Salary, bonus and welfare data across 23 industries." },
+        { year: "2025", qs: "Where is demand heading, and why are people changing jobs?", q: "As hiring picked up unevenly, where was demand heading, why were people changing jobs, and which skills and roles would matter through 2030?", data: "3,400+ candidates, 500+ companies, salary tables for 16 industries in Ho Chi Minh City and Hanoi." },
+        { year: "2026", qs: "What do workers expect next, and where does AI fit?", q: "With the labour market entering a new phase, what did workers expect from their careers, how were employers rethinking hiring, training and retention, and where did AI fit for both?", data: "1,600+ candidates, 250+ businesses, salary benchmarks for 15 industries." }
       ],
       contextAfter: "Between editions, I also worked on the 1H2024 Labour Market Report, a mid-year check-in on the global and Vietnamese job markets with a closer look at three industries: IT and telecoms, electrical and electronics, and Chinese-invested manufacturing.",
       role: "Across three editions, my role grew from co-leading the report to leading it end to end. Along the way, I built the outline and timeline, coordinated BI, Sales, consultants and industry leaders, designed the key visual and report assets, and ran the social content for each launch. By the latest edition, I was also supervising one marketing executive and three interns.",
+      // roleViz: phần My role dạng hình
+      roleViz: {
+        from: "Co-lead", to: "End-to-end lead",
+        hats: [
+          { ic: "outline", t: "Outline & timeline" },
+          { ic: "team", t: "Cross-team coordination" },
+          { ic: "palette", t: "Key visual & report design" },
+          { ic: "mega", t: "Social content for launch" }
+        ],
+        team: { exec: 1, interns: 3, note: "Supervised in the latest edition" }
+      },
       roleShort: "Grew from co-lead to end-to-end lead across three editions: outline and timeline, cross-team coordination, key visual and launch content; supervised one executive and three interns.",
       approach: [
-        { t: "Outline", d: "Shaped the outline and research questions for each edition." },
-        { t: "Industry input", d: "Gathered input from employers and workers across the 15–23 industries each edition covered, with surveys reaching 3,400+ candidates and 500+ companies in the largest edition." },
-        { t: "Cross-team work", d: "Coordinated the Group’s other brands, BI, Sales, consultants and industry leaders to turn survey data into market insights and review each draft." },
-        { t: "Launch", d: "Set the creative concept, designed the key visual and report assets, and ran social content for each launch." }
+        { t: "Outline", ic: "outline", s: "Research questions for each edition", d: "Shaped the outline and research questions for each edition." },
+        { t: "Industry input", ic: "chart", s: "15–23 industries · up to 3,400+ candidates & 500+ companies", d: "Gathered input from employers and workers across the 15–23 industries each edition covered, with surveys reaching 3,400+ candidates and 500+ companies in the largest edition." },
+        { t: "Cross-team work", ic: "team", s: "Group brands, BI, Sales, consultants & industry leaders", d: "Coordinated the Group’s other brands, BI, Sales, consultants and industry leaders to turn survey data into market insights and review each draft." },
+        { t: "Launch", ic: "mega", s: "Creative concept, key visual & social content", d: "Set the creative concept, designed the key visual and report assets, and ran social content for each launch." }
       ],
       results: [
         { value: 3, label: "editions led (2023, 2025, 2026)" },
@@ -246,17 +259,18 @@ const DATA = {
         { text: "Up to 23", label: "industries covered" }
       ],
       editions: [
-        { year: "2023", title: "Talent Guide 2023", note: "Salary, bonus and welfare expectations after a year of workforce growth.", facts: [{ value: 23, label: "industries" }, { text: "Salary, bonus & welfare", label: "focus" }] },
-        { year: "2025", title: "Talent Guide 2025", note: "Hiring picks up, led by Sales and Business Development, while salary and promotion drive job changes.", facts: [{ value: 3400, suffix: "+", label: "candidates" }, { value: 500, suffix: "+", label: "companies" }] },
-        { year: "2026", title: "Talent Guide 2026", note: "A 169-page report placing what workers want next to what employers plan, with AI running through both.", facts: [{ value: 1600, suffix: "+", label: "candidates" }, { value: 250, suffix: "+", label: "businesses" }] }
+        { year: "2023", cover: "tg-2023.jpg", title: "Talent Guide 2023", note: "Salary, bonus and welfare expectations after a year of workforce growth.", facts: [{ value: 23, label: "industries" }, { text: "Salary, bonus & welfare", label: "focus" }] },
+        { year: "1H2024", cover: "tg-1h2024.jpg", interim: true, title: "1H2024 Labour Market Report", note: "Mid-year check-in on the global and Vietnamese job markets.", facts: [{ value: 3, label: "industries in focus" }, { text: "IT & telecoms · Electrical & electronics · Chinese-invested manufacturing", label: "" }] },
+        { year: "2025", cover: "tg-2025.jpg", title: "Talent Guide 2025", note: "Hiring picks up, led by Sales and Business Development, while salary and promotion drive job changes.", facts: [{ value: 3400, suffix: "+", label: "candidates" }, { value: 500, suffix: "+", label: "companies" }] },
+        { year: "2026", cover: "tg-cover.jpg", title: "Talent Guide 2026", note: "A 169-page report placing what workers want next to what employers plan, with AI running through both.", facts: [{ value: 1600, suffix: "+", label: "candidates" }, { value: 250, suffix: "+", label: "businesses" }] }
       ],
       // lessons: dạng danh sách { t: tiêu đề, d: nội dung }
       lessons: [
-        { t: "Planning a long project", d: "In the first edition, I planned every detail upfront and spent a lot of time re-planning. Now I set clear milestones across the six to seven months and adjust smaller tasks week by week." },
-        { t: "Working across teams", d: "BI, Sales, consultants and industry leaders care about different things, so I adapted how I work with each: precise with data teams, practical with Sales, respectful of busy leaders’ time. Agreeing early on who owns what, and raising issues while there was still time to fix them, kept everyone moving together." },
-        { t: "Holding the launch date", d: "Data checks and reviews always took longer than expected, alongside my other projects. Working backwards from launch, building in buffer and breaking big deadlines into small wins helped me stay calm, and each edition ran more smoothly than the last." },
-        { t: "Leading a small team", d: "At first, I held on to too many tasks myself. I learned to brief clearly and trust each person to own their part, which made the team more confident and gave me room for the bigger picture." },
-        { t: "Designing without a designer", d: "I’m not a trained designer, but someone had to do it. I learned by studying good reports, keeping the visual system simple and building templates the team could reuse." }
+        { t: "Planning a long project", ic: "cal", k: "Fixed milestones, flexible weekly tasks.", d: "In the first edition, I planned every detail upfront and spent a lot of time re-planning. Now I set clear milestones across the six to seven months and adjust smaller tasks week by week." },
+        { t: "Working across teams", ic: "team", k: "Adapt to each team; agree owners early.", d: "BI, Sales, consultants and industry leaders care about different things, so I adapted how I work with each: precise with data teams, practical with Sales, respectful of busy leaders’ time. Agreeing early on who owns what, and raising issues while there was still time to fix them, kept everyone moving together." },
+        { t: "Holding the launch date", ic: "flag", k: "Work backwards from launch and build in buffer.", d: "Data checks and reviews always took longer than expected, alongside my other projects. Working backwards from launch, building in buffer and breaking big deadlines into small wins helped me stay calm, and each edition ran more smoothly than the last." },
+        { t: "Leading a small team", ic: "people", k: "Brief clearly, then trust people to own it.", d: "At first, I held on to too many tasks myself. I learned to brief clearly and trust each person to own their part, which made the team more confident and gave me room for the bigger picture." },
+        { t: "Designing without a designer", ic: "palette", k: "Keep it simple; build templates to reuse.", d: "I’m not a trained designer, but someone had to do it. I learned by studying good reports, keeping the visual system simple and building templates the team could reuse." }
       ],
       links: [
         { label: "Talent Guide 2023 · launch announcement ↗", url: "https://www.navigossearch.com/en/articles/talent-guide-2023-is-officially-launched" },
@@ -793,6 +807,95 @@ img[src*="social-"]{object-position:50% 0}
 .ctx-q b{grid-row:span 2;font-size:20px;font-weight:600;color:var(--blue-4);line-height:1.3}
 .ctx-q span{text-wrap:pretty}
 .ctx-q em{font-style:normal;font-size:14px;color:var(--muted);margin-top:4px}
+/* ===== Case study dạng infographic ===== */
+.ic{width:22px;height:22px;flex:none}
+.swipe{display:none}
+.ig-learn article:nth-child(odd) .more summary::after{background:#fff}
+.ig-lead{font-size:19px!important;max-width:60ch!important;text-wrap:pretty}
+.ig-kicker{margin:26px 0 12px!important;font-size:13px!important;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-4)}
+.snap{display:grid;gap:14px}
+.ig-q{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ig-q article{position:relative;padding:22px 22px 18px;border-radius:18px;background:var(--paper);border:1px solid var(--hair);display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.ig-q article::before{content:"?";position:absolute;right:14px;top:-10px;font-size:110px;font-weight:600;line-height:1;color:var(--blue-1)}
+.ig-q .yr,.ig-eds .yr{position:relative;font-size:30px;font-weight:300;letter-spacing:-.03em;color:var(--blue-4);line-height:1}
+.ig-q h4{position:relative;margin:0;font-size:18px;font-weight:600;line-height:1.35;text-wrap:balance}
+.more{margin-top:auto}
+.more summary{cursor:pointer;list-style:none;font-size:13px;font-weight:600;color:var(--blue-4);display:inline-flex;align-items:center;gap:6px}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"+";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--blue-1);font-size:13px;line-height:1}
+.more[open] summary::after{content:"–"}
+.more p{margin:8px 0 0!important;font-size:14.5px!important;color:var(--muted);line-height:1.55}
+.ig-role{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:stretch;margin-bottom:14px}
+.ig-grow{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:22px;border-radius:18px;background:linear-gradient(160deg,var(--blue-1),#fff)}
+.ig-grow span{align-self:flex-start;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--hair);font-weight:500;font-size:15px}
+.ig-grow span.to{background:var(--ink);color:#fff;border-color:var(--ink);font-size:17px}
+.ig-grow i{width:2px;height:26px;margin-left:22px;background:linear-gradient(var(--blue-4),var(--sun));position:relative}
+.ig-grow i::after{content:"";position:absolute;left:-4px;bottom:-2px;border:5px solid transparent;border-top:7px solid var(--sun)}
+.ig-grow small{font-size:13px;color:var(--muted)}
+.ig-hats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ig-hats li{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px;background:var(--paper);border:1px solid var(--hair)}
+.ig-hats .ic{width:28px;height:28px;color:var(--blue-4)}
+.ig-hats b{font-size:15px;font-weight:600;line-height:1.3}
+.ig-team{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:22px;border-radius:18px;background:var(--sun-1);border:1px solid #BFE6D5}
+.ig-team .av{display:flex}
+.ig-team .av i{width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid var(--sun-1);margin-right:-8px;position:relative}
+.ig-team .av i::before{content:"";position:absolute;left:50%;top:9px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--sun)}
+.ig-team .av i::after{content:"";position:absolute;left:50%;bottom:6px;width:22px;height:10px;margin-left:-11px;border-radius:11px 11px 4px 4px;background:var(--sun)}
+.ig-team .av i.x{background:var(--ink)}.ig-team .av i.x::before,.ig-team .av i.x::after{background:#fff}
+.ig-team p{margin:0!important;display:grid;gap:4px;font-size:15px!important}
+.ig-team p span{font-size:13px;color:var(--muted)}
+.ig-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative}
+.ig-flow::before{content:"";position:absolute;left:12%;right:12%;top:30px;height:2px;background:repeating-linear-gradient(90deg,var(--blue-4) 0 6px,transparent 6px 12px);opacity:.45}
+.ig-flow li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:0 6px}
+.ig-flow .dot{position:relative;width:60px;height:60px;border-radius:50%;background:#fff;border:1px solid var(--hair);box-shadow:0 10px 24px -14px rgba(20,35,58,.4);display:grid;place-items:center;color:var(--blue-4);margin-bottom:6px}
+.ig-flow .dot .ic{width:26px;height:26px}
+.ig-flow .dot em{position:absolute;right:-4px;top:-4px;width:22px;height:22px;border-radius:50%;background:var(--sun);font-style:normal;font-size:12px;font-weight:600;display:grid;place-items:center;color:var(--ink)}
+.ig-flow b{font-size:16px;font-weight:600}
+.ig-flow li>span:last-child{font-size:14px;color:var(--muted);line-height:1.45;text-wrap:balance}
+.ig-eds{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ig-eds article{border-radius:18px;background:var(--paper);border:1px solid var(--hair);overflow:hidden;display:flex;flex-direction:column}
+.ig-eds article.interim{background:transparent;border-style:dashed}
+.ig-eds .cv{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--blue-1)}
+.ig-eds .cv img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.ig-eds article:hover .cv img{transform:scale(1.05)}
+.ig-eds .bd{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ig-eds .yr{font-size:26px}.ig-eds .yr small{font-size:12px;letter-spacing:0;color:var(--muted);vertical-align:middle}
+.ig-eds h4{margin:0;font-size:15px;font-weight:600}
+.ig-eds p{margin:0!important;font-size:14px!important;color:var(--muted);line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px}
+.chips div{padding:6px 10px;border-radius:10px;background:var(--blue-1);display:flex;align-items:baseline;gap:5px}
+.chips div:nth-child(2n){background:var(--sun-1)}
+.chips strong{font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.chips strong span{font:inherit;color:inherit;margin:0}
+.chips strong .tx{font-size:12.5px;font-weight:500;letter-spacing:0}
+.chips>div>span{font-size:12.5px;color:var(--muted);margin:0}
+.ig-learn{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ig-learn article{padding:18px;border-radius:18px;background:var(--paper);border:1px solid var(--hair);display:flex;flex-direction:column;gap:8px}
+.ig-learn article:nth-child(odd){background:var(--blue-1);border-color:#D3E3FB}
+.ig-learn .ic{width:30px;height:30px;color:var(--blue-4)}
+.ig-learn h4{margin:4px 0 0;font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;line-height:1.35}
+.ig-learn .k{margin:0 0 6px!important;font-size:17px!important;font-weight:600;line-height:1.3;text-wrap:balance}
+.ig-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ig-links a{display:flex;flex-direction:column;gap:4px;height:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--hair);background:#fff;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;transition:border-color .3s,transform .3s var(--ease)}
+.ig-links a:hover{border-color:var(--blue-4);transform:translateY(-2px)}
+.ig-links small{font-weight:500;font-size:12.5px;color:var(--blue-4)}
+@media (max-width:1100px){.ig-role{grid-template-columns:1fr 1fr}.ig-hats{grid-column:1/-1;grid-row:2}.ig-eds,.ig-learn{grid-template-columns:repeat(2,minmax(0,1fr))}.ig-links{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){
+  /* điện thoại: thẻ vuốt ngang thay vì cuộn dọc dài */
+  .snap{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:2px 20px 10px;scrollbar-width:none}
+  .snap::-webkit-scrollbar{display:none}
+  .snap>article{flex:none;width:78%;scroll-snap-align:start}
+  .ig-role{grid-template-columns:1fr}.ig-hats{grid-row:auto}
+  .ig-flow{grid-template-columns:1fr 1fr;row-gap:22px}.ig-flow::before{display:none}
+  .ig-links{grid-template-columns:1fr}
+  .ig-lead{font-size:17px!important}
+  .swipe{display:block;margin:0 0 8px!important;font-size:12.5px!important;font-weight:600;color:var(--blue-4)}
+  .res.ig-res{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .res.ig-res div{padding:14px 10px}
+  .res.ig-res strong{font-size:30px}
+  .res.ig-res strong .tx{font-size:20px;letter-spacing:-.03em}
+  .res.ig-res div>span{font-size:12px;margin-top:6px}
+}
 .lessons{list-style:none;margin:0;padding:0;display:grid;gap:16px}
 .lessons li{display:grid;gap:3px;padding-left:16px;border-left:2px solid var(--sun)}
 .lessons b{font-weight:600}
@@ -1645,8 +1748,46 @@ const educationPage = () => pageHead("Education & activities", "Education & acti
 const skillsPage = () => pageHead("Skills & languages", "Skills & languages", "What I work with day to day, and the languages I work in.") + `<section class="d-sec wide rv">${skillsHTML()}</section>`;
 
 
+// Icon nét mảnh cho phần infographic
+const IC = {
+  outline: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  team: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c3 .1 5 2.6 5 5.8"/>',
+  people: '<circle cx="12" cy="7" r="3.4"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/>',
+  mega: '<path d="M3 10v4h4l6 5V5L7 10H3z"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/>',
+  palette: '<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-.9 1.2-1.8-.5-1-.1-2.2 1.2-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.8" r="1"/>',
+  cal: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'
+};
+const icon = k => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k] || IC.outline}</svg>`;
+const swipe = `<p class="swipe" aria-hidden="true">Swipe to see more →</p>`;
+const more = (label, txt) => `<details class="more"><summary>${label}</summary><p>${rich(txt)}</p></details>`;
+
+// Phiên bản infographic của case study (ít chữ, dễ lướt trên điện thoại)
+const caseInfographic = (p, forPrint) => {
+  const wide = (h, inner, cls = "") => `<section class="d-sec wide rv ${cls}"><h3>${h}</h3><div>${inner}</div></section>`;
+  const stats = (arr, cls = "res") => `<div class="${cls}">${arr.map(f => `<div><strong>${forPrint ? statPlain(f) : stat(f)}</strong>${f.label ? `<span>${esc(f.label)}</span>` : ""}</div>`).join("")}</div>`;
+  const R = p.roleViz;
+  const team = R.team ? `<div class="ig-team"><div class="av">${"<i class=\"x\"></i>".repeat(R.team.exec)}${"<i></i>".repeat(R.team.interns)}</div><p><b>${R.team.exec} marketing executive + ${R.team.interns} interns</b><span>${esc(R.team.note)}</span></p></div>` : "";
+  return [
+    wide("Context", `<p class="ig-lead">${rich(p.context.replace(/ Each edition set out.*$/, ""))}</p>
+      <p class="ig-kicker">Each edition set out to answer one question</p>
+      ${swipe}<div class="ig-q snap">${p.contextList.map(c => `<article><span class="yr">${esc(c.year)}</span><h4>${rich(c.qs)}</h4>${more("Full question", c.q)}</article>`).join("")}</div>`),
+    wide("My role", `<div class="ig-role">
+      <div class="ig-grow"><span>${esc(R.from)}</span><i></i><span class="to">${esc(R.to)}</span><small>across three editions</small></div>
+      <ul class="ig-hats">${R.hats.map(h => `<li>${icon(h.ic)}<b>${esc(h.t)}</b></li>`).join("")}</ul>
+      ${team}</div>${more("Read in full", p.role)}`),
+    wide("Approach", `<ol class="ig-flow">${p.approach.map((a, i) => `<li><span class="dot">${icon(a.ic)}<em>${i + 1}</em></span><b>${esc(a.t)}</b><span>${rich(a.s || a.d)}</span></li>`).join("")}</ol>`),
+    wide("Results", stats(p.results, "res ig-res")),
+    wide("Editions", `${swipe}<div class="ig-eds snap">${p.editions.map(e => `<article class="${e.interim ? "interim" : ""}">${e.cover ? `<span class="cv"><img src="${esc(e.cover)}" alt="${esc(e.title)} cover" loading="lazy"></span>` : ""}<div class="bd"><span class="yr">${esc(e.year)}${e.interim ? " <small>mid-year</small>" : ""}</span><h4>${rich(e.title)}</h4><p>${rich(e.note)}</p>${e.facts ? stats(e.facts, "chips") : ""}</div></article>`).join("")}</div>`),
+    wide("What I learned", `${swipe}<div class="ig-learn snap">${p.lessons.map(l => `<article>${icon(l.ic)}<h4>${esc(l.t)}</h4><p class="k">${esc(l.k)}</p>${more("The story", l.d)}</article>`).join("")}</div>`),
+    wide("Links", `<ul class="ig-links">${p.links.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${rich(l.label.replace(/ · launch announcement ↗$/, ""))}<small>Launch announcement ↗</small></a></li>`).join("")}</ul>`)
+  ].join("");
+};
+
 // Nội dung đầy đủ 1 case study (dùng cho overlay và bản in)
 const caseBody = (p, forPrint) => {
+  if (p.infographic) return caseInfographic(p, forPrint);
   const sec = (h, inner) => `<section class="d-sec rv"><h3>${h}</h3><div>${inner}</div></section>`;
   const results = `<div class="res">${p.results.map(r => `<div><strong>${forPrint ? statPlain(r) : stat(r)}</strong><span>${esc(r.label)}</span></div>`).join("")}</div>` +
     (p.chart ? chartHTML(p.chart) : "");
