@@ -852,34 +852,36 @@ img[src*="social-"]{object-position:50% 0}
 .ig-flow .dot em{position:absolute;right:-4px;top:-4px;width:22px;height:22px;border-radius:50%;background:var(--sun);font-style:normal;font-size:12px;font-weight:600;display:grid;place-items:center;color:var(--ink)}
 .ig-flow b{font-size:16px;font-weight:600}
 .ig-flow li>span:last-child{font-size:14px;color:var(--muted);line-height:1.45;text-wrap:balance}
-.ig-eds{grid-template-columns:repeat(4,minmax(0,1fr))}
-.ig-eds article{border-radius:18px;background:var(--paper);border:1px solid var(--hair);overflow:hidden;display:flex;flex-direction:column}
-.ig-eds article.interim{background:transparent;border-style:dashed}
-.ig-eds .cv{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--blue-1)}
+/* Editions: ít khung, phân cấp chữ rõ (năm lớn > tóm tắt > số liệu > link) */
+.ig-eds{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.ig-eds article{border-radius:18px;background:#fff;box-shadow:0 1px 0 var(--hair),0 18px 36px -28px rgba(20,35,58,.35);overflow:hidden;display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s}
+.ig-eds article:hover{transform:translateY(-4px);box-shadow:0 1px 0 var(--hair),0 26px 44px -26px rgba(20,35,58,.4)}
+.ig-eds article.interim{background:var(--paper);box-shadow:inset 0 0 0 1px var(--hair)}
+.ig-eds .cv{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:var(--blue-1)}
 .ig-eds .cv img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
 .ig-eds article:hover .cv img{transform:scale(1.05)}
-.ig-eds .bd{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.ig-eds .yr{font-size:26px}.ig-eds .yr small{font-size:12px;letter-spacing:0;color:var(--muted);vertical-align:middle}
-.ig-eds h4{margin:0;font-size:15px;font-weight:600}
-.ig-eds p{margin:0!important;font-size:14px!important;color:var(--muted);line-height:1.45}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px}
-.ig-eds .chips{margin-top:0;margin-bottom:16px}
-.ig-eds .cta{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-size:13.5px;font-weight:600;transition:background .3s,transform .3s var(--ease)}
+.ig-eds .bd{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.ig-eds .kk{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ig-eds .yr{display:block;margin:2px 0 10px;font-size:40px;font-weight:300;letter-spacing:-.04em;line-height:1;color:var(--blue-4)}
+.ig-eds p{margin:0!important;font-size:14.5px!important;line-height:1.5;color:var(--ink);text-wrap:pretty}
+.ed-stats{display:flex;gap:0;margin:16px 0 0;padding:0;list-style:none}
+.ed-stats li{flex:1;display:flex;flex-direction:column;gap:2px;padding-right:12px}
+.ed-stats li+li{padding-left:14px;border-left:1px solid var(--hair)}
+.ed-stats b{font-size:22px;font-weight:600;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
+.ed-stats b span{font:inherit;color:inherit}
+.ed-stats small{font-size:12.5px;color:var(--muted);line-height:1.3}
+.ig-eds .ed-note{margin:12px 0 0!important;font-size:13px!important;color:var(--muted)!important;line-height:1.45}
+.ig-eds .ed-note b{font-weight:600;color:var(--ink)}
+.ed-foot{margin-top:auto;padding-top:18px;display:flex;flex-direction:column;gap:12px}
+.ed-press{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13px;color:var(--muted)}
+.ed-press .ic{width:16px;height:16px;color:var(--sun)}
+.ed-press b{color:var(--ink);font-weight:600}
+.ed-press b span{font:inherit;color:inherit}
+.ed-press i{font-style:normal;padding:2px 8px;border-radius:999px;background:var(--sun-1);color:var(--ink);font-size:12px}
+.ig-eds .cta{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--blue-4);text-decoration:none;padding-bottom:2px;border-bottom:1.5px solid currentColor}
 .ig-eds .cta span{transition:transform .3s var(--ease)}
-.ig-eds .cta:hover{background:var(--blue-4);transform:translateY(-2px)}
+.ig-eds .cta:hover{color:var(--ink)}
 .ig-eds .cta:hover span{transform:translate(2px,-2px)}
-.ig-eds .cv{position:relative}
-.chips div{padding:6px 10px;border-radius:10px;background:var(--blue-1);display:flex;align-items:baseline;gap:5px}
-.chips div:nth-child(2n){background:var(--sun-1)}
-.ig-eds .press{list-style:none;margin:0 0 16px;padding:12px 0 0;border-top:1px dashed var(--hair);display:grid;gap:8px}
-.ig-eds .press li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.4;color:var(--muted)}
-.ig-eds .press .ic{width:18px;height:18px;color:var(--blue-4);margin-top:1px}
-.ig-eds .press b{font-size:16px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
-.ig-eds .press b span{font:inherit;color:inherit}
-.chips strong{font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
-.chips strong span{font:inherit;color:inherit;margin:0}
-.chips strong .tx{font-size:12.5px;font-weight:500;letter-spacing:0}
-.chips>div>span{font-size:12.5px;color:var(--muted);margin:0}
 .ig-learn{grid-template-columns:repeat(5,minmax(0,1fr))}
 .ig-learn article{padding:18px;border-radius:18px;background:var(--paper);border:1px solid var(--hair);display:flex;flex-direction:column;gap:8px}
 .ig-learn article:nth-child(odd){background:var(--blue-1);border-color:#D3E3FB}
@@ -1791,7 +1793,19 @@ const caseInfographic = (p, forPrint) => {
       ${team}</div>${more("Read in full", p.role)}`),
     wide("Approach", `<ol class="ig-flow">${p.approach.map((a, i) => `<li><span class="dot">${icon(a.ic)}<em>${i + 1}</em></span><b>${esc(a.t)}</b><span>${rich(a.s || a.d)}</span></li>`).join("")}</ol>`),
     wide("Results", stats(p.results, "res ig-res")),
-    wide("Editions", `${swipe}<div class="ig-eds snap">${p.editions.map(e => `<article class="${e.interim ? "interim" : ""}">${e.cover ? (e.url ? `<a class="cv" href="${esc(e.url)}" target="_blank" rel="noopener" tabindex="-1"><img src="${esc(e.cover)}" alt="${esc(e.title)} cover" loading="lazy"></a>` : `<span class="cv"><img src="${esc(e.cover)}" alt="${esc(e.title)} cover" loading="lazy"></span>`) : ""}<div class="bd"><span class="yr">${esc(e.year)}${e.interim ? " <small>mid-year</small>" : ""}</span><h4>${rich(e.title)}</h4><p>${rich(e.note)}</p>${e.facts ? stats(e.facts.filter(f => f.kind !== "press"), "chips") : ""}${(e.facts || []).some(f => f.kind === "press") ? `<ul class="press">${e.facts.filter(f => f.kind === "press").map(f => `<li>${icon(f.value != null ? "news" : "mega")}<span>${f.value != null ? `<b>${forPrint ? statPlain(f) : stat(f)}</b> ` : ""}${rich(f.value != null ? f.label : f.text)}</span></li>`).join("")}</ul>` : ""}${e.url ? `<a class="cta" href="${esc(e.url)}" target="_blank" rel="noopener">Read the launch <span aria-hidden="true">↗</span></a>` : ""}</div></article>`).join("")}</div>`),
+    wide("Editions", `${swipe}<div class="ig-eds snap">${p.editions.map(e => {
+      const F = e.facts || [], nums = F.filter(f => f.kind !== "press" && f.value != null), txt = F.filter(f => f.kind !== "press" && f.value == null), press = F.filter(f => f.kind === "press");
+      const pressN = press.filter(f => f.value != null), pressT = press.filter(f => f.value == null);
+      const cov = e.cover ? `<${e.url ? `a href="${esc(e.url)}" target="_blank" rel="noopener" tabindex="-1"` : "span"} class="cv"><img src="${esc(e.cover)}" alt="${esc(e.title)} cover" loading="lazy"></${e.url ? "a" : "span"}>` : "";
+      return `<article class="${e.interim ? "interim" : ""}">${cov}<div class="bd">
+        <span class="kk">${e.interim ? "Mid-year report" : "Talent Guide"}</span><span class="yr">${esc(e.year)}</span>
+        <p>${rich(e.note)}</p>
+        ${nums.length ? `<ul class="ed-stats">${nums.map(f => `<li><b>${forPrint ? statPlain(f) : stat(f)}</b><small>${esc(f.label)}</small></li>`).join("")}</ul>` : ""}
+        ${txt.map(f => `<p class="ed-note">${f.label ? `<b>${esc(f.label[0].toUpperCase() + f.label.slice(1))}:</b> ` : ""}${rich(f.text)}</p>`).join("")}
+        <div class="ed-foot">${press.length ? `<div class="ed-press">${icon("news")}${pressN.map(f => `<span><b>${forPrint ? statPlain(f) : stat(f)}</b> ${esc(f.label.replace(/ covered it$/, ""))}</span>`).join("")}${pressT.map(f => `<i>${rich(f.text)}</i>`).join("")}</div>` : ""}
+        ${e.url ? `<a class="cta" href="${esc(e.url)}" target="_blank" rel="noopener" aria-label="Read the ${esc(e.title)} launch">Read the launch <span aria-hidden="true">↗</span></a>` : ""}</div>
+      </div></article>`;
+    }).join("")}</div>`),
     wide("What I learned", `${swipe}<div class="ig-learn snap">${p.lessons.map(l => `<article>${icon(l.ic)}<h4>${esc(l.t)}</h4><p class="k">${esc(l.k)}</p>${more("The story", l.d)}</article>`).join("")}</div>`),
   ].join("");
 };
