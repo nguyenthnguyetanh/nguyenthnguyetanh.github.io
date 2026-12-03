@@ -292,28 +292,75 @@ const DATA = {
         { src: "social-facebook.jpg", alt: "Navigos Search Facebook carousel on FDI growth", caption: "Facebook post" },
         { src: "social-plan.jpg", alt: "Monthly social content roadmap", caption: "Monthly plan" }
       ],
-      context: "[CẦN BỔ SUNG: starting point — audience, goals, budget situation]",
-      role: "Led content planning, visual direction, stakeholder communications and team execution.",
+      infographic: true,
+      contextLead: "Social media has been part of my work since university. Resources were rarely generous, so I learned to handle everything myself, from topics and ideas to design, posting and tracking.",
+      // contextSteps: hành trình làm social (hiện dạng 3 chặng)
+      contextSteps: [
+        { ic: "people", t: "University", s: "Student clubs and trend research" },
+        { ic: "outline", t: "Internships & freelance", s: "Running a single Facebook or LinkedIn page" },
+        { ic: "mega", t: "In-house brand roles", s: "A brand’s full social presence: what, how often, which topics" }
+      ],
+      contextFacts: [
+        { text: "140–150", label: "posts a month on Facebook and LinkedIn at Navigos Search" },
+        { text: "Tight or zero", label: "budget in some years, with limited support" }
+      ],
+      context: "Social media has been part of my work since university, through student clubs, trend research, internships and freelance projects, and later in-house brand roles. Some roles meant running a single Facebook or LinkedIn page. Others meant a brand’s full social presence: deciding what to post, how often and on which topics, while keeping the look and voice consistent and the content right for its audience. Resources were rarely generous. In some years, budgets were tight or zero and support was limited, so I learned to handle everything myself, from topics and ideas to design, posting and performance tracking. The broadest of these roles was at Navigos Search. Alongside other projects, I ran the full content production for the brand’s Facebook and LinkedIn, publishing 140–150 posts a month.",
+      role: "Owned the content from start to finish: planning, ideas, design, posting and performance. When I had support, I also guided the team’s production.",
+      roleShort: "Owned the content from start to finish: planning, ideas, design, posting and performance; guided the team’s production when I had support.",
+      roleViz: {
+        lead: "Owned the content from start to finish",
+        hats: [
+          { ic: "cal", t: "Planning" }, { ic: "bulb", t: "Ideas" }, { ic: "palette", t: "Design" },
+          { ic: "mega", t: "Posting" }, { ic: "chart", t: "Performance" }
+        ],
+        side: { ic: "people", t: "Guided the team", s: "When I had support, I also guided the team’s production." }
+      },
       approach: [
-        { t: "Monthly plan", d: "Built monthly Facebook and LinkedIn roadmaps of 140–150 posts, in Vietnamese and English." },
-        { t: "Visual direction", d: "Set the visual direction for the channels." },
-        { t: "Stakeholders", d: "Aligned content with consultants, internal teams and leadership." },
-        { t: "Execution", d: "Supervised the team’s production and tracked performance." }
+        { t: "Audience & goals", ic: "people", s: "Who each channel should reach, and what it needs to achieve", d: "Started by defining who each channel should reach and what it needed to achieve, then planned topics and posting frequency around that." },
+        { t: "Monthly plan", ic: "cal", s: "Facebook + LinkedIn, Vietnamese & English, 140–150 posts a month", d: "Built monthly content plans for Facebook and LinkedIn in Vietnamese and English, reaching 140–150 posts a month at Navigos Search." },
+        { t: "Consistent visuals", ic: "palette", s: "One look across channels, with ads when budget allowed", d: "Kept the key visuals consistent across channels, often designing the posts myself, and worked with the team on posts to boost with ads when budget allowed." },
+        { t: "Review & improve", ic: "chart", s: "What worked and what didn’t shaped next month’s plan", d: "Tracked performance, looked honestly at what worked and what didn’t, and adjusted the next month’s plan, which mattered most when the budget was close to zero." }
       ],
+      resultsHead: "At Navigos Search, my most recent role (2022–2026) · achieved on a minimal budget",
+      // bar: true -> hiện dạng thanh tăng trưởng
       results: [
-        { value: 125, prefix: "+", suffix: "%", label: "page likes" },
-        { value: 228, prefix: "+", suffix: "%", label: "engagement" },
-        { text: "140–150", label: "posts per month" }
+        { value: 228, prefix: "+", suffix: "%", label: "engagement", bar: true },
+        { value: 125, prefix: "+", suffix: "%", label: "page likes", bar: true },
+        { value: 100, suffix: "K+", label: "LinkedIn followers" }
       ],
-      chart: { title: "Growth over the period", unit: "%", items: [{ label: "Page likes", value: 125 }, { label: "Engagement", value: 228 }] },
-      // posts: bài đăng tiêu biểu (ảnh chụp bài + link bài gốc). Nên 6–12 bài.
+      // posts: ảnh bài tiêu biểu; postGroups: link bài Facebook (thumb: để trống hoặc điền tên file ảnh chụp bài)
       posts: [
         { src: "social-linkedin.jpg", caption: "LinkedIn · Is your skillset aligned with FDI growth in Vietnam?", link: "" },
         { src: "social-facebook.jpg", caption: "Facebook carousel · FDI growth and rising talent demand (Jun 2025)", link: "" },
         { src: "social-plan.jpg", caption: "Monthly content roadmap (November)", link: "" }
       ],
-      lessons: "[CẦN BỔ SUNG]",
-      links: [{ label: "[CẦN BỔ SUNG: link to page / sample posts]", url: "" }]
+      postGroups: [
+        { t: "Made by me", ic: "palette", items: [
+          { url: "https://www.facebook.com/photo.php?fbid=1213091510844908&set=pb.100064322124241.-2207520000&type=3", thumb: "" },
+          { url: "https://www.facebook.com/photo.php?fbid=1198556078965118&set=pb.100064322124241.-2207520000&type=3", thumb: "" },
+          { url: "https://www.facebook.com/NavigosSearchVietnam/posts/pfbid03LeU1GVY6f81GByoVHkSEky46qqC41ZRTQsEJ8zaGiKtidXPPejPJdfVQPuafG23l", thumb: "" },
+          { url: "https://www.facebook.com/NavigosSearchVietnam/posts/pfbid0oK95TcDH5ePHhiRfLYKRB1EXCMqnXMdh8jH9VG8zPBvu5fgRWz8mXLUArzDodpxTl", thumb: "" },
+          { url: "https://www.facebook.com/NavigosSearchVietnam/posts/pfbid0LgoKnSsBAZDT7EuZrAW7yapAWUjtGLc1GfjyjueDoBQdLv2QED1QkRP9mecDmKRCl", thumb: "" },
+          { url: "https://www.facebook.com/NavigosSearchVietnam/posts/pfbid0fMQ7XVZ46KmtwnFoayegjikTL1eKasCZdKtxTsj2jXzowxqkWbKsznZ2GXb3mTc5l", thumb: "" }
+        ] },
+        { t: "Guided intern work", ic: "people", items: [
+          { url: "https://www.facebook.com/photo.php?fbid=1392256692928388&set=pb.100064322124241.-2207520000&type=3", thumb: "" },
+          { url: "https://www.facebook.com/photo.php?fbid=1418747623612628&set=pb.100064322124241.-2207520000&type=3", thumb: "" },
+          { url: "https://www.facebook.com/NavigosSearchVietnam/posts/pfbid04EXCqXzV5DobuHMzLsmoAG14AQ2ijoFweUkpQVqbozcAe2H9b9iScmJZPt7FyhxBl", thumb: "" },
+          { url: "https://www.facebook.com/photo.php?fbid=1231201825700543&set=pb.100064322124241.-2207520000&type=3", thumb: "" },
+          { url: "https://www.facebook.com/photo.php?fbid=1219614883525904&set=pb.100064322124241.-2207520000&type=3", thumb: "" },
+          { url: "https://www.facebook.com/NavigosSearchVietnam/posts/pfbid0LSpYnWG2LNnZbuDRx2jn7WA3wwESZqfFf1HfBE9G4UzUE3fKeGkvsd8RhMYCG7K3l", thumb: "" }
+        ] }
+      ],
+      lessons: [
+        { t: "Small budgets, bigger ideas", ic: "bulb", k: "Earn reach by knowing the audience; use AI as an assistant, not an author.", d: "At first, a zero budget felt like a wall. It became a reason to get creative: I learned to earn reach by knowing the audience well. Along the way, I brought AI in as an assistant, not an author. It sped up the groundwork so I could spend more time on the ideas and the craft." },
+        { t: "Consistency over volume", ic: "cal", k: "A steady rhythm and a recognisable look build more trust than posting more.", d: "Early on, I focused on posting enough. Over time, I saw that a steady rhythm and a recognisable look built more trust than simply posting more." },
+        { t: "Let the data guide the focus", ic: "chart", k: "Put effort where people engage and channels grow.", d: "I used to spread my effort evenly across channels. Looking at who was engaging and which channels were growing taught me to focus where it counted and make better use of each platform’s built-in tools." },
+        { t: "From doing to guiding", ic: "people", k: "Point out what could be better, then let them get there.", d: "At first, I’d review interns’ drafts and fix them myself. Over time, I learned to point out what could be better and guide them to the final version on their own. Their work got stronger, and they could see for themselves how much they’d grown." },
+        { t: "Always learning", ic: "book", k: "Courses, case studies and other marketers’ work fill the gaps.", d: "I kept filling the gaps with online courses, case studies and other marketers’ work, and I’m still learning with every campaign." }
+      ],
+      links: []
+
     },
     {
       slug: "client-events",
@@ -927,6 +974,69 @@ img[src*="social-"]{object-position:50% 0}
   .res.ig-res strong .tx{font-size:20px;letter-spacing:-.03em}
   .res.ig-res div>span{font-size:12px;margin-top:6px}
 }
+/* ===== Social: các khối infographic ===== */
+.ig-steps{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:st}
+.ig-steps li{position:relative;display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:18px;background:#fff;box-shadow:0 1px 0 var(--hair),0 14px 30px -26px rgba(20,35,58,.4)}
+.ig-steps li+li::before{content:"";position:absolute;left:-14px;top:50%;width:14px;height:2px;background:var(--sun)}
+.ig-steps .si{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--blue-1);color:var(--blue-4)}
+.ig-steps li:last-child .si{background:var(--ink);color:#fff}
+.ig-steps b{display:block;font-size:16px;font-weight:600;margin-bottom:3px}
+.ig-steps div>span{font-size:14px;color:var(--muted);line-height:1.45}
+.ig-facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 16px}
+.ig-facts div{display:flex;align-items:baseline;gap:12px;padding:16px 20px;border-radius:16px;background:var(--blue-1)}
+.ig-facts div:nth-child(2){background:var(--sun-1)}
+.ig-facts strong{flex:none;font-size:clamp(24px,2.4vw,30px);font-weight:600;letter-spacing:-.03em;line-height:1}
+.ig-facts span{font-size:14px;color:var(--muted);line-height:1.4}
+.ig-role2{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,1fr);gap:16px}
+.r-main{padding:24px;border-radius:18px;background:linear-gradient(160deg,var(--blue-1),#fff 70%)}
+.r-lead{margin:0 0 18px!important;font-size:clamp(20px,1.9vw,24px)!important;font-weight:600;letter-spacing:-.02em;line-height:1.25;color:var(--ink)}
+.r-hats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;counter-reset:h}
+.r-hats li{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px 14px 12px;border-radius:14px!important;border-radius:999px;background:#fff;box-shadow:0 1px 0 var(--hair),0 8px 18px -14px rgba(20,35,58,.4)}
+.r-hats .ic{width:24px;height:24px;color:var(--blue-4)}
+.r-hats li::after{counter-increment:h;content:"0" counter(h);position:absolute;right:12px;top:12px;font-size:11px;font-weight:600;color:var(--muted)}
+.r-hats b{font-size:14.5px;font-weight:600}
+.r-hats .ar{color:var(--sun);font-weight:600}
+.r-side{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:22px;border-radius:18px;background:var(--sun-1)}
+.r-side .ic{width:28px;height:28px;color:var(--ink)}
+.r-side b{font-size:17px;font-weight:600}
+.r-side span{font-size:14px;color:var(--muted);line-height:1.45}
+.ig-rv{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+.rv-bars{display:grid;gap:22px;padding:24px;border-radius:18px;background:#fff;box-shadow:0 1px 0 var(--hair),0 14px 30px -26px rgba(20,35,58,.4)}
+.rb-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+.rb-top strong{font-size:clamp(30px,3.2vw,42px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.rb-top strong span{font:inherit;color:inherit}
+.rb-top>span{font-size:15px;color:var(--muted)}
+.rb .tr{display:block;height:12px;border-radius:999px;background:var(--blue-1);overflow:hidden}
+.rb .tr i{display:block;height:100%;width:var(--w);border-radius:inherit;background:linear-gradient(90deg,var(--blue-4),var(--lav));transform-origin:0 50%;animation:barIn 1.2s var(--ease) both}
+.rb+.rb .tr i{background:linear-gradient(90deg,var(--lav),var(--sun))}
+@keyframes barIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.rv-tile{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:24px;border-radius:18px;background:var(--ink);color:#fff}
+.rv-tile strong{font-size:clamp(40px,4.4vw,60px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.rv-tile strong span{font:inherit;color:inherit}
+.rv-tile>span{font-size:15px;color:rgba(255,255,255,.75)}
+.ig-pg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.ig-pg .pg{padding:20px;border-radius:18px;background:#fff;box-shadow:0 1px 0 var(--hair),0 14px 30px -26px rgba(20,35,58,.4)}
+.ig-pg .pg:nth-child(2){background:var(--sun-1);box-shadow:none}
+.ig-pg h4{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:16px;font-weight:600}
+.ig-pg h4 .ic{width:20px;height:20px;color:var(--blue-4)}
+.ig-pg h4 small{margin-left:auto;font-size:12.5px;font-weight:500;color:var(--muted)}
+.ig-pg ul{list-style:none;margin:0;padding:0}
+.ig-pg .chips-l{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.ig-pg .chips-l a{display:flex;align-items:center;justify-content:center;gap:4px;height:46px;border-radius:12px;background:var(--blue-1);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;transition:background .3s,color .3s,transform .3s var(--ease)}
+.ig-pg .pg:nth-child(2) .chips-l a{background:#fff}
+.ig-pg .chips-l a:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
+.ig-pg .go{font-size:12px;color:var(--blue-4)}
+.ig-pg .chips-l a:hover .go{color:var(--sun)}
+.ig-pg .has-th{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ig-pg .has-th a{position:relative;display:block;border-radius:12px;overflow:hidden;color:#fff;text-decoration:none}
+.ig-pg .has-th img{display:block;width:100%;aspect-ratio:1;object-fit:cover;transition:transform .5s var(--ease)}
+.ig-pg .has-th a:hover img{transform:scale(1.05)}
+.ig-pg .has-th .pnum{position:absolute;left:8px;bottom:8px;padding:2px 8px;border-radius:999px;background:rgba(20,35,58,.75);font-size:12px}
+.ig-pg .has-th .go{position:absolute;right:8px;top:8px;width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.pg-note{display:flex;align-items:center;gap:6px;margin:12px 0 0!important;font-size:12.5px!important;color:var(--muted)}
+.pg-note .ic{width:14px;height:14px;fill:#1877F2;stroke:none}
+@media (max-width:900px){.ig-steps,.ig-facts,.ig-role2,.ig-rv,.ig-pg{grid-template-columns:1fr}.ig-steps li+li::before{left:36px;top:-14px;width:2px;height:14px}}
+@media (max-width:520px){.r-hats{grid-template-columns:repeat(3,minmax(0,1fr))}.ig-pg .chips-l{grid-template-columns:repeat(3,minmax(0,1fr))}.ig-facts div{flex-direction:column;gap:6px}}
 .lessons{list-style:none;margin:0;padding:0;display:grid;gap:16px}
 .lessons li{display:grid;gap:3px;padding-left:16px;border-left:2px solid var(--sun)}
 .lessons b{font-weight:600}
@@ -1717,7 +1827,7 @@ const evidence = p => {
   let h = "";
   if (p.posts) {
     const k = lbReg("posts-" + p.slug, p.posts.map(x => ({ src: x.src, caption: x.caption, link: x.link })));
-    h += `<section class="d-sec wide rv"><h3>Selected posts</h3><div class="grid-ev">${p.posts.map((x, i) => `<div><button class="thumb" data-lb="${k}" data-i="${i}"><span class="pimg">${thumbImg(x.src, x.caption)}</span></button><span class="thumb"><span class="cap">${rich(x.caption)}</span>${x.link ? `<a class="ext" href="${esc(x.link)}" target="_blank" rel="noopener">View post ↗</a>` : ""}</span></div>`).join("")}</div></section>`;
+    h += `<section class="d-sec wide rv"><h3>Selected posts</h3><div class="grid-ev">${p.posts.map((x, i) => `<div><button class="thumb" data-lb="${k}" data-i="${i}"><span class="pimg">${thumbImg(x.src, x.caption)}</span></button><span class="thumb"><span class="cap">${rich(x.caption)}</span>${x.link ? `<a class="ext" href="${esc(x.link)}" target="_blank" rel="noopener">View post ↗</a>` : ""}</span></div>`).join("")}</div>${p.postGroups ? `<div class="ig-pg">${p.postGroups.map(g => `<div class="pg"><h4>${icon(g.ic)}${esc(g.t)}<small>${g.items.length} posts</small></h4><ul class="${g.items.some(x => x.thumb) ? "has-th" : "chips-l"}">${g.items.map((x, n) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${esc(g.t)}, Facebook post ${n + 1} (opens Facebook)">${x.thumb ? `<img src="${esc(x.thumb)}" alt="" loading="lazy">` : ""}<span class="pnum">${String(n + 1).padStart(2, "0")}</span><span class="go" aria-hidden="true">↗</span></a></li>`).join("")}</ul><p class="pg-note">${icon("fb")}Opens the post on Facebook</p></div>`).join("")}</div>` : ""}</section>`;
   }
   if (p.events) {
     const fm = p.events.map(e => e.format);
@@ -1795,6 +1905,9 @@ const IC = {
   palette: '<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-.9 1.2-1.8-.5-1-.1-2.2 1.2-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.8" r="1"/>',
   cal: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+  bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
+  book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13v4H6a2 2 0 0 1-2-2z"/>',
+  fb: '<path d="M14 8h2.5V4.5H14c-2.2 0-3.8 1.7-3.8 3.9V10H8v3.5h2.2V21h3.6v-7.5h2.6L17 10h-3.2V8.6c0-.4.3-.6.6-.6z"/>',
   news: '<rect x="3" y="5" width="15" height="15" rx="2"/><path d="M18 9h3v9a2 2 0 0 1-2 2H5M7 9h7M7 13h7M7 16h4"/>'
 };
 const icon = k => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k] || IC.outline}</svg>`;
@@ -1808,16 +1921,28 @@ const caseInfographic = (p, forPrint) => {
   const R = p.roleViz;
   const team = R.team ? `<div class="ig-team"><div class="av">${"<i class=\"x\"></i>".repeat(R.team.exec)}${"<i></i>".repeat(R.team.interns)}</div><p><b>${R.team.exec} marketing executive + ${R.team.interns} interns</b><span>${esc(R.team.note)}</span></p></div>` : "";
   return [
-    wide("Context", `<p class="ig-lead">${rich(p.context.replace(/ Each edition set out.*$/, "")).replace(/\. /g, ".<br class=\"dk\"> ")}</p>
+    p.contextList ? wide("Context", `<p class="ig-lead">${rich(p.context.replace(/ Each edition set out.*$/, "")).replace(/\. /g, ".<br class=\"dk\"> ")}</p>
       <p class="ig-kicker">Each edition set out to answer one question</p>
-      ${swipe}<div class="ig-q snap">${p.contextList.map(c => `<article><span class="yr">${esc(c.year)}</span><h4>${rich(c.qs)}</h4>${more("Full question", c.q)}</article>`).join("")}</div>`),
+      ${swipe}<div class="ig-q snap">${p.contextList.map(c => `<article><span class="yr">${esc(c.year)}</span><h4>${rich(c.qs)}</h4>${more("Full question", c.q)}</article>`).join("")}</div>`)
+    : wide("Context", `<p class="ig-lead">${rich(p.contextLead || p.context)}</p>
+      ${p.contextSteps ? `<ol class="ig-steps">${p.contextSteps.map((c, i) => `<li><span class="si">${icon(c.ic)}</span><div><b>${esc(c.t)}</b><span>${rich(c.s)}</span></div></li>`).join("")}</ol>` : ""}
+      ${p.contextFacts ? `<div class="ig-facts">${p.contextFacts.map(f => `<div><strong>${rich(f.text)}</strong><span>${rich(f.label)}</span></div>`).join("")}</div>` : ""}
+      ${p.contextLead ? more("Read in full", p.context) : ""}`),
+    R && !R.from ? wide("My role", `<div class="ig-role2">
+      <div class="r-main"><p class="r-lead">${esc(R.lead)}</p><ul class="r-hats">${R.hats.map((h, i) => `<li>${icon(h.ic)}<b>${esc(h.t)}</b></li>`).join("")}</ul></div>
+      ${R.side ? `<div class="r-side">${icon(R.side.ic)}<b>${esc(R.side.t)}</b><span>${rich(R.side.s)}</span></div>` : ""}</div>`) :
     wide("My role", `<div class="ig-role">
       <div class="ig-grow"><span>${esc(R.from)}</span><i></i><span class="to">${esc(R.to)}</span><small>across three editions</small></div>
       <ul class="ig-hats">${R.hats.map(h => `<li>${icon(h.ic)}<b>${esc(h.t)}</b></li>`).join("")}</ul>
       ${team}</div>${more("Read in full", p.role)}`),
     wide("Approach", `<ol class="ig-flow">${p.approach.map((a, i) => `<li><span class="dot">${icon(a.ic)}<em>${i + 1}</em></span><b>${esc(a.t)}</b><span>${rich(a.s || a.d)}</span></li>`).join("")}</ol>`),
-    wide("Results", stats(p.results, "res ig-res")),
-    wide("Editions", `${swipe}<div class="ig-eds snap">${p.editions.map(e => {
+    p.results.some(x => x.bar) ? wide("Results", (() => {
+      const bars = p.results.filter(x => x.bar), tiles = p.results.filter(x => !x.bar), mx = Math.max(...bars.map(x => x.value));
+      return `${p.resultsHead ? `<p class="ig-kicker" style="margin-top:0!important">${rich(p.resultsHead)}</p>` : ""}<div class="ig-rv">
+        <div class="rv-bars">${bars.map(x => `<div class="rb"><div class="rb-top"><strong>${forPrint ? statPlain(x) : stat(x)}</strong><span>${esc(x.label)}</span></div><span class="tr"><i style="--w:${(x.value / mx * 100).toFixed(1)}%"></i></span></div>`).join("")}</div>
+        ${tiles.map(x => `<div class="rv-tile"><strong>${forPrint ? statPlain(x) : stat(x)}</strong><span>${esc(x.label)}</span></div>`).join("")}</div>`;
+    })()) : wide("Results", stats(p.results, "res ig-res")),
+    !p.editions ? "" : wide("Editions", `${swipe}<div class="ig-eds snap">${p.editions.map(e => {
       const F = e.facts || [], nums = F.filter(f => f.kind !== "press" && f.value != null), txt = F.filter(f => f.kind !== "press" && f.value == null), press = F.filter(f => f.kind === "press");
       const pressN = press.filter(f => f.value != null), pressT = press.filter(f => f.value == null);
       const cov = e.cover ? `<${e.url ? `a href="${esc(e.url)}" target="_blank" rel="noopener" tabindex="-1"` : "span"} class="cv"><img src="${esc(e.cover)}" alt="${esc(e.title)} cover" loading="lazy"></${e.url ? "a" : "span"}>` : "";
