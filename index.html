@@ -212,34 +212,58 @@ const DATA = {
       slug: "talent-guide",
       title: "Talent Guide — Salary & Labour Market Report",
       org: "Navigos Group", period: "2023 · 2025 · 2026", tag: "Research Project Lead",
-      hook: "A national salary report built with leaders from 16+ industries, then picked up by 300+ media outlets.",
+      hook: "A national salary and labour market report across three editions and up to 23 industries, picked up by 300+ media outlets.",
       highlight: { value: 300, suffix: "+", label: "media outlets featured the report" },
       image: "tg-cover.jpg", imageAlt: "Talent Guide 2026 report cover",
+      // gallery: tối đa 6 ảnh, xếp 2 hàng x 3 ảnh
       gallery: [
         { src: "tg-spread.jpg", alt: "Overview of the 169 pages of Talent Guide 2026", caption: "Inside spread" },
         { src: "tg-press.jpg", alt: "Dan Tri article citing the Talent Guide 2025", caption: "In the press" },
-        { src: "tg-cover.jpg", alt: "Talent Guide 2026 report cover", caption: "Report cover" }
+        { src: "tg-cover.jpg", alt: "Talent Guide 2026 report cover", caption: "Cover · 2026" },
+        { src: "tg-1h2024.jpg", alt: "1H2024 Labour Market Report cover", caption: "Cover · 1H2024" },
+        { src: "tg-2025.jpg", alt: "Talent Guide 2025 report cover", caption: "Cover · 2025" },
+        { src: "tg-2023.jpg", alt: "Talent Guide 2023 report cover", caption: "Cover · 2023" }
       ],
-      context: "The Talent Guide is Navigos Group’s yearly salary and labour market report, used by employers and the media as a reference on Vietnam’s labour market. [CẦN BỔ SUNG: the question each edition set out to answer]",
-      role: "Project lead: owned the report outline and timeline, and coordinated BI, Sales, consultants and industry leaders from start to launch; supervised executives and interns; designed visual assets.",
+      context: "Talent Guide is Navigos Group’s annual salary and labour market report. Employers, job seekers and the media use it as a reference point on Vietnam’s labour market. Each edition set out to answer a different question:",
+      // contextList: câu hỏi chính của từng ấn bản (hiện dạng danh sách dưới Context)
+      contextList: [
+        { year: "2023", q: "After a year of workforce growth and shifting expectations, what were companies paying and offering, and what did candidates want from a job?", data: "Salary, bonus and welfare data across 23 industries." },
+        { year: "2025", q: "As hiring picked up unevenly, where was demand heading, why were people changing jobs, and which skills and roles would matter through 2030?", data: "3,400+ candidates, 500+ companies, salary tables for 16 industries in Ho Chi Minh City and Hanoi." },
+        { year: "2026", q: "With the labour market entering a new phase, what did workers expect from their careers, how were employers rethinking hiring, training and retention, and where did AI fit for both?", data: "1,600+ candidates, 250+ businesses, salary benchmarks for 15 industries." }
+      ],
+      contextAfter: "Between editions, I also worked on the 1H2024 Labour Market Report, a mid-year check-in on the global and Vietnamese job markets with a closer look at three industries: IT and telecoms, electrical and electronics, and Chinese-invested manufacturing.",
+      role: "Across three editions, my role grew from co-leading the report to leading it end to end. Along the way, I built the outline and timeline, coordinated BI, Sales, consultants and industry leaders, designed the key visual and report assets, and ran the social content for each launch. By the latest edition, I was also supervising one marketing executive and three interns.",
+      roleShort: "Grew from co-lead to end-to-end lead across three editions: outline and timeline, cross-team coordination, key visual and launch content; supervised one executive and three interns.",
       approach: [
-        { t: "Outline", d: "Owned the outline and research questions for each edition." },
-        { t: "Industry input", d: "Built the framework with leaders from 16+ industries (20–25 in some editions)." },
-        { t: "Cross-team work", d: "Coordinated BI, Sales and consultants for data, insights and review. [CẦN BỔ SUNG: data sources / sample]" },
-        { t: "Launch", d: "Set the creative concept, designed visual assets and ran the media rollout." }
+        { t: "Outline", d: "Shaped the outline and research questions for each edition." },
+        { t: "Industry input", d: "Gathered input from employers and workers across the 15–23 industries each edition covered, with surveys reaching 3,400+ candidates and 500+ companies in the largest edition." },
+        { t: "Cross-team work", d: "Coordinated the Group’s other brands, BI, Sales, consultants and industry leaders to turn survey data into market insights and review each draft." },
+        { t: "Launch", d: "Set the creative concept, designed the key visual and report assets, and ran social content for each launch." }
       ],
       results: [
-        { value: 300, suffix: "+", label: "media outlets featured it" },
-        { value: 16, suffix: "+", label: "industries in the framework" },
-        { value: 3, label: "editions led (2023, 2025, 2026)" }
+        { value: 3, label: "editions led (2023, 2025, 2026)" },
+        { value: 300, suffix: "+", label: "media outlets featured the report" },
+        { text: "Up to 23", label: "industries covered" }
       ],
       editions: [
-        { year: "2023", title: "Talent Guide 2023", note: "[CẦN BỔ SUNG: theme or headline finding of this edition]", facts: [{ text: "[CẦN BỔ SUNG]", label: "data points / respondents" }, { text: "[CẦN BỔ SUNG]", label: "media mentions" }] },
-        { year: "2025", title: "Talent Guide 2025", note: "[CẦN BỔ SUNG]", facts: [{ text: "[CẦN BỔ SUNG]", label: "data points / respondents" }, { text: "[CẦN BỔ SUNG]", label: "media mentions" }] },
-        { year: "2026", title: "Talent Guide 2026", note: "169-page report on Vietnam’s labour market. [CẦN BỔ SUNG: headline finding]", facts: [{ value: 169, label: "pages" }, { text: "[CẦN BỔ SUNG]", label: "media mentions" }] }
+        { year: "2023", title: "Talent Guide 2023", note: "Salary, bonus and welfare expectations after a year of workforce growth.", facts: [{ value: 23, label: "industries" }, { text: "Salary, bonus & welfare", label: "focus" }] },
+        { year: "2025", title: "Talent Guide 2025", note: "Hiring picks up, led by Sales and Business Development, while salary and promotion drive job changes.", facts: [{ value: 3400, suffix: "+", label: "candidates" }, { value: 500, suffix: "+", label: "companies" }] },
+        { year: "2026", title: "Talent Guide 2026", note: "A 169-page report placing what workers want next to what employers plan, with AI running through both.", facts: [{ value: 1600, suffix: "+", label: "candidates" }, { value: 250, suffix: "+", label: "businesses" }] }
       ],
-      lessons: "[CẦN BỔ SUNG: 1–2 sentences on what you learned]",
-      links: [{ label: "[CẦN BỔ SUNG: link to report or press coverage]", url: "" }]
+      // lessons: dạng danh sách { t: tiêu đề, d: nội dung }
+      lessons: [
+        { t: "Planning a long project", d: "In the first edition, I planned every detail upfront and spent a lot of time re-planning. Now I set clear milestones across the six to seven months and adjust smaller tasks week by week." },
+        { t: "Working across teams", d: "BI, Sales, consultants and industry leaders care about different things, so I adapted how I work with each: precise with data teams, practical with Sales, respectful of busy leaders’ time. Agreeing early on who owns what, and raising issues while there was still time to fix them, kept everyone moving together." },
+        { t: "Holding the launch date", d: "Data checks and reviews always took longer than expected, alongside my other projects. Working backwards from launch, building in buffer and breaking big deadlines into small wins helped me stay calm, and each edition ran more smoothly than the last." },
+        { t: "Leading a small team", d: "At first, I held on to too many tasks myself. I learned to brief clearly and trust each person to own their part, which made the team more confident and gave me room for the bigger picture." },
+        { t: "Designing without a designer", d: "I’m not a trained designer, but someone had to do it. I learned by studying good reports, keeping the visual system simple and building templates the team could reuse." }
+      ],
+      links: [
+        { label: "Talent Guide 2023 · launch announcement ↗", url: "https://www.navigossearch.com/en/articles/talent-guide-2023-is-officially-launched" },
+        { label: "Talent Guide 2025 · launch announcement ↗", url: "https://www.navigossearch.com/en/articles/talent-guide-2025-salary-and-labor-market-report-is-officially-launched" },
+        { label: "Talent Guide 2026 · launch announcement ↗", url: "https://www.navigossearch.com/en/articles/talent-guide-2026-vietnam-labor-market-report-2026-is-officially-launched" },
+        { label: "1H2024 Labour Market Report · launch announcement ↗", url: "https://www.navigossearch.com/en/articles/1H2024-labor-market-report-is-officially-launched" }
+      ]
     },
     {
       slug: "social-growth",
@@ -763,6 +787,16 @@ img[src*="social-"]{object-position:50% 0}
 .ev li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;font-size:16px;align-items:start}
 .ev li::before{content:"✓";width:24px;height:24px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:1px}
 .eds{display:grid;gap:12px}
+.d-sec p+p,.d-sec ul+p{margin-top:14px}
+.ctx-q{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.ctx-q li{display:grid;grid-template-columns:3.6em minmax(0,1fr);column-gap:14px;padding:14px 16px;border-radius:14px;background:var(--paper);border:1px solid var(--hair)}
+.ctx-q b{grid-row:span 2;font-size:20px;font-weight:600;color:var(--blue-4);line-height:1.3}
+.ctx-q span{text-wrap:pretty}
+.ctx-q em{font-style:normal;font-size:14px;color:var(--muted);margin-top:4px}
+.lessons{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.lessons li{display:grid;gap:3px;padding-left:16px;border-left:2px solid var(--sun)}
+.lessons b{font-weight:600}
+.lessons span{color:var(--muted);text-wrap:pretty}
 .ed{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:18px;padding:20px;border-radius:16px;background:var(--paper);border:1px solid var(--hair)}
 .ed .aw-y{font-size:34px}
 .ed h4{margin:0 0 4px;font-size:17px;font-weight:600}
@@ -953,6 +987,8 @@ footer{padding:48px 0 36px;text-align:center;font-size:13.5px;color:var(--muted)
 .res div:nth-child(3n+1){background:var(--blue-1);border-color:#D3E3FB}.res div:nth-child(3n+2){background:var(--sun-1);border-color:#BFE6D5}
 .res strong{display:block;font-size:clamp(36px,4.2vw,52px);line-height:1;letter-spacing:-.045em;font-weight:300;white-space:nowrap}
 .res span{display:block;margin-top:8px;font-size:14px;color:var(--muted);line-height:1.4}
+.res strong span{display:inline;margin:0;font-size:inherit;color:inherit;line-height:inherit}
+.res strong .tx{display:block;white-space:normal;font-size:.62em;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
 .chart{margin-top:18px;background:var(--paper);border:1px solid var(--hair);border-radius:16px;padding:18px 20px}
 .chart h4{margin:0 0 14px;font-size:14px;color:var(--muted);font-weight:600}
 .bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4em;gap:12px;align-items:center;margin:10px 0;font-size:14.5px}
@@ -1123,6 +1159,7 @@ footer{padding:48px 0 36px;text-align:center;font-size:13.5px;color:var(--muted)
 .pj .res div{flex:1;background:#fff;border:1px solid var(--hair);border-radius:14px;padding:12px 14px}
 .pj .res strong{display:block;font-size:26px;font-weight:300;letter-spacing:-.04em;line-height:1}
 .pj .res span{display:block;margin-top:6px;font-size:12px;line-height:1.35;color:var(--muted)}
+.pj .res strong span{display:inline;margin:0;font-size:inherit;color:inherit}
 .pj .role{margin:14px 0 0;font-size:13.5px;line-height:1.5}
 .pj .role b{color:var(--muted);font-weight:600}
 .pj .fmt-sl{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:420px}
@@ -1404,10 +1441,11 @@ const rich = s => esc(s).replace(/\[CẦN BỔ SUNG[^\]]*\]/g, m => `<mark class
 const P = DATA.person;
 
 // Hiển thị 1 con số: có value -> có thể count-up; có text -> hiện nguyên văn
+const fmtN = n => (+n).toLocaleString("en-GB");
 const stat = st => st.value != null
-  ? `<span class="count" data-to="${+st.value}" data-pre="${esc(st.prefix || "")}" data-suf="${esc(st.suffix || "")}">${esc(st.prefix || "")}${+st.value}${esc(st.suffix || "")}</span>`
-  : `<span>${rich(st.text)}</span>`;
-const statPlain = st => st.value != null ? `${esc(st.prefix || "")}${+st.value}${esc(st.suffix || "")}` : rich(st.text);
+  ? `<span class="count" data-to="${+st.value}" data-pre="${esc(st.prefix || "")}" data-suf="${esc(st.suffix || "")}">${esc(st.prefix || "")}${fmtN(st.value)}${esc(st.suffix || "")}</span>`
+  : `<span class="tx">${rich(st.text)}</span>`;
+const statPlain = st => st.value != null ? `${esc(st.prefix || "")}${fmtN(st.value)}${esc(st.suffix || "")}` : rich(st.text);
 
 // Khung ảnh: có ảnh thì lazy-load, chưa có thì hiện khung chờ
 const frame = (img, alt, cls = "") => `<figure class="frame ${cls}">${img
@@ -1614,12 +1652,12 @@ const caseBody = (p, forPrint) => {
     (p.chart ? chartHTML(p.chart) : "");
   const links = `<ul class="d-links">${p.links.map(l => `<li>${l.url ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">${rich(l.label)}</a>` : rich(l.label)}</li>`).join("")}</ul>`;
   return [
-    sec("Context", `<p>${rich(p.context)}</p>`),
+    sec("Context", `<p>${rich(p.context)}</p>` + (p.contextList ? `<ul class="ctx-q">${p.contextList.map(c => `<li><b>${esc(c.year)}</b><span>${rich(c.q)}</span><em>${rich(c.data)}</em></li>`).join("")}</ul>` : "") + (p.contextAfter ? `<p>${rich(p.contextAfter)}</p>` : "")),
     sec("My role", `<p>${rich(p.role)}</p>`),
     sec(p.slug.includes("research") ? "Method" : "Approach", `<ol class="steps">${p.approach.map(s => `<li><div><b>${esc(s.t)}</b><span>${rich(s.d)}</span></div></li>`).join("")}</ol>`),
     !p.results.length && !p.chart ? "" : sec(p.findings ? "Results & findings" : "Results", results + (p.findings ? `<p style="margin-top:14px">${rich(p.findings)}</p>` : "") + (p.status ? `<span class="status">${rich(p.status)}</span>` : "")),
     p.editions ? sec("Editions", `<div class="eds">${p.editions.map(e => `<div class="ed"><span class="aw-y">${esc(e.year)}</span><div><h4>${rich(e.title)}</h4><p>${rich(e.note)}</p>${e.facts ? `<div class="res">${e.facts.map(f => `<div><strong>${forPrint ? statPlain(f) : stat(f)}</strong><span>${esc(f.label)}</span></div>`).join("")}</div>` : ""}</div></div>`).join("")}</div>`) : "",
-    sec("What I learned", `<p>${rich(p.lessons)}</p>`),
+    sec("What I learned", Array.isArray(p.lessons) ? `<ul class="lessons">${p.lessons.map(l => `<li><b>${esc(l.t)}</b><span>${rich(l.d)}</span></li>`).join("")}</ul>` : `<p>${rich(p.lessons)}</p>`),
     sec("Links", links)
   ].join("");
 };
@@ -1705,7 +1743,7 @@ const countUp = el => {
   el.dataset.done = "1";
   if (!motion) return;
   const to = +el.dataset.to, pre = el.dataset.pre || "", suf = el.dataset.suf || "", o = { v: 0 };
-  G.to(o, { v: to, duration: 1.6, ease: "power2.out", onUpdate: () => { el.textContent = pre + Math.round(o.v) + suf; } });
+  G.to(o, { v: to, duration: 1.6, ease: "power2.out", onUpdate: () => { el.textContent = pre + fmtN(Math.round(o.v)) + suf; } });
 };
 const countIn = scope => $$(".count", scope).forEach(countUp);
 
@@ -2189,7 +2227,7 @@ addEventListener("afterprint", () => { $$("details").forEach(d => { d.open = !!d
 const D = DATA, P = D.person;
 const E = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ok = s => s != null && String(s).trim() !== "" && !/CẦN BỔ SUNG/.test(String(s));
-const num = st => st.value != null ? `${E(st.prefix || "")}${+st.value}${E(st.suffix || "")}` : E(st.text);
+const num = st => st.value != null ? `${E(st.prefix || "")}${(+st.value).toLocaleString("en-GB")}${E(st.suffix || "")}` : E(st.text);
 const site = D.site.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 let page = 0;
 const foot = chap => `<div class="sl-foot"><span><b>${E(P.name)}</b> · Portfolio</span><span>${E(chap)}</span><span>${String(++page).padStart(2, "0")}</span></div>`;
@@ -2242,14 +2280,14 @@ const picsOf = p => {
 };
 D.projects.forEach((p, i) => {
   const pics = picsOf(p);
-  const res = (p.results || []).filter(x => ok(x.label) && (x.value != null || ok(x.text))).slice(0, 3);
+  const res = (p.results || []).filter(x => ok(x.label) && (x.value != null || ok(x.text)) && !(p.highlight && x.value != null && x.value === p.highlight.value)).slice(0, 3);
   S.push(slide(`<span class="sl-node" style="top:66px"></span><div class="pj">
     <div><p class="sl-chap">Chapter III · Story ${i + 1} of ${D.projects.length}</p>
       <p class="meta"><span class="t">${E(p.tag)}</span><span>${E(p.org)}</span><span>${E(p.period)}</span></p>
       <h2>${E(p.title)}</h2><p class="hook">${E(p.hook)}</p>
       ${p.highlight ? `<div class="big"><strong>${num(p.highlight)}</strong><span>${E(p.highlight.label)}</span></div>` : p.formats ? `<ul class="fmt-sl">${p.formats.map(f => `<li>${E(f)}</li>`).join("")}</ul>` : ""}
       ${res.length > 1 ? `<div class="res">${res.map(x => `<div><strong>${num(x)}</strong><span>${E(x.label)}</span></div>`).join("")}</div>` : ""}
-      ${ok(p.role) ? `<p class="role"><b>My role · </b>${E(p.role)}</p>` : ""}
+      ${ok(p.role) ? `<p class="role"><b>My role · </b>${E(p.roleShort || p.role)}</p>` : ""}
     </div>
     <div class="pics">${pics.length === 1 ? `<figure class="solo"><img src="${E(pics[0].src)}" alt=""><figcaption>${E(pics[0].caption || "")}</figcaption></figure>` : pics.map((x, k) => `<figure class="p${k}"><img src="${E(x.src)}" alt=""><figcaption>${ok(x.caption) ? E(x.caption) : ""}</figcaption></figure>`).join("")}</div>
   </div>`, "Chapter III · Stories behind the numbers"));
