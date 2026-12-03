@@ -260,10 +260,10 @@ const DATA = {
         { text: "Up to 23", label: "industries covered" }
       ],
       editions: [
-        { year: "2023", url: "https://www.navigossearch.com/en/articles/talent-guide-2023-is-officially-launched", cover: "tg-2023.jpg", title: "Talent Guide 2023", note: "Salary, bonus and welfare expectations after a year of workforce growth.", facts: [{ value: 23, label: "industries" }, { text: "Salary, bonus & welfare", label: "focus" }, { value: 300, suffix: "+", label: "media outlets covered it", kind: "press" }] },
-        { year: "1H2024", url: "https://www.navigossearch.com/en/articles/1H2024-labor-market-report-is-officially-launched", cover: "tg-1h2024.jpg", interim: true, title: "1H2024 Labour Market Report", note: "Mid-year check-in on the global and Vietnamese job markets.", facts: [{ value: 3, label: "industries in focus" }, { text: "IT & telecoms · Electrical & electronics · Chinese-invested manufacturing", label: "" }, { value: 100, label: "media outlets covered it", kind: "press" }] },
+        { year: "2023", url: "https://www.navigossearch.com/en/articles/talent-guide-2023-is-officially-launched", cover: "tg-2023.jpg", title: "Talent Guide 2023", note: "Salary, bonus and welfare expectations after a year of workforce growth.", facts: [{ value: 23, label: "industries" }, { text: "Salary, bonus & welfare", label: "focus" }, { value: 300, suffix: "+", label: "media outlets covered it", kind: "press" }, { text: "Data cited at multiple events", label: "", kind: "press" }] },
+        { year: "1H2024", url: "https://www.navigossearch.com/en/articles/1H2024-labor-market-report-is-officially-launched", cover: "tg-1h2024.jpg", interim: true, title: "1H2024 Labour Market Report", note: "Mid-year check-in on the global and Vietnamese job markets.", facts: [{ value: 3, label: "industries in focus" }, { text: "IT & telecoms · Electrical & electronics · Chinese-invested manufacturing", label: "" }, { value: 100, label: "media outlets covered it", kind: "press" }, { text: "Data cited at multiple events", label: "", kind: "press" }] },
         { year: "2025", url: "https://www.navigossearch.com/en/articles/talent-guide-2025-salary-and-labor-market-report-is-officially-launched", cover: "tg-2025.jpg", title: "Talent Guide 2025", note: "Hiring picks up, led by Sales and Business Development, while salary and promotion drive job changes.", facts: [{ value: 3400, suffix: "+", label: "candidates" }, { value: 500, suffix: "+", label: "companies" }, { value: 300, suffix: "+", label: "media outlets covered it", kind: "press" }, { text: "Data cited at multiple events", label: "", kind: "press" }] },
-        { year: "2026", url: "https://www.navigossearch.com/en/articles/talent-guide-2026-vietnam-labor-market-report-2026-is-officially-launched", cover: "tg-cover.jpg", title: "Talent Guide 2026", note: "A 169-page report placing what workers want next to what employers plan, with AI running through both.", facts: [{ value: 1600, suffix: "+", label: "candidates" }, { value: 250, suffix: "+", label: "businesses" }] }
+        { year: "2026", url: "https://www.navigossearch.com/en/articles/talent-guide-2026-vietnam-labor-market-report-2026-is-officially-launched", cover: "tg-cover.jpg", title: "Talent Guide 2026", note: "A 169-page report placing what workers want next to what employers plan, with AI running through both.", facts: [{ value: 1600, suffix: "+", label: "candidates" }, { value: 250, suffix: "+", label: "businesses" }, { value: 100, suffix: "+", label: "media outlets covered it", kind: "press" }, { text: "Data cited at multiple events", label: "", kind: "press" }] }
       ],
       // lessons: dạng danh sách { t: tiêu đề, d: nội dung }
       lessons: [
@@ -560,8 +560,8 @@ section{position:relative;z-index:1}
 .bridge::after{content:"";flex:none;width:28px;height:1.5px;background:currentColor;opacity:.5}
 
 /* ---------- HERO ---------- */
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(36px,5vw,64px);padding:calc(var(--nav) + 40px) 0 56px;overflow:hidden}
-.hero-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.hero{min-height:min(100svh,880px);display:flex;flex-direction:column;justify-content:center;gap:clamp(36px,5vw,64px);padding:calc(var(--nav) + 40px) 0 56px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 .blob{position:absolute;border-radius:50%;will-change:transform}
 .blob.b1{width:62vmax;height:62vmax;right:-18vmax;top:-22vmax;background:radial-gradient(circle at 40% 40%,rgba(207,226,255,.8),transparent 62%)}
 .blob.b2{width:48vmax;height:48vmax;left:-16vmax;top:12%;background:radial-gradient(circle,var(--sun-1),transparent 64%)}
@@ -625,9 +625,9 @@ section{position:relative;z-index:1}
 .polaroid figcaption{font-family:var(--hand);font-size:24px;font-weight:700;text-align:center;margin-top:10px;line-height:1.1}
 .tape{position:absolute;left:50%;top:-14px;width:96px;height:28px;margin-left:-48px;background:rgba(143,211,184,.75);rotate:-4deg;border-radius:2px}
 .about-side{display:grid;gap:28px}
-.about-tag{margin:0 0 16px;font-size:clamp(22px,2.4vw,30px);font-weight:600;letter-spacing:-.02em;line-height:1.2;color:var(--blue-4);text-wrap:balance}
+.about-tag{margin:0 0 14px;font-size:clamp(20px,1.8vw,24px);font-weight:600;letter-spacing:-.02em;line-height:1.25;color:var(--ink);text-wrap:balance;padding-left:14px;border-left:3px solid var(--sun)}
 .about-tag:empty{display:none}
-.intro{font-size:clamp(18px,1.6vw,21px);line-height:1.55;font-weight:300;letter-spacing:-.005em;margin:0}
+.intro{font-size:clamp(16.5px,1.3vw,18px);line-height:1.7;font-weight:400;color:#2B3A52;text-wrap:pretty;letter-spacing:-.005em;margin:0}
 .facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
 .facts li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--hair);font-size:15px}
 .facts b{font-weight:500;color:var(--muted)}
@@ -1018,7 +1018,7 @@ img[src*="social-"]{object-position:50% 0}
 .fly .f3{left:4%;top:52%;width:30%}.fly .f4{left:36%;top:48%;width:32%}.fly .f5{left:69%;top:56%;width:29%}
 .d-sec.wide{grid-template-columns:1fr}
 /* Desktop: chế độ xếp chồng + ghim */
-.is-stacked .stage{height:100vh;display:flex;align-items:center;padding-top:var(--nav)}
+.is-stacked .stage{height:100vh;display:flex;align-items:flex-start;padding-top:calc(var(--nav) + clamp(16px,3vh,40px))}
 .is-stacked .stack{display:block;position:relative;width:100%;height:clamp(520px,72vh,580px)}
 .is-stacked .card{position:absolute;inset:0;top:calc(var(--i) * 14px);will-change:transform}
 .is-stacked .card-in{height:100%}
@@ -2057,7 +2057,7 @@ if (motion) {
   $$("#main .aw.rv").forEach(el => ST.create({ trigger: el, start: "top 90%", once: true, onEnter: () => el.classList.add("in") }));
   // Đoạn giới thiệu: từng chữ sáng dần theo thanh cuộn
   const introEl = $("#intro");
-  if (!introEl.querySelector("mark")) {
+  if (false && !introEl.querySelector("mark")) {
     introEl.innerHTML = introEl.textContent.split(" ").map(w => `<span class="w">${esc(w)}</span>`).join(" ");
     introEl.classList.add("split");
     G.to("#intro .w", { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: introEl, start: "top 80%", end: "bottom 45%", scrub: true } });
