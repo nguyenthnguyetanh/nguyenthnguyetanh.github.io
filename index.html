@@ -28,7 +28,8 @@ const DATA = {
     positioning: "Brand & Communications Marketer · Part-time Researcher",
     tagline: "“Work quietly, and let the results speak.”",
     taglineHighlight: "let the results speak",   // cụm chữ được tô nổi trong tagline (phải có trong tagline)
-    intro: "I’m a brand and communications marketer based in Ho Chi Minh City, with 4+ years across content, events and research-based reports, mostly for business audiences. My signature work is the Talent Guide, the salary and labour market report I led for three editions. Outside my day job, I join research projects with university lecturers and doctoral researchers, and have co-authored nine conference and journal papers on marketing, trade and the economy. Marketing is a wide field, so I keep learning: new channels, new tools and the skills around them, through work, graduate study and research.",
+    aboutTag: "Marketer by trade, researcher by habit.",   // câu dẫn in đậm phía trên đoạn giới thiệu
+    intro: "I’m a brand and communications marketer in Ho Chi Minh City with 4+ years across agency and in-house roles, from media projects at FBNC Vietnam to supervising marketing at Navigos Search. My signature work is the Talent Guide, the salary and labour market report I led across three editions with leaders from 16+ industries, earning features in 300+ media outlets. Along the way, I’ve grown always-on social channels (+228% engagement on a minimal budget), delivered 15+ client events and led a small team. Outside work, I join research projects with university lecturers, which has taught me to start from evidence, and I bring that habit into my marketing work. Next, I hope to grow into a senior or manager role in brand and communications, where I can contribute more to how a brand tells its story.",
     location: "Ho Chi Minh City, Vietnam",
     email: "nguyennguyetanh2010@gmail.com",
     linkedin: "https://www.linkedin.com/in/nguyenthnguyetanh/",
@@ -624,7 +625,9 @@ section{position:relative;z-index:1}
 .polaroid figcaption{font-family:var(--hand);font-size:24px;font-weight:700;text-align:center;margin-top:10px;line-height:1.1}
 .tape{position:absolute;left:50%;top:-14px;width:96px;height:28px;margin-left:-48px;background:rgba(143,211,184,.75);rotate:-4deg;border-radius:2px}
 .about-side{display:grid;gap:28px}
-.intro{font-size:clamp(19px,1.9vw,23px);line-height:1.55;font-weight:300;letter-spacing:-.005em;margin:0}
+.about-tag{margin:0 0 16px;font-size:clamp(22px,2.4vw,30px);font-weight:600;letter-spacing:-.02em;line-height:1.2;color:var(--blue-4);text-wrap:balance}
+.about-tag:empty{display:none}
+.intro{font-size:clamp(18px,1.6vw,21px);line-height:1.55;font-weight:300;letter-spacing:-.005em;margin:0}
 .facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
 .facts li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--hair);font-size:15px}
 .facts b{font-weight:500;color:var(--muted)}
@@ -811,10 +814,13 @@ img[src*="social-"]{object-position:50% 0}
 .ic{width:22px;height:22px;flex:none}
 .swipe{display:none}
 .ig-learn article:nth-child(odd) .more summary::after{background:#fff}
-.ig-lead{font-size:19px!important;max-width:60ch!important;text-wrap:pretty}
+.ig-lead{font-size:19px!important;max-width:none!important;text-wrap:pretty}
 .ig-kicker{margin:26px 0 12px!important;font-size:13px!important;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-4)}
 .snap{display:grid;gap:14px}
 .ig-q{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ig-q{row-gap:0}
+.ig-q article{grid-row:span 3;display:grid!important;grid-template-rows:subgrid;row-gap:10px}
+.ig-q .more{margin-top:0}
 .ig-q article{position:relative;padding:22px 22px 18px;border-radius:18px;background:var(--paper);border:1px solid var(--hair);display:flex;flex-direction:column;gap:10px;overflow:hidden}
 .ig-q article::before{content:"?";position:absolute;right:14px;top:-10px;font-size:110px;font-weight:600;line-height:1;color:var(--blue-1)}
 .ig-q .yr,.ig-eds .yr{position:relative;font-size:30px;font-weight:300;letter-spacing:-.03em;color:var(--blue-4);line-height:1}
@@ -824,7 +830,7 @@ img[src*="social-"]{object-position:50% 0}
 .more summary::-webkit-details-marker{display:none}
 .more summary::after{content:"+";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--blue-1);font-size:13px;line-height:1}
 .more[open] summary::after{content:"–"}
-.more p{margin:8px 0 0!important;font-size:14.5px!important;color:var(--muted);line-height:1.55}
+.more p{margin:8px 0 0!important;font-size:14.5px!important;color:var(--muted);line-height:1.55;max-width:none!important;text-wrap:pretty}
 .ig-role{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:stretch;margin-bottom:14px}
 .ig-grow{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:22px;border-radius:18px;background:linear-gradient(160deg,var(--blue-1),#fff)}
 .ig-grow span{align-self:flex-start;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--hair);font-weight:500;font-size:15px}
@@ -853,7 +859,14 @@ img[src*="social-"]{object-position:50% 0}
 .ig-flow b{font-size:16px;font-weight:600}
 .ig-flow li>span:last-child{font-size:14px;color:var(--muted);line-height:1.45;text-wrap:balance}
 /* Editions: ít khung, phân cấp chữ rõ (năm lớn > tóm tắt > số liệu > link) */
-.ig-eds{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.ig-eds{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:18px;row-gap:0}
+.ig-eds article{grid-row:span 5;display:grid!important;grid-template-rows:subgrid}
+.ig-eds .bd{display:contents!important}
+.ig-eds .hd,.ig-eds .sum,.ig-eds .mid,.ig-eds .ed-foot{padding-left:20px;padding-right:20px}
+.ig-eds .hd{padding-top:18px}
+.ig-eds .mid{padding-bottom:4px}
+.ig-eds .ed-foot{padding-bottom:20px}
+.ig-eds .ed-stats{margin-top:16px}
 .ig-eds article{border-radius:18px;background:#fff;box-shadow:0 1px 0 var(--hair),0 18px 36px -28px rgba(20,35,58,.35);overflow:hidden;display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s}
 .ig-eds article:hover{transform:translateY(-4px);box-shadow:0 1px 0 var(--hair),0 26px 44px -26px rgba(20,35,58,.4)}
 .ig-eds article.interim{background:var(--paper);box-shadow:inset 0 0 0 1px var(--hair)}
@@ -872,7 +885,8 @@ img[src*="social-"]{object-position:50% 0}
 .ed-stats small{font-size:12.5px;color:var(--muted);line-height:1.3}
 .ig-eds .ed-note{margin:12px 0 0!important;font-size:13px!important;color:var(--muted)!important;line-height:1.45}
 .ig-eds .ed-note b{font-weight:600;color:var(--ink)}
-.ed-foot{margin-top:auto;padding-top:18px;display:flex;flex-direction:column;gap:12px}
+.ed-foot{padding-top:18px;display:flex;flex-direction:column;gap:12px}
+.ig-eds .cta{margin-top:auto}
 .ed-press{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13px;color:var(--muted)}
 .ed-press .ic{width:16px;height:16px;color:var(--sun)}
 .ed-press b{color:var(--ink);font-weight:600}
@@ -898,6 +912,10 @@ img[src*="social-"]{object-position:50% 0}
   .snap{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:2px 20px 10px;scrollbar-width:none}
   .snap::-webkit-scrollbar{display:none}
   .snap>article{flex:none;width:78%;scroll-snap-align:start}
+  .ig-eds article{display:flex!important;flex-direction:column}
+  .ig-q article{display:flex!important}
+  .ig-eds .ed-foot{margin-top:auto}
+  br.dk{display:none}
   .ig-role{grid-template-columns:1fr}.ig-hats{grid-row:auto}
   .ig-flow{grid-template-columns:1fr 1fr;row-gap:22px}.ig-flow::before{display:none}
   .ig-links{grid-template-columns:1fr}
@@ -1407,6 +1425,7 @@ footer{padding:48px 0 36px;text-align:center;font-size:13.5px;color:var(--muted)
       <p class="lead">Where the story begins: who I am, how I work and where I’m headed next.</p>
       <div class="about-grid">
         <div>
+          <p class="about-tag" id="about-tag"></p>
           <p class="intro" id="intro"></p>
           <ul class="facts" id="facts" style="margin-top:32px"></ul>
         </div>
@@ -1434,7 +1453,7 @@ footer{padding:48px 0 36px;text-align:center;font-size:13.5px;color:var(--muted)
       <span class="cnode" data-node data-anchor><i></i></span>
       <p class="chap">Chapter III</p>
       <h2 class="title">Stories behind the <em>numbers</em></h2>
-      <p class="lead" style="margin-bottom:0">Every good book has a few chapters you return to. These are mine: five stories from my work, each with its own cover. Turn to any page to read the rest.</p>
+      <p class="lead" style="margin-bottom:0">Five stories from my work: a report, a social channel, a run of events, a stack of writing and a folder of designs. Each one covers where it started, what I did and what I took away. Turn to any page to begin.</p>
     </div>
     <div class="stage" id="stage">
       <div class="wrap">
@@ -1594,6 +1613,7 @@ $("#about-photo").innerHTML = P.photoAbout ? `<span class="ap-glow" aria-hidden=
 $$(".title").forEach(t => t.insertAdjacentHTML("beforeend", `<svg class="squig" viewBox="0 0 140 16" aria-hidden="true"><path d="M3 10c14-8 22-8 30 0s16 8 26 0 18-8 28 0 18 8 26 0 14-6 24-2"/></svg>`));
 
 $("#intro").innerHTML = rich(P.intro);
+$("#about-tag").textContent = P.aboutTag || "";
 $("#facts").innerHTML = DATA.quickFacts.map(f => `<li><b>${esc(f.k)}</b><span>${rich(f.v)}</span></li>`).join("");
 $("#ids2").innerHTML = idPills();
 $("#mail-btn").href = "mailto:" + P.email;
@@ -1784,7 +1804,7 @@ const caseInfographic = (p, forPrint) => {
   const R = p.roleViz;
   const team = R.team ? `<div class="ig-team"><div class="av">${"<i class=\"x\"></i>".repeat(R.team.exec)}${"<i></i>".repeat(R.team.interns)}</div><p><b>${R.team.exec} marketing executive + ${R.team.interns} interns</b><span>${esc(R.team.note)}</span></p></div>` : "";
   return [
-    wide("Context", `<p class="ig-lead">${rich(p.context.replace(/ Each edition set out.*$/, ""))}</p>
+    wide("Context", `<p class="ig-lead">${rich(p.context.replace(/ Each edition set out.*$/, "")).replace(/\. /g, ".<br class=\"dk\"> ")}</p>
       <p class="ig-kicker">Each edition set out to answer one question</p>
       ${swipe}<div class="ig-q snap">${p.contextList.map(c => `<article><span class="yr">${esc(c.year)}</span><h4>${rich(c.qs)}</h4>${more("Full question", c.q)}</article>`).join("")}</div>`),
     wide("My role", `<div class="ig-role">
@@ -1798,10 +1818,10 @@ const caseInfographic = (p, forPrint) => {
       const pressN = press.filter(f => f.value != null), pressT = press.filter(f => f.value == null);
       const cov = e.cover ? `<${e.url ? `a href="${esc(e.url)}" target="_blank" rel="noopener" tabindex="-1"` : "span"} class="cv"><img src="${esc(e.cover)}" alt="${esc(e.title)} cover" loading="lazy"></${e.url ? "a" : "span"}>` : "";
       return `<article class="${e.interim ? "interim" : ""}">${cov}<div class="bd">
-        <span class="kk">${e.interim ? "Mid-year report" : "Talent Guide"}</span><span class="yr">${esc(e.year)}</span>
-        <p>${rich(e.note)}</p>
-        ${nums.length ? `<ul class="ed-stats">${nums.map(f => `<li><b>${forPrint ? statPlain(f) : stat(f)}</b><small>${esc(f.label)}</small></li>`).join("")}</ul>` : ""}
-        ${txt.map(f => `<p class="ed-note">${f.label ? `<b>${esc(f.label[0].toUpperCase() + f.label.slice(1))}:</b> ` : ""}${rich(f.text)}</p>`).join("")}
+        <div class="hd"><span class="kk">${e.interim ? "Mid-year report" : "Talent Guide"}</span><span class="yr">${esc(e.year)}</span></div>
+        <p class="sum">${rich(e.note)}</p>
+        <div class="mid">${nums.length ? `<ul class="ed-stats">${nums.map(f => `<li><b>${forPrint ? statPlain(f) : stat(f)}</b><small>${esc(f.label)}</small></li>`).join("")}</ul>` : ""}
+        ${txt.map(f => `<p class="ed-note">${f.label ? `<b>${esc(f.label[0].toUpperCase() + f.label.slice(1))}:</b> ` : ""}${rich(f.text)}</p>`).join("")}</div>
         <div class="ed-foot">${press.length ? `<div class="ed-press">${icon("news")}${pressN.map(f => `<span><b>${forPrint ? statPlain(f) : stat(f)}</b> ${esc(f.label.replace(/ covered it$/, ""))}</span>`).join("")}${pressT.map(f => `<i>${rich(f.text)}</i>`).join("")}</div>` : ""}
         ${e.url ? `<a class="cta" href="${esc(e.url)}" target="_blank" rel="noopener" aria-label="Read the ${esc(e.title)} launch">Read the launch <span aria-hidden="true">↗</span></a>` : ""}</div>
       </div></article>`;
@@ -2428,7 +2448,7 @@ S.push(slide(head("In this book", "Contents", "") + `<ol class="toc-sl">${chapte
 // 3. About
 S.push(slide(`<div style="display:grid;grid-template-columns:1fr 330px;gap:56px">
   <div>${head("Chapter I", "About <em>me</em>", "")}
-    <p style="margin:0 0 18px;font-size:17px;line-height:1.55;font-weight:300">${E(P.intro)}</p>
+    ${P.aboutTag ? `<p style="margin:0 0 8px;font-size:20px;font-weight:600;color:#4A7BC8;letter-spacing:-.01em">${E(P.aboutTag)}</p>` : ""}<p style="margin:0 0 14px;font-size:14.5px;line-height:1.5;font-weight:300">${E(P.intro)}</p>
     <ul class="facts-sl">${D.quickFacts.filter(f => ok(f.v)).map(f => `<li><b>${E(f.k)}</b><span>${E(f.v)}</span></li>`).join("")}</ul></div>
   <div style="position:relative">
     <span class="arch" style="left:20px;right:20px;top:110px;bottom:40px"></span>
