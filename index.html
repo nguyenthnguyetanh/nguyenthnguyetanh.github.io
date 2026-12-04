@@ -1949,6 +1949,15 @@ html.bk-on,html.bk-on body{overflow:hidden}
 .has-cursor .cursor .plane{display:none}
 .has-cursor .cursor .cur-ring{opacity:1}
 .has-cursor .cursor:not(.view):not(.hover) .cur-ring{width:12px;height:12px;left:-6px;top:-6px;background:var(--ink);border-color:var(--ink)}
+
+/* lối quay về kệ: nút nổi có chữ + nút ở cuối mỗi chương */
+.br-shelf{display:inline-flex;align-items:center;gap:6px;margin-right:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--hair);background:#fff;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;vertical-align:middle;transition:border-color .3s,color .3s}
+.br-shelf:hover{border-color:var(--blue-4);color:var(--blue-4)}
+.br-shelf i{display:flex;gap:2px;align-items:flex-end}
+.br-shelf i b{width:3px;border-radius:1px;background:var(--blue-4)}
+.br-shelf i b:nth-child(1){height:9px}.br-shelf i b:nth-child(2){height:12px;background:var(--sun)}.br-shelf i b:nth-child(3){height:8px;background:#5BB6C8}
+@media (max-width:700px){.to-shelf{left:50%;bottom:16px;transform:translate(-50%,14px)}.to-shelf.on{transform:translate(-50%,0)}.br-shelf{display:flex;margin:0 0 10px}}
+@media print{.br-shelf{display:none}}
 /* ===== Giá sách trong intro ===== */
 .bk-acts{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
 .bk-acts .bk-begin{margin-top:0}
@@ -2216,7 +2225,7 @@ html.bk-on,html.bk-on body{overflow:hidden}
     if (e.target.closest("#bk-skip")) return;
     if (!el.classList.contains("shelf")) { e.preventDefault(); open(); return; }
     var a = e.target.closest("[data-go]");
-    if (a) { e.preventDefault(); target = a.dataset.go; if (a.closest("#sh-row")) { a.classList.add("pulled"); if (wide()) { var id = target; target = null; setTimeout(function () { if (!window.__bkRead(id)) { target = id; leave(); } }, reduce ? 0 : 420); } else setTimeout(leave, reduce ? 0 : 520); } else leave(); }
+    if (a) { e.preventDefault(); target = a.dataset.go; if (a.closest("#sh-row")) { a.classList.add("pulled"); if (wide()) { var id = target; target = null; setTimeout(function () { if (!window.__bkRead(id)) { target = id; leave(); } }, reduce ? 0 : 420); } else { window.__fromShelf = { ch: RD.items.findIndex(function (x) { return x.id === target; }), pg: 0 }; setTimeout(function () { leave(); dispatchEvent(new Event("shelf:left")); }, reduce ? 0 : 520); } } else leave(); }
     else if (e.target.closest("#bk-begin")) leave();
     else if (e.target.closest("#sh-pdf")) { finish(); setTimeout(function () { var b = document.querySelector(".nav .js-pdf"); if (b) b.click(); }, 300); }
     else if (e.target.closest("#sh-all")) { target = null; leave(); setTimeout(function () { window.scrollTo({ top: 0, behavior: "auto" }); }, 300); }
@@ -2334,7 +2343,7 @@ html.bk-on,html.bk-on body{overflow:hidden}
         </div>
         <figure class="about-photo" id="about-photo"></figure>
       </div>
-      <p class="bridge" data-to="experience"><span class="bk">Next chapter</span>Experience</p>
+      <p class="bridge" data-to="experience"><button type="button" class="br-shelf js-shelf"><i aria-hidden="true"><b></b><b></b><b></b></i>Back to the shelf</button><span class="bk">Next chapter</span>Experience</p>
     </div>
   </section>
 
@@ -2346,7 +2355,7 @@ html.bk-on,html.bk-on body{overflow:hidden}
       <h2 class="title"><em>Experience</em></h2>
       <p class="lead" id="xp-lead"></p>
       <ol class="rows" id="xp"></ol>
-      <p class="bridge" data-to="work"><span class="bk">Next chapter</span>Stories behind the numbers</p>
+      <p class="bridge" data-to="work"><button type="button" class="br-shelf js-shelf"><i aria-hidden="true"><b></b><b></b><b></b></i>Back to the shelf</button><span class="bk">Next chapter</span>Stories behind the numbers</p>
     </div>
   </section>
 
@@ -2365,7 +2374,7 @@ html.bk-on,html.bk-on body{overflow:hidden}
       </div>
     </div>
     <div class="wrap" style="padding-bottom:clamp(56px,7vw,104px)">
-      <p class="bridge" data-to="research"><span class="bk">Next chapter</span>Research &amp; insights</p>
+      <p class="bridge" data-to="research"><button type="button" class="br-shelf js-shelf"><i aria-hidden="true"><b></b><b></b><b></b></i>Back to the shelf</button><span class="bk">Next chapter</span>Research &amp; insights</p>
       <span class="mark g" style="--ay:100%" data-anchor></span>
     </div>
   </section>
@@ -2379,7 +2388,7 @@ html.bk-on,html.bk-on body{overflow:hidden}
       <p class="lead" id="research-lead"></p>
       <div class="ri" id="ri"></div>
       <div id="research-teaser"></div>
-      <p class="bridge" data-to="awards"><span class="bk">Next chapter</span>Awards &amp; foundations</p>
+      <p class="bridge" data-to="awards"><button type="button" class="br-shelf js-shelf"><i aria-hidden="true"><b></b><b></b><b></b></i>Back to the shelf</button><span class="bk">Next chapter</span>Awards &amp; foundations</p>
     </div>
   </section>
 
@@ -2398,7 +2407,7 @@ html.bk-on,html.bk-on body{overflow:hidden}
         <div><h3 class="sub">Skills &amp; languages</h3><div id="skills-home"></div></div>
       </div>
       <span class="mark g" style="--ay:calc(100% + 40px)" data-anchor></span>
-      <p class="bridge" data-to="contact"><span class="bk">Next chapter</span>Let’s talk</p>
+      <p class="bridge" data-to="contact"><button type="button" class="br-shelf js-shelf"><i aria-hidden="true"><b></b><b></b><b></b></i>Back to the shelf</button><span class="bk">Next chapter</span>Let’s talk</p>
     </div>
   </section>
 
@@ -2907,6 +2916,7 @@ dlForm.addEventListener("submit", e => {
   const lbl = ts.lastChild;
   const upd = () => { const back = !!window.__fromShelf; lbl.textContent = back ? "Back to the shelf" : "The shelf"; ts.classList.toggle("on", back && !document.documentElement.classList.contains("bk-on")); };
   $("#nav-shelf").addEventListener("click", () => window.showIntro && window.showIntro());
+  document.addEventListener("click", e => { const b = e.target.closest(".js-shelf"); if (b) { e.preventDefault(); e.stopPropagation(); window.showShelf && window.showShelf(true); } }, true);
   addEventListener("scroll", upd, { passive: true }); addEventListener("bk:done", () => setTimeout(upd, 500)); addEventListener("shelf:left", upd); upd();
   ts.addEventListener("click", () => { ts.classList.remove("on"); window.showShelf && window.showShelf(true); });
 }
