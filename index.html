@@ -26,7 +26,13 @@ const DATA = {
     aka: ["Anna Nguyen", "Anh Nguyen Thi Nguyet", "Na"],
     greeting: "Hi, I’m Anh, or Na to most people.",
     positioning: "Brand & Communications Marketer · Part-time Researcher",
-    tagline: "“Work quietly, and let the results speak.”",
+    // proof: 3 con số chứng minh, hiện ngay dưới tên trên bìa
+  proof: [
+    { v: "300+", l: "media outlets featured my Talent Guide report" },
+    { v: "+228%", l: "social engagement on a minimal budget" },
+    { v: "9", l: "published research papers since 2020" }
+  ],
+  tagline: "“Work quietly, and let the results speak.”",
     taglineHighlight: "let the results speak",   // cụm chữ được tô nổi trong tagline (phải có trong tagline)
     aboutTag: "Marketer by trade, researcher by habit.",   // câu dẫn in đậm phía trên đoạn giới thiệu
     intro: "I’m a brand and communications marketer in Ho Chi Minh City with 4+ years across agency and in-house roles, from media projects at FBNC Vietnam to supervising marketing at Navigos Search. My signature work is the Talent Guide, the salary and labour market report I led across three editions with leaders from 16+ industries, earning features in 300+ media outlets. Along the way, I’ve grown always-on social channels (+228% engagement on a minimal budget), delivered 15+ client events and led a small team. Outside work, I join research projects with university lecturers, which has taught me to start from evidence, and I bring that habit into my marketing work. Next, I hope to grow into a senior or manager role in brand and communications, where I can contribute more to how a brand tells its story.",
@@ -198,6 +204,9 @@ const DATA = {
   },
 
   // agenda: mục lục ngay sau bìa (id = id của chương trên trang)
+  // testimonials: trích dẫn thật từ sếp/khách hàng (cần sự đồng ý của họ). Để trống thì phần này tự ẩn.
+  // Ví dụ: { quote: "…", name: "Họ tên", role: "Chức danh, Công ty" }
+  testimonials: [],
   agenda: {
     foreword: "Inside are five chapters about my work in brand, communications and research: what I did, how I did it and what I took away.",
     lead: "About five minutes to skim. Short on time? Start with Chapter III.",
@@ -623,6 +632,9 @@ section{position:relative;z-index:1}
 .hero{min-height:min(100svh,880px);display:flex;flex-direction:column;justify-content:center;gap:clamp(36px,5vw,64px);padding:calc(var(--nav) + 40px) 0 56px;overflow:hidden}
 .hero-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 .blob{position:absolute;border-radius:50%;will-change:transform}
+.off,.off *{animation-play-state:paused!important}
+.nav{-webkit-backdrop-filter:saturate(140%) blur(8px)!important;backdrop-filter:saturate(140%) blur(8px)!important}
+.cur-ring{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .blob.b1{width:62vmax;height:62vmax;right:-18vmax;top:-22vmax;background:radial-gradient(circle at 40% 40%,rgba(207,226,255,.8),transparent 62%)}
 .blob.b2{width:48vmax;height:48vmax;left:-16vmax;top:12%;background:radial-gradient(circle,var(--sun-1),transparent 64%)}
 .blob.b3{opacity:.6;width:26vmax;height:26vmax;left:38%;top:12%;background:radial-gradient(circle,var(--blue-1),transparent 66%)}
@@ -1882,24 +1894,56 @@ html.bk-on,html.bk-on body{overflow:hidden}
 .rd-link:hover{color:#fff;text-decoration-color:#9FDDC6}
 .rd-btn.light{background:#F4F8FC;color:var(--ink);border-color:#F4F8FC}
 .rd-btn.light:hover{background:#9FDDC6}
-/* lưới điểm nhấn Chapter III */
-.hl-sl{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:10px;height:452px}
-.hl-c{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--hair);cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s}
-.hl-c:hover{transform:translateY(-4px);box-shadow:0 18px 30px -20px rgba(20,35,58,.5)}
-.hl-c .ph{display:block;aspect-ratio:1/1;overflow:hidden;background:var(--blue-1)}
-.hl-c img{width:100%;height:100%;object-fit:cover;object-position:top}
-.hl-c .tx{display:flex;flex-direction:column;gap:4px;padding:14px 14px 16px;flex:1}
-.hl-c small{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--blue-4)}
-.hl-c strong{font-size:40px;font-weight:300;letter-spacing:-.04em;line-height:1;color:var(--ink);margin-top:4px}
+/* lưới điểm nhấn Chapter III: ảnh tràn thẻ, lớp phủ màu, số liệu đè trên ảnh */
+.hl-sl{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:4px;height:470px}
+.hl-c{position:relative;border-radius:16px;overflow:hidden;background:var(--c);cursor:pointer;color:#fff;isolation:isolate;transition:transform .35s var(--ease),box-shadow .35s}
+.hl-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.04);transition:transform .7s var(--ease);filter:saturate(.9)}
+.hl-c .sh{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,22,54,.15) 0%,rgba(10,22,54,.05) 25%,color-mix(in srgb,var(--c) 85%,#0A1636) 62%,color-mix(in srgb,var(--c) 70%,#050B1A) 100%)}
+.hl-c:hover{transform:translateY(-6px);box-shadow:0 26px 40px -22px rgba(10,22,54,.7)}
+.hl-c:hover img{transform:scale(1.1)}
+.hl-c .tg{position:absolute;left:12px;top:12px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hl-c .tx{position:absolute;left:0;right:0;bottom:0;padding:16px 16px 18px;display:flex;flex-direction:column;gap:3px}
+.hl-c strong{font-size:46px;font-weight:300;letter-spacing:-.045em;line-height:1}
+.hl-c strong.w{font-size:34px}
 .hl-c strong span{font:inherit;color:inherit}
-.hl-c .l{font-size:11.5px;color:var(--muted);line-height:1.35}
-.hl-c .f{font-size:12px;color:var(--muted);line-height:1.4;margin-top:4px}
-.hl-c b{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;line-height:1.3}
+.hl-c .l{font-size:11.5px;color:rgba(255,255,255,.78);line-height:1.35}
+.hl-c b{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.22);font-size:14px;font-weight:600;line-height:1.3}
+.hl-c .go{font-style:normal;font-size:12px;font-weight:600;color:#9FDDC6;margin-top:6px;opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s var(--ease)}
+.hl-c:hover .go{opacity:1;transform:none}
 /* quay lại kệ từ trang case study / trang chủ */
 .d-shelf{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;margin-left:12px}
 .d-shelf:hover{background:var(--blue-4)}
 .d-shelf[hidden]{display:none}
 @media (max-width:600px){.d-shelf span{display:none}}
+
+/* ===== Bìa: 3 con số chứng minh ===== */
+.proof{list-style:none;margin:22px 0 26px;padding:0;display:flex;gap:0;max-width:560px}
+.proof li{flex:1;display:flex;flex-direction:column;gap:4px;padding:0 18px;border-left:1px solid var(--hair)}
+.proof li:first-child{padding-left:0;border-left:0}
+.proof b{font-size:clamp(26px,2.6vw,34px);font-weight:600;letter-spacing:-.035em;line-height:1;color:var(--ink)}
+.proof span{font-size:12.5px;line-height:1.35;color:var(--muted)}
+@media (max-width:520px){.proof li{padding:0 10px}.proof b{font-size:24px}.proof span{font-size:11.5px}}
+/* menu: nút kệ sách */
+.nav-shelf{display:inline-flex;align-items:center;gap:7px;margin-right:10px;padding:7px 12px;border-radius:999px;border:1px solid var(--hair);background:#fff;font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;transition:border-color .3s,color .3s}
+.nav-shelf:hover{border-color:var(--blue-4);color:var(--blue-4)}
+.nav-shelf i{display:flex;gap:2px;align-items:flex-end}
+.nav-shelf i b{width:3px;border-radius:1px;background:var(--blue-4)}
+.nav-shelf i b:nth-child(1){height:10px}.nav-shelf i b:nth-child(2){height:13px;background:var(--sun)}.nav-shelf i b:nth-child(3){height:9px;background:#5BB6C8}
+@media print{.nav-shelf,.proof{display:none}}
+@media (max-width:600px){.nav-shelf{padding:8px 10px;margin-right:6px}.nav-shelf span{display:none}.nav .js-pdf span{font-size:0}.nav .js-pdf span::before{content:"PDF ↓";font-size:13px}.brand-sub{display:none}}
+/* lời chứng thực */
+.quotes:empty{display:none}
+.quotes{display:grid;gap:12px;margin:18px 0}
+.quote{margin:0;padding:16px 18px;border-radius:14px;background:#fff;box-shadow:0 1px 0 var(--hair)}
+.quote blockquote{margin:0 0 8px;font-size:15.5px;line-height:1.55}
+.quote figcaption{font-size:13px;color:var(--muted)}
+.quote b{color:var(--ink);font-weight:600}
+/* bớt chuyển động trang trí */
+.collage.ready .pc,.no-motion .collage .pc,.about-photo img{animation:none!important}
+/* con trỏ: chấm tròn gọn thay máy bay giấy */
+.has-cursor .cursor .plane{display:none}
+.has-cursor .cursor .cur-ring{opacity:1}
+.has-cursor .cursor:not(.view):not(.hover) .cur-ring{width:12px;height:12px;left:-6px;top:-6px;background:var(--ink);border-color:var(--ink)}
 /* ===== Giá sách trong intro ===== */
 .bk-acts{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
 .bk-acts .bk-begin{margin-top:0}
@@ -2185,7 +2229,10 @@ html.bk-on,html.bk-on body{overflow:hidden}
   document.getElementById("sh-row").addEventListener("pointerleave", function () { tip.textContent = tip0; });
   el.addEventListener("pointermove", function (e) { if (e.pointerType === "touch") return; lastMove = performance.now(); tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; start(); });
   addEventListener("keydown", function (e) { if (done) return; if (e.key === "Escape") finish(); else if (!el.classList.contains("shelf") && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(); } });
-  if (/^#\/./.test(location.hash) || /[?&]nointro/.test(location.search)) { el.hidden = true; return; }
+  // Intro chỉ tự hiện 1 lần mỗi phiên (mở tab mới mới thấy lại); nút "Shelf" trên menu vẫn mở lại kệ sách
+  var seen = false; try { seen = sessionStorage.getItem("bkSeen") === "1"; } catch (e) {}
+  if (seen || /^#\/./.test(location.hash) || /[?&]nointro/.test(location.search)) { el.hidden = true; return; }
+  try { sessionStorage.setItem("bkSeen", "1"); } catch (e) {}
   show();
 })();
 </script>
@@ -2203,6 +2250,7 @@ html.bk-on,html.bk-on body{overflow:hidden}
       <li><a href="#awards" data-scroll>Awards</a></li>
       <li><a href="#contact" data-scroll>Contact</a></li>
     </ul>
+    <button type="button" class="nav-shelf" id="nav-shelf" title="Open the shelf: pick a chapter"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Shelf</span></button>
     <a class="btn small magnetic js-pdf" href="#"><span>Download PDF</span></a>
   </div>
 </header>
@@ -2217,11 +2265,12 @@ html.bk-on,html.bk-on body{overflow:hidden}
     <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
     <div class="wrap hero-grid">
       <div>
-        <p class="chap book-eyebrow">A portfolio in five chapters <button type="button" class="to-cover" id="to-cover" title="See the book cover again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13v4H6a2 2 0 0 1-2-2z"/></svg>Back to the cover</button></p>
+        <p class="chap book-eyebrow">A portfolio in five chapters</p>
         <span class="hello" id="hello"></span>
         <h1 class="name" id="name"></h1>
         <p class="pos" id="pos"></p>
         <p class="tag" id="tag"></p>
+        <ul class="proof" id="proof"></ul>
         <div class="ctas">
           <a class="btn magnetic" href="#about" data-scroll><span>Start reading</span></a>
           <a class="btn ghost magnetic" href="#work" data-scroll><span>Skip to the stories</span></a>
@@ -2242,7 +2291,7 @@ html.bk-on,html.bk-on body{overflow:hidden}
   </section>
 
   <!-- MỤC LỤC: cho người xem biết sắp đọc gì -->
-  <section class="band agenda" id="agenda" aria-labelledby="ag-title">
+  <section class="band agenda" id="agenda" aria-labelledby="ag-title" hidden>
     <div class="wrap">
       <div class="ag-book">
         <div class="ag-page ag-fw">
@@ -2274,6 +2323,7 @@ html.bk-on,html.bk-on body{overflow:hidden}
         <div>
           <p class="about-tag" id="about-tag"></p>
           <p class="intro" id="intro"></p>
+          <div class="quotes" id="quotes"></div>
           <ul class="facts" id="facts" style="margin-top:32px"></ul>
         </div>
         <figure class="about-photo" id="about-photo"></figure>
@@ -2485,6 +2535,9 @@ $$(".title").forEach(t => t.insertAdjacentHTML("beforeend", `<svg class="squig" 
 
 $("#intro").innerHTML = rich(P.intro);
 $("#about-tag").textContent = P.aboutTag || "";
+$("#proof").innerHTML = (P.proof || []).map(x => `<li><b>${esc(x.v)}</b><span>${esc(x.l)}</span></li>`).join("");
+// Lời chứng thực (chỉ hiện khi có trích dẫn thật, đã được người đó đồng ý)
+{ const T = DATA.testimonials || []; if (T.length) $("#quotes").innerHTML = T.map(t => `<figure class="quote"><blockquote>“${esc(t.quote)}”</blockquote><figcaption><b>${esc(t.name)}</b>${t.role ? ` · ${esc(t.role)}` : ""}</figcaption></figure>`).join(""); }
 // Mục lục (agenda)
 $("#ag-lead").textContent = DATA.agenda.lead;
 $("#ag-fw").textContent = DATA.agenda.foreword;
@@ -2842,12 +2895,12 @@ dlForm.addEventListener("submit", e => {
     if (dlLast && dlLast.focus) dlLast.focus({ preventScroll: true });
   }, 60);
 });
-$("#to-cover").addEventListener("click", () => window.showIntro && window.showIntro());
 // Nút "The shelf": hiện khi đã cuộn qua bìa, bấm để quay lại kệ chọn chương khác
 {
   const ts = $("#to-shelf");
   const lbl = ts.lastChild;
-  const upd = () => { const back = !!window.__fromShelf; lbl.textContent = back ? "Back to the shelf" : "The shelf"; ts.classList.toggle("on", (back || scrollY > innerHeight * 0.6) && !document.documentElement.classList.contains("bk-on")); };
+  const upd = () => { const back = !!window.__fromShelf; lbl.textContent = back ? "Back to the shelf" : "The shelf"; ts.classList.toggle("on", back && !document.documentElement.classList.contains("bk-on")); };
+  $("#nav-shelf").addEventListener("click", () => window.showShelf && window.showShelf(false));
   addEventListener("scroll", upd, { passive: true }); addEventListener("bk:done", () => setTimeout(upd, 500)); addEventListener("shelf:left", upd); upd();
   ts.addEventListener("click", () => { ts.classList.remove("on"); window.showShelf && window.showShelf(true); });
 }
@@ -2883,6 +2936,7 @@ const countIn = scope => $$(".count", scope).forEach(countUp);
 /* Pháo giấy nhỏ: các chấm màu bay ra từ một phần tử (chỉ transform/opacity) */
 const SPARK_COLORS = ["#8FD3B8", "#4A7BC8", "#5BB6C8", "#9CC3FA"];
 function burst(el, n = 14) {
+  return;  // đã tắt cho gọn
   if (!motion || !el) return;
   const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
   if (r.bottom < 0 || r.top > innerHeight) return;
@@ -2903,10 +2957,10 @@ function burst(el, n = 14) {
    Đầu bút luôn nằm ~60% chiều cao màn hình; mốc timeline sáng lên khi đầu bút chạy tới.
    ========================================================= */
 const main = $("#main"), svg = $("#flow"), pBase = $(".base", svg), pDraw = $(".draw", svg), head = $("#flow-head");
-let lut = [], total = 0, nodes = [];
+let lut = [], total = 0, nodes = [], mainTop = 0;
 const docTop = el => { let y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; };
 function buildFlow() {
-  const mTop = docTop(main), mLeft = main.getBoundingClientRect().left;
+  const mTop = docTop(main), mLeft = main.getBoundingClientRect().left; mainTop = mTop;
   const W = main.offsetWidth, H = main.offsetHeight;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.style.height = H + "px";
@@ -2934,7 +2988,7 @@ function buildFlow() {
 function updateFlow() {
   if (!lut.length) return;
   if (!motion) { pDraw.style.strokeDashoffset = 0; nodes.forEach(n => n.li.classList.add("on")); return; }
-  const front = scrollY + innerHeight * 0.6 - docTop(main);
+  const front = scrollY + innerHeight * 0.6 - mainTop;
   // Tìm nhị phân điểm đầu tiên có y >= front (line luôn đi xuống nên y tăng dần)
   let lo = 0, hi = lut.length - 1;
   if (front <= lut[0][2]) hi = 0;
@@ -2946,14 +3000,22 @@ function updateFlow() {
   nodes.forEach(n => {
     const on = n.y <= front + 2;
     if (on && !n.on) burst($("i", n.li), 10);   // mốc vừa sáng: bắn "pháo giấy" nhỏ
-    n.on = on; n.li.classList.toggle("on", on);
+    if (on !== n.on) n.li.classList.toggle("on", on);
+    n.on = on;
   });
 }
 let flowRaf = 0;
-const rebuild = () => { cancelAnimationFrame(flowRaf); flowRaf = requestAnimationFrame(buildFlow); };
+let flowT = 0;
+const rebuild = () => { clearTimeout(flowT); flowT = setTimeout(() => { cancelAnimationFrame(flowRaf); flowRaf = requestAnimationFrame(buildFlow); }, 160); };
 const flowRO = new ResizeObserver(rebuild);
 flowRO.observe(main);
-addEventListener("scroll", () => { onScrollUI(); updateFlow(); }, { passive: true });
+let scrollRaf = 0;
+addEventListener("scroll", () => { if (scrollRaf) return; scrollRaf = requestAnimationFrame(() => { scrollRaf = 0; onScrollUI(); updateFlow(); }); }, { passive: true });
+// Tạm dừng mọi animation CSS ở các phần đang khuất màn hình (đỡ tốn CPU/GPU)
+{
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("off", !e.isIntersecting)), { rootMargin: "200px 0px" });
+  $$(".hero, #main > section, .band").forEach(el => io.observe(el));
+}
 if (document.fonts) document.fonts.ready.then(rebuild);
 
 /* Ảnh trên thẻ dự án bay vào (mỗi thẻ 1 lần), xong thì bắt đầu trôi lơ lửng */
@@ -3435,7 +3497,8 @@ const divider = (k, title, lead, list, chap) => S.push(slide(`<span class="sl-no
   <p class="sl-chap">${E(k)}</p><h2 class="sl-t">${title}</h2><div class="sl-rule"></div><p class="sl-lead">${E(lead)}</p>
   ${list && list.length ? `<ol class="dv-list">${list.map(x => `<li>${E(x)}</li>`).join("")}</ol>` : ""}</div>`, chap, "sl-blue sl-dv"));
 // Trình đọc · Chapter III: trang đầu là lưới điểm nhấn (ảnh + con số), bấm 1 ô để lật tới câu chuyện
-const secHighlights = () => S.push(slide(head("Chapter III", "Stories behind the <em>numbers</em>", "") + `<div class="hl-sl">${D.projects.map((p, i) => { const pic = p.image || (picsOf(p)[0] || {}).src; return `<div class="hl-c" data-story="${i}"><span class="ph">${pic ? `<img src="${E(pic)}" alt="">` : ""}</span><div class="tx"><small>0${i + 1} · ${E(p.tag)}</small>${p.highlight ? `<strong>${num(p.highlight)}</strong><span class="l">${E(p.highlight.label)}</span>` : p.formats ? `<span class="f">${p.formats.slice(0, 4).map(E).join(" · ")}</span>` : ""}<b>${E(p.title)}</b></div></div>`; }).join("")}</div>`, "Chapter III · Stories behind the numbers", "tight"));
+const HL_PIC = { "talent-guide": ["tg-cover.jpg", "18% 50%"], "social-growth": ["social-facebook.jpg", "50% 30%"], "client-events": ["ev-workshop.jpg", "50% 60%"], "pr-media": ["writing-entertainment.jpg", "50% 22%"], "visual-design": ["design-tet.jpg", "40% 100%"] };
+const secHighlights = () => S.push(slide(head("Chapter III", "Stories behind the <em>numbers</em>", "Five stories, five numbers. Pick one to turn to it.") + `<div class="hl-sl">${D.projects.map((p, i) => { const hp = HL_PIC[p.slug] || [p.image || (picsOf(p)[0] || {}).src, "50% 50%"]; return `<div class="hl-c" data-story="${i}" style="--c:${["#1F3F7A", "#2F5FA8", "#2F7F6E", "#2C7F8F", "#16305E"][i % 5]}">${hp[0] ? `<img src="${E(hp[0])}" alt="" style="object-position:${hp[1]}">` : ""}<span class="sh"></span><span class="tg">0${i + 1} · ${E(p.pick || p.tag)}</span><div class="tx">${p.highlight ? `<strong>${num(p.highlight)}</strong><span class="l">${E(p.highlight.label)}</span>` : p.formats ? `<strong class="w">${p.formats.length} formats</strong><span class="l">${p.formats.slice(0, 4).map(E).join(" · ")}</span>` : ""}<b>${E(p.title)}</b><i class="go">Read the story →</i></div></div>`; }).join("")}</div>`, "Chapter III · Stories behind the numbers", "tight"));
 // Chapter III: 1 slide tổng quan cả 5 câu chuyện
 const secStories = () => S.push(slide(head("Chapter III", "Stories behind the <em>numbers</em>", "Five stories from my work. Each has a full case study on the website.") + `<ul class="sto-sl">${D.projects.map((p, i) => `<li><span class="n">0${i + 1}</span><div><small>${E(p.tag)} · ${E(p.org)}</small><b>${E(p.title)}</b><span>${E(p.hook)}</span></div>${p.highlight ? `<strong>${num(p.highlight)}</strong>` : ""}</li>`).join("")}</ul>`, "Chapter III · Stories behind the numbers", "tight"));
 // 5. Từng dự án
