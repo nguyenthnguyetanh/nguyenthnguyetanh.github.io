@@ -1833,6 +1833,9 @@ html.bk-on,html.bk-on body{overflow:hidden}
 .sh-head{justify-content:space-between;align-items:flex-end}
 .sh-head h3{margin-top:8px!important;font-size:clamp(24px,2.8vw,36px)!important}
 .sh-head h3 em{font-style:normal;color:#9FDDC6}
+.sh-acts{display:flex;align-items:center;gap:8px;flex:none}
+.sh-pdf{padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#F4F8FC;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .3s}
+.sh-pdf:hover{background:rgba(255,255,255,.12)}
 .sh-all{flex:none;display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;border:0;background:#F4F8FC;color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .3s,transform .3s var(--ease)}
 .sh-all:hover{background:var(--sun);transform:translateY(-2px)}
 @media (max-width:700px){.sh-head{flex-direction:column;align-items:flex-start}.sh-head h3{font-size:24px!important}}
@@ -2048,7 +2051,7 @@ html.bk-on,html.bk-on body{overflow:hidden}
     </div>
   </div>
   <div class="bk-shelf" id="bk-shelf" aria-label="Chapters on the shelf">
-    <div class="sh-head"><div><span class="k">Welcome in · the shelf</span><h3>Five chapters, one shelf. <em>Pick one to start.</em></h3></div><button type="button" class="sh-all" id="sh-all" title="Open the full portfolio site">Read it all <span aria-hidden="true">→</span></button></div>
+    <div class="sh-head"><div><span class="k">Welcome in · the shelf</span><h3>Five chapters, one shelf. <em>Pick one to start.</em></h3></div><div class="sh-acts"><button type="button" class="sh-pdf" id="sh-pdf">↓ PDF</button><button type="button" class="sh-all" id="sh-all" title="Open the full portfolio site">Read it all <span aria-hidden="true">→</span></button></div></div>
     <div class="sh-row" id="sh-row"></div>
     <div class="sh-plank"><span class="sh-tip" id="sh-tip">Hover a book to peek inside</span></div>
   </div>
@@ -2213,6 +2216,7 @@ html.bk-on,html.bk-on body{overflow:hidden}
     var a = e.target.closest("[data-go]");
     if (a) { e.preventDefault(); target = a.dataset.go; if (a.closest("#sh-row")) { a.classList.add("pulled"); if (wide()) { var id = target; target = null; setTimeout(function () { if (!window.__bkRead(id)) { target = id; leave(); } }, reduce ? 0 : 420); } else setTimeout(leave, reduce ? 0 : 520); } else leave(); }
     else if (e.target.closest("#bk-begin")) leave();
+    else if (e.target.closest("#sh-pdf")) { finish(); setTimeout(function () { var b = document.querySelector(".nav .js-pdf"); if (b) b.click(); }, 300); }
     else if (e.target.closest("#sh-all")) { target = null; leave(); setTimeout(function () { window.scrollTo({ top: 0, behavior: "auto" }); }, 300); }
   });
   document.getElementById("bk-skip").addEventListener("click", finish);
@@ -2250,7 +2254,7 @@ html.bk-on,html.bk-on body{overflow:hidden}
       <li><a href="#awards" data-scroll>Awards</a></li>
       <li><a href="#contact" data-scroll>Contact</a></li>
     </ul>
-    <button type="button" class="nav-shelf" id="nav-shelf" title="Open the shelf: pick a chapter"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Shelf</span></button>
+    <button type="button" class="nav-shelf" id="nav-shelf" title="Back to the book: cover and shelf"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Shelf</span></button>
     <a class="btn small magnetic js-pdf" href="#"><span>Download PDF</span></a>
   </div>
 </header>
@@ -2900,7 +2904,7 @@ dlForm.addEventListener("submit", e => {
   const ts = $("#to-shelf");
   const lbl = ts.lastChild;
   const upd = () => { const back = !!window.__fromShelf; lbl.textContent = back ? "Back to the shelf" : "The shelf"; ts.classList.toggle("on", back && !document.documentElement.classList.contains("bk-on")); };
-  $("#nav-shelf").addEventListener("click", () => window.showShelf && window.showShelf(false));
+  $("#nav-shelf").addEventListener("click", () => window.showIntro && window.showIntro());
   addEventListener("scroll", upd, { passive: true }); addEventListener("bk:done", () => setTimeout(upd, 500)); addEventListener("shelf:left", upd); upd();
   ts.addEventListener("click", () => { ts.classList.remove("on"); window.showShelf && window.showShelf(true); });
 }
