@@ -1862,6 +1862,44 @@ html.bk-on,html.bk-on body{overflow:hidden}
 .rd-foot{justify-content:flex-end}
 .rd-pages .sto-sl li{cursor:pointer;transition:background .2s}.rd-pages .sto-sl li:hover{background:var(--blue-1)}
 .rd-pg{margin-right:auto;font-size:13px;color:rgba(244,248,252,.7)}
+
+/* Trình đọc: bố cục gọn, không chồng nút */
+#bk.reading .bk-shelf{opacity:0!important;visibility:hidden!important}
+.rd{gap:14px}
+.rd-bar{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center}
+.rd-bar .rd-chs{justify-self:end}
+.rd-bar #rd-back{justify-self:start}
+.rd-chs{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(10,22,54,.7);border:1px solid rgba(255,255,255,.14)}
+.rd-chs button{min-width:34px;height:30px;padding:0 8px;border-radius:999px;border:0;background:transparent;color:rgba(244,248,252,.75);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+.rd-chs button:hover{color:#fff;background:rgba(255,255,255,.1)}
+.rd-chs button[aria-current=true]{background:#F4F8FC;color:var(--ink)}
+.rd-foot{display:flex;align-items:center;gap:16px;min-height:42px}
+.rd-dots{display:flex;align-items:center;gap:6px;margin-right:auto}
+.rd-dots button{width:8px;height:8px;padding:0;border-radius:999px;border:0;background:rgba(244,248,252,.35);cursor:pointer;transition:width .3s var(--ease),background .3s}
+.rd-dots button[aria-current=true]{width:24px;background:#9FDDC6}
+.rd-dots span{margin-left:8px;font-size:12.5px;color:rgba(244,248,252,.7);font-variant-numeric:tabular-nums}
+.rd-link{border:0;background:none;padding:6px 2px;font:inherit;font-size:13.5px;color:rgba(244,248,252,.8);cursor:pointer;text-decoration:underline;text-decoration-color:rgba(244,248,252,.3);text-underline-offset:4px}
+.rd-link:hover{color:#fff;text-decoration-color:#9FDDC6}
+.rd-btn.light{background:#F4F8FC;color:var(--ink);border-color:#F4F8FC}
+.rd-btn.light:hover{background:#9FDDC6}
+/* lưới điểm nhấn Chapter III */
+.hl-sl{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:10px;height:452px}
+.hl-c{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--hair);cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s}
+.hl-c:hover{transform:translateY(-4px);box-shadow:0 18px 30px -20px rgba(20,35,58,.5)}
+.hl-c .ph{display:block;aspect-ratio:1/1;overflow:hidden;background:var(--blue-1)}
+.hl-c img{width:100%;height:100%;object-fit:cover;object-position:top}
+.hl-c .tx{display:flex;flex-direction:column;gap:4px;padding:14px 14px 16px;flex:1}
+.hl-c small{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--blue-4)}
+.hl-c strong{font-size:40px;font-weight:300;letter-spacing:-.04em;line-height:1;color:var(--ink);margin-top:4px}
+.hl-c strong span{font:inherit;color:inherit}
+.hl-c .l{font-size:11.5px;color:var(--muted);line-height:1.35}
+.hl-c .f{font-size:12px;color:var(--muted);line-height:1.4;margin-top:4px}
+.hl-c b{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;line-height:1.3}
+/* quay lại kệ từ trang case study / trang chủ */
+.d-shelf{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;margin-left:12px}
+.d-shelf:hover{background:var(--blue-4)}
+.d-shelf[hidden]{display:none}
+@media (max-width:600px){.d-shelf span{display:none}}
 /* ===== Giá sách trong intro ===== */
 .bk-acts{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
 .bk-acts .bk-begin{margin-top:0}
@@ -1972,14 +2010,19 @@ html.bk-on,html.bk-on body{overflow:hidden}
   </div>
   <div class="rd" id="rd" role="dialog" aria-label="Chapter reader">
     <div class="rd-bar">
-      <button type="button" class="rd-btn" id="rd-back">← The shelf</button>
+      <button type="button" class="rd-btn" id="rd-back"><span aria-hidden="true">←</span> Back to the shelf</button>
       <span class="rd-t"><small id="rd-k"></small><b id="rd-t"></b></span>
-      <button type="button" class="rd-btn ghost" id="rd-site">Read on the full site ↗</button>
+      <nav class="rd-chs" id="rd-chs" aria-label="Chapters"></nav>
     </div>
     <div class="rd-stage" id="rd-stage"><div class="rd-pages" id="rd-pages"></div></div>
     <button type="button" class="rd-nav prev" id="rd-prev" aria-label="Previous page">‹</button>
     <button type="button" class="rd-nav next" id="rd-next" aria-label="Next page">›</button>
-    <div class="rd-foot"><span class="rd-pg" id="rd-pg"></span><button type="button" class="rd-btn mint" id="rd-case" hidden>Open the full case study →</button><button type="button" class="rd-btn" id="rd-nextch"></button></div>
+    <div class="rd-foot">
+      <div class="rd-dots" id="rd-dots" aria-label="Pages"></div>
+      <button type="button" class="rd-link" id="rd-site">See this chapter on the full site ↗</button>
+      <button type="button" class="rd-btn mint" id="rd-case" hidden>Open the full case study →</button>
+      <button type="button" class="rd-btn light" id="rd-nextch" hidden></button>
+    </div>
   </div>
   <p class="bk-hint"><i></i><span id="bk-hint-t">Click the book to open</span></p>
 </div>
@@ -2064,12 +2107,13 @@ html.bk-on,html.bk-on body{overflow:hidden}
     if (n >= P.length) { if (RD.ch < RD.items.length - 1) return rdOpen(RD.ch + 1, 1); return; }
     P.forEach(function (sl, i) { sl.classList.toggle("cur", i === n); sl.classList.toggle("before", i < n); sl.setAttribute("aria-hidden", i === n ? "false" : "true"); });
     RD.pg = n;
-    document.getElementById("rd-pg").textContent = "Page " + (n + 1) + " of " + P.length;
+    document.getElementById("rd-dots").innerHTML = P.length > 1 ? P.map(function (_, i) { return '<button type="button" data-pg="' + i + '"' + (i === n ? ' aria-current="true"' : "") + ' aria-label="Page ' + (i + 1) + '"></button>'; }).join("") + '<span>' + (n + 1) + " / " + P.length + "</span>" : "";
+    [].forEach.call(document.querySelectorAll("#rd-chs button"), function (b, i) { b.setAttribute("aria-current", i === RD.ch ? "true" : "false"); });
     var cs = document.getElementById("rd-case"), slug = P[n].getAttribute("data-slug");
     cs.hidden = !slug; if (slug) cs.dataset.slug = slug;
     var nx = RD.items[RD.ch + 1];
     var nb = document.getElementById("rd-nextch");
-    nb.hidden = !(n === P.length - 1 && nx); if (nx) nb.textContent = "Next chapter: " + nx.t.replace(/&amp;/g, "&").replace(/&#39;|&rsquo;/g, "’") + " →";
+    nb.hidden = !(n === P.length - 1 && nx && !slug); if (nx) nb.innerHTML = "Next: " + nx.t + " →";
     document.getElementById("rd-prev").disabled = n === 0 && RD.ch === 0;
     document.getElementById("rd-next").disabled = n === P.length - 1 && RD.ch === RD.items.length - 1;
   }
@@ -2079,6 +2123,7 @@ html.bk-on,html.bk-on body{overflow:hidden}
     rdPages.innerHTML = window.chapterSlides(a.id).join("");
     RD.pages = [].slice.call(rdPages.querySelectorAll(".sl"));
     document.getElementById("rd-k").textContent = a.ep ? "Epilogue" : "Chapter " + a.n.replace(/<[^>]+>/g, "");
+    document.getElementById("rd-chs").innerHTML = RD.items.map(function (x, i) { return '<button type="button" data-ch="' + i + '" title="' + x.t + '">' + x.n + '</button>'; }).join("");
     document.getElementById("rd-t").innerHTML = a.t;
     rdScale();
     rdPages.classList.remove("in"); void rdPages.offsetWidth; rdPages.classList.add("in");
@@ -2087,16 +2132,20 @@ html.bk-on,html.bk-on body{overflow:hidden}
     el.classList.add("reading");
     return true;
   }
-  function rdClose() { el.classList.remove("reading"); [].forEach.call(el.querySelectorAll(".pulled"), function (b) { b.classList.remove("pulled"); }); }
+  function rdClose() { window.__fromShelf = null; el.classList.remove("reading"); [].forEach.call(el.querySelectorAll(".pulled"), function (b) { b.classList.remove("pulled"); }); }
   window.__bkRead = function (id) { var i = RD.items.findIndex(function (a) { return a.id === id; }); return i >= 0 && wide() ? rdOpen(i, 1) : false; };
   document.getElementById("rd-back").addEventListener("click", function (e) { e.stopPropagation(); rdClose(); });
   document.getElementById("rd-prev").addEventListener("click", function (e) { e.stopPropagation(); rdGo(RD.pg - 1, -1); });
   document.getElementById("rd-next").addEventListener("click", function (e) { e.stopPropagation(); rdGo(RD.pg + 1, 1); });
   document.getElementById("rd-nextch").addEventListener("click", function (e) { e.stopPropagation(); rdOpen(RD.ch + 1, 1); });
-  document.getElementById("rd-site").addEventListener("click", function (e) { e.stopPropagation(); target = RD.items[RD.ch].id; el.classList.remove("reading"); leave(); });
-  document.getElementById("rd-case").addEventListener("click", function (e) { e.stopPropagation(); var sl = e.currentTarget.dataset.slug; target = null; el.classList.remove("reading"); leave(); setTimeout(function () { location.hash = "#/project/" + sl; }, 650); });
+  function remember() { window.__fromShelf = { ch: RD.ch, pg: RD.pg }; dispatchEvent(new Event("shelf:left")); }
+  document.getElementById("rd-site").addEventListener("click", function (e) { e.stopPropagation(); remember(); target = RD.items[RD.ch].id; el.classList.remove("reading"); leave(); });
+  document.getElementById("rd-case").addEventListener("click", function (e) { e.stopPropagation(); remember(); var sl = e.currentTarget.dataset.slug; target = null; el.classList.remove("reading"); leave(); setTimeout(function () { location.hash = "#/project/" + sl; }, 650); });
   rd.addEventListener("click", function (e) {
     e.stopPropagation();
+    var d = e.target.closest("[data-pg]"); if (d) return rdGo(+d.dataset.pg, 1);
+    var c = e.target.closest("[data-ch]"); if (c) return rdOpen(+c.dataset.ch, 1);
+    var hl = e.target.closest("[data-story]"); if (hl) return rdGo(+hl.dataset.story + 1, 1);
     var li = e.target.closest(".sto-sl li");   // mục lục Chapter III: bấm 1 dòng để lật tới câu chuyện đó
     if (li) rdGo([].indexOf.call(li.parentNode.children, li) + 1, 1);
   });
@@ -2107,7 +2156,12 @@ html.bk-on,html.bk-on body{overflow:hidden}
     else if (e.key === "Escape") { e.stopImmediatePropagation(); rdClose(); }
   }, true);
   // Mở thẳng giá sách (nút "The shelf" trên trang chủ)
-  window.showShelf = function () { show(); el.classList.add("shelf", "direct"); };
+  // Mở thẳng giá sách; resume = mở lại đúng trang đang đọc dở
+  window.showShelf = function (resume) {
+    show(); el.classList.add("shelf", "direct");
+    var f = window.__fromShelf;
+    if (resume && f && wide()) { rdOpen(f.ch, 1); rdGo(f.pg, 1); }
+  };
   // Bấm bất cứ đâu trong cảnh (trừ nút Skip) để mở sách: không cần nhắm trúng cuốn sách
   el.addEventListener("click", function (e) {
     if (e.target.closest("#bk-skip")) return;
@@ -2324,6 +2378,7 @@ html.bk-on,html.bk-on body{overflow:hidden}
       <div class="d-bar">
         <button class="iconbtn" id="d-back" aria-label="Back to portfolio">←</button>
         <span class="crumb" id="d-crumb"></span>
+        <button class="d-shelf" id="d-shelf" type="button" hidden>← <span>Back to the shelf</span></button>
         <button class="d-dl" id="d-dl" type="button" hidden>↓ <span>Download this story</span></button>
         <button class="iconbtn" id="d-close" aria-label="Close case study">✕</button>
       </div>
@@ -2791,9 +2846,10 @@ $("#to-cover").addEventListener("click", () => window.showIntro && window.showIn
 // Nút "The shelf": hiện khi đã cuộn qua bìa, bấm để quay lại kệ chọn chương khác
 {
   const ts = $("#to-shelf");
-  const upd = () => ts.classList.toggle("on", scrollY > innerHeight * 0.6 && !document.documentElement.classList.contains("bk-on"));
-  addEventListener("scroll", upd, { passive: true }); addEventListener("bk:done", () => setTimeout(upd, 500)); upd();
-  ts.addEventListener("click", () => { ts.classList.remove("on"); window.showShelf && window.showShelf(); });
+  const lbl = ts.lastChild;
+  const upd = () => { const back = !!window.__fromShelf; lbl.textContent = back ? "Back to the shelf" : "The shelf"; ts.classList.toggle("on", (back || scrollY > innerHeight * 0.6) && !document.documentElement.classList.contains("bk-on")); };
+  addEventListener("scroll", upd, { passive: true }); addEventListener("bk:done", () => setTimeout(upd, 500)); addEventListener("shelf:left", upd); upd();
+  ts.addEventListener("click", () => { ts.classList.remove("on"); window.showShelf && window.showShelf(true); });
 }
 $$(".js-pdf").forEach(b => b.addEventListener("click", e => { e.preventDefault(); openDl(null, b); }));
 $("#d-dl").addEventListener("click", e => openDl(e.currentTarget.dataset.slug, e.currentTarget));
@@ -3170,6 +3226,8 @@ function closeProject() {
 }
 
 // Đóng: nếu ta đã đẩy 1 mục vào lịch sử thì Back về; không thì xoá hash
+$("#d-shelf").addEventListener("click", () => { requestClose(); setTimeout(() => window.showShelf && window.showShelf(true), 350); });
+addEventListener("shelf:left", () => { $("#d-shelf").hidden = false; });
 function requestClose() {
   if (busy) return;
   if (pushed) { pushed = false; history.back(); }
@@ -3376,6 +3434,8 @@ const secExperience = () => S.push(slide(head("Chapter II", "<em>Experience</em>
 const divider = (k, title, lead, list, chap) => S.push(slide(`<span class="sl-node" style="top:66px"></span><div class="dv">
   <p class="sl-chap">${E(k)}</p><h2 class="sl-t">${title}</h2><div class="sl-rule"></div><p class="sl-lead">${E(lead)}</p>
   ${list && list.length ? `<ol class="dv-list">${list.map(x => `<li>${E(x)}</li>`).join("")}</ol>` : ""}</div>`, chap, "sl-blue sl-dv"));
+// Trình đọc · Chapter III: trang đầu là lưới điểm nhấn (ảnh + con số), bấm 1 ô để lật tới câu chuyện
+const secHighlights = () => S.push(slide(head("Chapter III", "Stories behind the <em>numbers</em>", "") + `<div class="hl-sl">${D.projects.map((p, i) => { const pic = p.image || (picsOf(p)[0] || {}).src; return `<div class="hl-c" data-story="${i}"><span class="ph">${pic ? `<img src="${E(pic)}" alt="">` : ""}</span><div class="tx"><small>0${i + 1} · ${E(p.tag)}</small>${p.highlight ? `<strong>${num(p.highlight)}</strong><span class="l">${E(p.highlight.label)}</span>` : p.formats ? `<span class="f">${p.formats.slice(0, 4).map(E).join(" · ")}</span>` : ""}<b>${E(p.title)}</b></div></div>`; }).join("")}</div>`, "Chapter III · Stories behind the numbers", "tight"));
 // Chapter III: 1 slide tổng quan cả 5 câu chuyện
 const secStories = () => S.push(slide(head("Chapter III", "Stories behind the <em>numbers</em>", "Five stories from my work. Each has a full case study on the website.") + `<ul class="sto-sl">${D.projects.map((p, i) => `<li><span class="n">0${i + 1}</span><div><small>${E(p.tag)} · ${E(p.org)}</small><b>${E(p.title)}</b><span>${E(p.hook)}</span></div>${p.highlight ? `<strong>${num(p.highlight)}</strong>` : ""}</li>`).join("")}</ul>`, "Chapter III · Stories behind the numbers", "tight"));
 // 5. Từng dự án
@@ -3503,7 +3563,7 @@ window.chapterSlides = id => {
   const keep = S, keepPage = page; S = []; page = 0;
   if (id === "about") secAbout();
   else if (id === "experience") secExperience();
-  else if (id === "work") { secStories(); D.projects.forEach((p, i) => { storySummary(p, i, true); S[S.length - 1] = S[S.length - 1].replace('<section class="sl ', `<section data-slug="${E(p.slug)}" data-title="${E(p.title)}" class="sl `); }); }
+  else if (id === "work") { secHighlights(); D.projects.forEach((p, i) => { storySummary(p, i, true); S[S.length - 1] = S[S.length - 1].replace('<section class="sl ', `<section data-slug="${E(p.slug)}" data-title="${E(p.title)}" class="sl `); }); }
   else if (id === "research") { secResearch(); secPapers(); }
   else if (id === "awards") { secAwards(); secSkills(); }
   else if (id === "contact") secContact();
