@@ -1809,6 +1809,59 @@ html.bk-on,html.bk-on body{overflow:hidden}
   .bk-mw p{margin:0;font-size:13px;line-height:1.55;color:#3A4A62}
 }
 
+
+/* bìa → kệ: cuốn sách thu nhỏ rơi xuống kệ rồi 5 tập hiện ra */
+#bk.shelf .bk-dim{opacity:1}
+#bk.shelf .bk-copy{opacity:0;pointer-events:none}
+#bk.shelf .bk-hint,#bk.shelf .bk-pool{opacity:0}
+#bk.shelf .bk-wrap{left:50%;opacity:0;transform:translate(-50%,-10%) scale(.42);transition:left .6s var(--ease),transform .7s cubic-bezier(.5,0,.3,1),opacity .45s ease .25s;pointer-events:none}
+#bk.direct .bk-wrap{transition:none}
+#bk .sh-book{animation-delay:calc(.45s + var(--i) * .08s)}
+#bk.direct .sh-book{animation-delay:calc(.1s + var(--i) * .06s)}
+.sh-head{justify-content:space-between;align-items:flex-end}
+.sh-head h3{margin-top:8px!important;font-size:clamp(24px,2.8vw,36px)!important}
+.sh-head h3 em{font-style:normal;color:#9FDDC6}
+.sh-all{flex:none;display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;border:0;background:#F4F8FC;color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .3s,transform .3s var(--ease)}
+.sh-all:hover{background:var(--sun);transform:translateY(-2px)}
+@media (max-width:700px){.sh-head{flex-direction:column;align-items:flex-start}.sh-head h3{font-size:24px!important}}
+/* nút "The shelf" nổi trên trang chủ */
+.to-shelf{position:fixed;left:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:var(--ink);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 14px 30px -14px rgba(20,35,58,.6);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .4s,transform .4s var(--ease),background .3s}
+.to-shelf.on{opacity:1;transform:none;pointer-events:auto}
+.to-shelf:hover{background:var(--blue-4)}
+.to-shelf i{display:flex;gap:2px;align-items:flex-end}
+.to-shelf i b{width:4px;border-radius:1px;background:var(--sun)}
+.to-shelf i b:nth-child(1){height:12px}.to-shelf i b:nth-child(2){height:15px;background:#9AC0EC}.to-shelf i b:nth-child(3){height:11px;background:#5BB6C8}
+@media print{.to-shelf{display:none}}
+
+/* ===== Trình đọc chương (mở từ kệ sách) ===== */
+.rd{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility .45s}
+#bk.reading .rd{opacity:1;visibility:visible;pointer-events:auto}
+#bk.reading .bk-shelf{opacity:.28;transform:translate(-50%,-50%) scale(.94);filter:none;transition:opacity .45s,transform .6s var(--ease)}
+#bk.reading .bk-skip{opacity:0;pointer-events:none}
+.rd-bar,.rd-foot{width:var(--rdw,min(1100px,90vw));display:flex;align-items:center;gap:14px}
+.rd-bar{justify-content:space-between}
+.rd-t{display:flex;flex-direction:column;align-items:center;color:#F4F8FC;text-align:center}
+.rd-t small{font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#9FDDC6}
+.rd-t b{font-size:18px;font-weight:500;letter-spacing:-.01em}
+.rd-btn{flex:none;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(10,22,54,.7);color:#F4F8FC;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .25s,transform .25s var(--ease)}
+.rd-btn:hover{background:rgba(255,255,255,.14);transform:translateY(-1px)}
+.rd-btn.ghost{background:transparent}
+.rd-btn.mint{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.rd-btn[hidden]{display:none}
+.rd-stage{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08);perspective:2200px;background:var(--cream)}
+.rd-pages{position:absolute;left:0;top:0;width:1280px;height:720px;transform:scale(var(--k,1));transform-origin:0 0}
+.rd-pages.in{animation:rdIn .55s var(--ease)}
+@keyframes rdIn{from{opacity:0;transform:scale(var(--k,1)) translateY(18px)}}
+.rd-pages .sl{position:absolute;left:0;top:0;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .4s ease,transform .5s var(--ease),visibility .4s}
+.rd-pages .sl.before{transform:translateX(-40px)}
+.rd-pages .sl.cur{opacity:1;visibility:visible;transform:none}
+.rd-nav{position:absolute;top:50%;z-index:2;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(10,22,54,.7);color:#fff;font-size:28px;line-height:1;cursor:pointer;transition:background .25s,opacity .25s}
+.rd-nav:hover{background:rgba(255,255,255,.16)}
+.rd-nav:disabled{opacity:.25;cursor:default}
+.rd-nav.prev{left:max(16px,calc(50% - var(--rdw2,600px) - 76px))}.rd-nav.next{right:max(16px,calc(50% - var(--rdw2,600px) - 76px))}
+.rd-foot{justify-content:flex-end}
+.rd-pages .sto-sl li{cursor:pointer;transition:background .2s}.rd-pages .sto-sl li:hover{background:var(--blue-1)}
+.rd-pg{margin-right:auto;font-size:13px;color:rgba(244,248,252,.7)}
 /* ===== Giá sách trong intro ===== */
 .bk-acts{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
 .bk-acts .bk-begin{margin-top:0}
@@ -1913,9 +1966,20 @@ html.bk-on,html.bk-on body{overflow:hidden}
     </div>
   </div>
   <div class="bk-shelf" id="bk-shelf" aria-label="Chapters on the shelf">
-    <div class="sh-head"><span class="k">The shelf</span><h3>Pick a chapter</h3><button type="button" class="sh-back" id="sh-back">← Contents</button></div>
+    <div class="sh-head"><div><span class="k">Welcome in · the shelf</span><h3>Five chapters, one shelf. <em>Pick one to start.</em></h3></div><button type="button" class="sh-all" id="sh-all" title="Open the full portfolio site">Read it all <span aria-hidden="true">→</span></button></div>
     <div class="sh-row" id="sh-row"></div>
     <div class="sh-plank"><span class="sh-tip" id="sh-tip">Hover a book to peek inside</span></div>
+  </div>
+  <div class="rd" id="rd" role="dialog" aria-label="Chapter reader">
+    <div class="rd-bar">
+      <button type="button" class="rd-btn" id="rd-back">← The shelf</button>
+      <span class="rd-t"><small id="rd-k"></small><b id="rd-t"></b></span>
+      <button type="button" class="rd-btn ghost" id="rd-site">Read on the full site ↗</button>
+    </div>
+    <div class="rd-stage" id="rd-stage"><div class="rd-pages" id="rd-pages"></div></div>
+    <button type="button" class="rd-nav prev" id="rd-prev" aria-label="Previous page">‹</button>
+    <button type="button" class="rd-nav next" id="rd-next" aria-label="Next page">›</button>
+    <div class="rd-foot"><span class="rd-pg" id="rd-pg"></span><button type="button" class="rd-btn mint" id="rd-case" hidden>Open the full case study →</button><button type="button" class="rd-btn" id="rd-nextch"></button></div>
   </div>
   <p class="bk-hint"><i></i><span id="bk-hint-t">Click the book to open</span></p>
 </div>
@@ -1935,11 +1999,11 @@ html.bk-on,html.bk-on body{overflow:hidden}
   var layers = [].slice.call(el.querySelectorAll(".bk-L")).map(function (n) { return { n: n, d: +n.dataset.d }; });
   var tx = 0, ty = 0, cx = 0, cy = 0, lastMove = 0, running = false, t0 = performance.now();
   function loop(now) {
-    if (done || el.classList.contains("open")) { running = false; return; }
+    if (done || el.classList.contains("shelf")) { running = false; return; }
     if (touch || now - lastMove > 2500) { var t = (now - t0) / 1000; tx = Math.sin(t * .23) * .55; ty = Math.cos(t * .17) * .4; }
     cx += (tx - cx) * .05; cy += (ty - cy) * .05;
     for (var k = 0; k < layers.length; k++) { var L = layers[k]; L.n.style.transform = "translate3d(" + (-cx * 26 * L.d).toFixed(2) + "px," + (-cy * 18 * L.d).toFixed(2) + "px,0)"; }
-    if (!el.classList.contains("open") && !reduce) tilt.style.transform = "rotateY(" + (cx * 16).toFixed(2) + "deg) rotateX(" + (-cy * 10).toFixed(2) + "deg)";
+    if (!el.classList.contains("shelf") && !reduce) tilt.style.transform = "rotateY(" + (cx * 16).toFixed(2) + "deg) rotateX(" + (-cy * 10).toFixed(2) + "deg)";
     requestAnimationFrame(loop);
   }
   function start() { if (!running && !reduce) { running = true; requestAnimationFrame(loop); } }
@@ -1954,14 +2018,14 @@ html.bk-on,html.bk-on body{overflow:hidden}
     });
     row.innerHTML = html;
   }
-  window.__bkToc = function (items) { shelf(items);
+  window.__bkToc = function (items) { shelf(items); RD.items = items;
     document.getElementById("bk-toc").innerHTML = items.map(function (a, i) {
       return '<li class="' + (a.star ? "star" : "") + '"><a href="#' + a.id + '" data-go="' + a.id + '"><i>' + a.n + '</i><span><em>' + a.t + '</em></span><small>' + (a.ep ? "Fin" : String(i + 1).padStart(2, "0")) + '</small></a></li>';
     }).join("");
   };
   function show() {
     theme(); done = false; target = null; start();
-    el.classList.remove("open", "zoom", "gone", "flip", "shelf"); el.hidden = false;
+    el.classList.remove("open", "zoom", "gone", "flip", "shelf", "direct", "reading"); el.hidden = false;
     [].forEach.call(el.querySelectorAll(".pulled"), function (b) { b.classList.remove("pulled"); });
     html.classList.add("bk-on"); window.__bkOn = true;
     if (touch) document.getElementById("bk-hint-t").textContent = "Tap the book to open";
@@ -1978,20 +2042,80 @@ html.bk-on,html.bk-on body{overflow:hidden}
   }
   function leave() { if (reduce) return finish(); el.classList.add("zoom"); setTimeout(finish, 600); }
   function open() {
-    if (done || el.classList.contains("open")) return;
+    if (done || el.classList.contains("shelf")) return;
     tilt.style.transform = "";
-    el.classList.add("open");
-    setTimeout(function () { var f = el.querySelector(".bk-toc a"); if (f && !touch) f.focus({ preventScroll: true }); }, reduce ? 0 : 1300);
+    el.classList.add("shelf");
+    setTimeout(function () { var b = el.querySelector(".sh-book.star"); if (b && !touch) b.focus({ preventScroll: true }); }, reduce ? 0 : 900);
   }
+  // ---- Trình đọc: bấm 1 cuốn trên kệ → sách rút ra và mở thành các trang của chương, kệ vẫn ở phía sau ----
+  var RD = { items: [], ch: -1, pg: 0, pages: [] };
+  var rd = document.getElementById("rd"), rdPages = document.getElementById("rd-pages");
+  var wide = function () { return innerWidth >= 900 && innerHeight >= 520; };
+  function rdScale() {
+    var w = innerWidth - (innerWidth > 1100 ? 200 : 120), h = innerHeight - 170;
+    var k = Math.min(w / 1280, h / 720, 1.1);
+    rdPages.style.setProperty("--k", k.toFixed(4));
+    document.getElementById("rd-stage").style.cssText = "width:" + Math.round(1280 * k) + "px;height:" + Math.round(720 * k) + "px";
+    rd.style.setProperty("--rdw", Math.round(1280 * k) + "px"); rd.style.setProperty("--rdw2", Math.round(640 * k) + "px");
+  }
+  function rdGo(n, dir) {
+    var P = RD.pages; if (!P.length) return;
+    if (n < 0) { if (RD.ch > 0) return rdOpen(RD.ch - 1, -1, true); return; }
+    if (n >= P.length) { if (RD.ch < RD.items.length - 1) return rdOpen(RD.ch + 1, 1); return; }
+    P.forEach(function (sl, i) { sl.classList.toggle("cur", i === n); sl.classList.toggle("before", i < n); sl.setAttribute("aria-hidden", i === n ? "false" : "true"); });
+    RD.pg = n;
+    document.getElementById("rd-pg").textContent = "Page " + (n + 1) + " of " + P.length;
+    var cs = document.getElementById("rd-case"), slug = P[n].getAttribute("data-slug");
+    cs.hidden = !slug; if (slug) cs.dataset.slug = slug;
+    var nx = RD.items[RD.ch + 1];
+    var nb = document.getElementById("rd-nextch");
+    nb.hidden = !(n === P.length - 1 && nx); if (nx) nb.textContent = "Next chapter: " + nx.t.replace(/&amp;/g, "&").replace(/&#39;|&rsquo;/g, "’") + " →";
+    document.getElementById("rd-prev").disabled = n === 0 && RD.ch === 0;
+    document.getElementById("rd-next").disabled = n === P.length - 1 && RD.ch === RD.items.length - 1;
+  }
+  function rdOpen(ch, dir, atEnd) {
+    var a = RD.items[ch]; if (!a || !window.chapterSlides) return false;
+    RD.ch = ch;
+    rdPages.innerHTML = window.chapterSlides(a.id).join("");
+    RD.pages = [].slice.call(rdPages.querySelectorAll(".sl"));
+    document.getElementById("rd-k").textContent = a.ep ? "Epilogue" : "Chapter " + a.n.replace(/<[^>]+>/g, "");
+    document.getElementById("rd-t").innerHTML = a.t;
+    rdScale();
+    rdPages.classList.remove("in"); void rdPages.offsetWidth; rdPages.classList.add("in");
+    requestAnimationFrame(function () { if (window.__fitSlides) window.__fitSlides(rdPages); });
+    rdGo(atEnd ? RD.pages.length - 1 : 0, dir || 1);
+    el.classList.add("reading");
+    return true;
+  }
+  function rdClose() { el.classList.remove("reading"); [].forEach.call(el.querySelectorAll(".pulled"), function (b) { b.classList.remove("pulled"); }); }
+  window.__bkRead = function (id) { var i = RD.items.findIndex(function (a) { return a.id === id; }); return i >= 0 && wide() ? rdOpen(i, 1) : false; };
+  document.getElementById("rd-back").addEventListener("click", function (e) { e.stopPropagation(); rdClose(); });
+  document.getElementById("rd-prev").addEventListener("click", function (e) { e.stopPropagation(); rdGo(RD.pg - 1, -1); });
+  document.getElementById("rd-next").addEventListener("click", function (e) { e.stopPropagation(); rdGo(RD.pg + 1, 1); });
+  document.getElementById("rd-nextch").addEventListener("click", function (e) { e.stopPropagation(); rdOpen(RD.ch + 1, 1); });
+  document.getElementById("rd-site").addEventListener("click", function (e) { e.stopPropagation(); target = RD.items[RD.ch].id; el.classList.remove("reading"); leave(); });
+  document.getElementById("rd-case").addEventListener("click", function (e) { e.stopPropagation(); var sl = e.currentTarget.dataset.slug; target = null; el.classList.remove("reading"); leave(); setTimeout(function () { location.hash = "#/project/" + sl; }, 650); });
+  rd.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var li = e.target.closest(".sto-sl li");   // mục lục Chapter III: bấm 1 dòng để lật tới câu chuyện đó
+    if (li) rdGo([].indexOf.call(li.parentNode.children, li) + 1, 1);
+  });
+  addEventListener("resize", function () { if (el.classList.contains("reading")) { rdScale(); } });
+  addEventListener("keydown", function (e) {
+    if (done || !el.classList.contains("reading")) return;
+    if (e.key === "ArrowRight") rdGo(RD.pg + 1, 1); else if (e.key === "ArrowLeft") rdGo(RD.pg - 1, -1);
+    else if (e.key === "Escape") { e.stopImmediatePropagation(); rdClose(); }
+  }, true);
+  // Mở thẳng giá sách (nút "The shelf" trên trang chủ)
+  window.showShelf = function () { show(); el.classList.add("shelf", "direct"); };
   // Bấm bất cứ đâu trong cảnh (trừ nút Skip) để mở sách: không cần nhắm trúng cuốn sách
   el.addEventListener("click", function (e) {
     if (e.target.closest("#bk-skip")) return;
-    if (!el.classList.contains("open")) { e.preventDefault(); open(); return; }
+    if (!el.classList.contains("shelf")) { e.preventDefault(); open(); return; }
     var a = e.target.closest("[data-go]");
-    if (a) { e.preventDefault(); target = a.dataset.go; if (a.closest("#sh-row")) { a.classList.add("pulled"); setTimeout(leave, reduce ? 0 : 520); } else leave(); }
+    if (a) { e.preventDefault(); target = a.dataset.go; if (a.closest("#sh-row")) { a.classList.add("pulled"); if (wide()) { var id = target; target = null; setTimeout(function () { if (!window.__bkRead(id)) { target = id; leave(); } }, reduce ? 0 : 420); } else setTimeout(leave, reduce ? 0 : 520); } else leave(); }
     else if (e.target.closest("#bk-begin")) leave();
-    else if (e.target.closest("#bk-turn")) toShelf();
-    else if (e.target.closest("#sh-back")) fromShelf();
+    else if (e.target.closest("#sh-all")) { target = null; leave(); setTimeout(function () { window.scrollTo({ top: 0, behavior: "auto" }); }, 300); }
   });
   document.getElementById("bk-skip").addEventListener("click", finish);
   // Lật trang phải sang trái rồi hiện giá sách
@@ -2006,7 +2130,7 @@ html.bk-on,html.bk-on body{overflow:hidden}
   ["pointerover", "focusin"].forEach(function (ev) { document.getElementById("sh-row").addEventListener(ev, function (e) { var b = e.target.closest("[data-go]"); if (b) tip.textContent = b.dataset.d || tip0; }); });
   document.getElementById("sh-row").addEventListener("pointerleave", function () { tip.textContent = tip0; });
   el.addEventListener("pointermove", function (e) { if (e.pointerType === "touch") return; lastMove = performance.now(); tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; start(); });
-  addEventListener("keydown", function (e) { if (done) return; if (e.key === "Escape") finish(); else if (!el.classList.contains("open") && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(); } });
+  addEventListener("keydown", function (e) { if (done) return; if (e.key === "Escape") finish(); else if (!el.classList.contains("shelf") && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(); } });
   if (/^#\/./.test(location.hash) || /[?&]nointro/.test(location.search)) { el.hidden = true; return; }
   show();
 })();
@@ -2208,6 +2332,7 @@ html.bk-on,html.bk-on body{overflow:hidden}
   </div>
 </div>
 
+<button type="button" class="to-shelf" id="to-shelf" aria-label="Back to the shelf: pick another chapter"><i aria-hidden="true"><b></b><b></b><b></b></i>The shelf</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- TẢI PDF: chọn nội dung của bản PDF -->
@@ -2663,6 +2788,13 @@ dlForm.addEventListener("submit", e => {
   }, 60);
 });
 $("#to-cover").addEventListener("click", () => window.showIntro && window.showIntro());
+// Nút "The shelf": hiện khi đã cuộn qua bìa, bấm để quay lại kệ chọn chương khác
+{
+  const ts = $("#to-shelf");
+  const upd = () => ts.classList.toggle("on", scrollY > innerHeight * 0.6 && !document.documentElement.classList.contains("bk-on"));
+  addEventListener("scroll", upd, { passive: true }); addEventListener("bk:done", () => setTimeout(upd, 500)); upd();
+  ts.addEventListener("click", () => { ts.classList.remove("on"); window.showShelf && window.showShelf(); });
+}
 $$(".js-pdf").forEach(b => b.addEventListener("click", e => { e.preventDefault(); openDl(null, b); }));
 $("#d-dl").addEventListener("click", e => openDl(e.currentTarget.dataset.slug, e.currentTarget));
 // Ctrl+P: in bản đang chọn gần nhất (mặc định Overview)
@@ -3352,16 +3484,30 @@ const secContents = (stories) => {
    mode "overview": mỗi chương 1 slide, Experience đầy đủ
    mode "stories": overview + bản đầy đủ của các câu chuyện được chọn (opts.slugs)
    mode "full": toàn bộ, gồm mọi câu chuyện và danh sách bài báo */
+// Co chữ cho vừa 1 trang (đo theo tỉ lệ thật của slide, dùng được cả khi slide đang được phóng/thu)
+const fitIn = root => root.querySelectorAll(".sl.fit").forEach(sl => {
+  const inn = sl.querySelector(".sl-in"); if (!inn) return;
+  const room = () => { const a = sl.getBoundingClientRect(), k = a.height / 720 || 1; return (inn.getBoundingClientRect().bottom - a.top) / k <= 652; };
+  let z = 1; inn.style.zoom = 1;
+  while (!room() && z > 0.62) { z = +(z - 0.03).toFixed(2); inn.style.zoom = z; }
+});
+window.__fitSlides = fitIn;
 const fitPass = () => {
   const deck = document.getElementById("deck"), prev = deck.getAttribute("style");
   if (getComputedStyle(deck).display === "none") deck.setAttribute("style", "display:block;position:fixed;left:-30000px;top:0;visibility:hidden");
-  deck.querySelectorAll(".sl.fit").forEach(sl => {
-    const inn = sl.querySelector(".sl-in"); if (!inn) return;
-    const room = () => inn.getBoundingClientRect().bottom - sl.getBoundingClientRect().top <= 652;
-    let k = 1; inn.style.zoom = 1;
-    while (!room() && k > 0.62) { k = +(k - 0.03).toFixed(2); inn.style.zoom = k; }
-  });
+  fitIn(deck);
   prev ? deck.setAttribute("style", prev) : deck.removeAttribute("style");
+};
+// Trình đọc trên kệ sách: trả về các trang (slide) của 1 chương, dùng chung thiết kế với bản PDF
+window.chapterSlides = id => {
+  const keep = S, keepPage = page; S = []; page = 0;
+  if (id === "about") secAbout();
+  else if (id === "experience") secExperience();
+  else if (id === "work") { secStories(); D.projects.forEach((p, i) => { storySummary(p, i, true); S[S.length - 1] = S[S.length - 1].replace('<section class="sl ', `<section data-slug="${E(p.slug)}" data-title="${E(p.title)}" class="sl `); }); }
+  else if (id === "research") { secResearch(); secPapers(); }
+  else if (id === "awards") { secAwards(); secSkills(); }
+  else if (id === "contact") secContact();
+  const out = S; S = keep; page = keepPage; return out;
 };
 window.buildDeck = (opts = { mode: "overview" }) => {
   S = []; page = 0;
