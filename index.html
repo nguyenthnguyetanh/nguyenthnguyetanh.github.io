@@ -1672,54 +1672,57 @@ footer{padding:48px 0 36px;text-align:center;font-size:13.5px;color:var(--muted)
 /* ===== Intro: bầu trời đêm đầy sao (tự vẽ, nhiều lớp chiều sâu) + cuốn sách 3D ===== */
 html.bk-on,html.bk-on body{overflow:hidden}
 #bk[hidden]{display:none}
-#bk{--bw:min(300px,60vw,46vh);--mx:0;--my:0;position:fixed;inset:0;z-index:9999;background:#0A1636;perspective:2000px;overflow:hidden;transition:opacity .9s ease,visibility .9s}
+#bk{--bw:min(300px,60vw,46vh);position:fixed;inset:0;z-index:9999;background:#0A1636;overflow:hidden;transition:opacity .7s ease,visibility .7s;contain:strict}
 #bk.gone{opacity:0;visibility:hidden}
 #bk.open{--bw:min(380px,40vw,60vh)}
-.bk-scene{position:absolute;inset:0;transition:transform 1.6s var(--ease)}
-#bk.open .bk-scene{transform:scale(1.06)}
-.bk-L{position:absolute;inset:-6%;will-change:transform}
+.bk-scene{position:absolute;inset:0}
+
+.bk-L{position:absolute;inset:-5%;will-change:transform;backface-visibility:hidden}
 .bk-L img{position:absolute;pointer-events:none;user-select:none}
 .bk-sky{inset:0;width:100%;height:100%;object-fit:cover}
-.bk-sw{will-change:transform;animation:bkRot 60s linear infinite;mix-blend-mode:screen}
-.bk-sw.a{left:26%;top:16%;width:min(46vw,640px)}
-.bk-sw.b{left:58%;top:30%;width:min(32vw,440px);animation-duration:80s;animation-direction:reverse}
-.bk-sw.c{left:4%;top:4%;width:min(20vw,280px);animation-duration:70s;opacity:.7}
+.bk-sw{will-change:transform;animation:bkRot 120s linear infinite}
+.bk-sw.a{left:30%;top:14%;width:min(44vw,620px);opacity:.42}
+.bk-sw.b{left:62%;top:34%;width:min(26vw,360px);opacity:.3;animation-duration:150s;animation-direction:reverse}
+.bk-sw.c{display:none}
 @keyframes bkRot{to{transform:rotate(360deg)}}
-.bk-star{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;background:radial-gradient(circle,#FFFDF2 0 18%,rgba(234,246,240,.85) 26%,rgba(143,211,184,.25) 48%,transparent 70%);animation:bkTw var(--t) ease-in-out var(--o) infinite}
-.bk-star::before,.bk-star::after{content:"";position:absolute;inset:8%;border-radius:50%;border:2px dashed rgba(234,246,240,.55);animation:bkRot 18s linear infinite}
-.bk-star::after{inset:-12%;border-color:rgba(143,211,184,.35);animation-duration:26s;animation-direction:reverse}
-@keyframes bkTw{50%{transform:scale(1.18);opacity:.7}}
-.bk-moon{position:absolute;right:11%;top:9%;width:min(8vw,110px);aspect-ratio:1;border-radius:50%;box-shadow:inset -22px 10px 0 0 #FFF5D2;filter:drop-shadow(0 0 24px rgba(255,245,210,.6))}
-.bk-moon::before,.bk-moon::after{content:"";position:absolute;inset:-34%;border-radius:50%;border:3px dashed rgba(255,245,210,.55);animation:bkRot 40s linear infinite}
-.bk-moon::after{inset:-62%;border-color:rgba(143,211,184,.38);border-width:2px;animation-duration:55s;animation-direction:reverse}
+.bk-star{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;background:radial-gradient(circle,rgba(255,253,242,1) 0 12%,rgba(220,236,248,.55) 24%,rgba(143,211,184,.12) 42%,transparent 68%);animation:bkTw var(--t) ease-in-out var(--o) infinite}
+
+
+@keyframes bkTw{50%{opacity:.55}}
+.bk-moon{position:absolute;right:13%;top:12%;width:min(6vw,84px);aspect-ratio:1;border-radius:50%;box-shadow:inset -16px 8px 0 0 #F3EBCF}
+.bk-moon::before{content:"";position:absolute;inset:-45%;border-radius:50%;background:radial-gradient(closest-side,rgba(243,235,207,.14),transparent)}
+
 .bk-city{left:0;bottom:0;width:100%;height:auto}
-.bk-fx span{position:absolute;width:3px;height:3px;border-radius:50%;background:#EAF6F0;box-shadow:0 0 8px 2px rgba(143,211,184,.7);opacity:0;animation:bkFly var(--t) linear var(--o) infinite}
+.bk-fx span{position:absolute;width:4px;height:4px;border-radius:50%;background:radial-gradient(circle,#EAF6F0,rgba(143,211,184,0) 70%);opacity:0;animation:bkFly var(--t) linear var(--o) infinite}
 @keyframes bkFly{0%{opacity:0;transform:translate(0,0)}15%{opacity:.9}85%{opacity:.7}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
-.bk-vig{position:absolute;inset:0;background:radial-gradient(90% 75% at 50% 45%,transparent 45%,rgba(4,9,22,.65) 100%);pointer-events:none}
+.bk-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(80% 70% at 55% 50%,transparent 40%,rgba(4,9,22,.6) 100%),linear-gradient(90deg,rgba(5,10,26,.82) 0%,rgba(5,10,26,.55) 26%,transparent 52%)}
 .bk-dim{position:absolute;inset:0;z-index:2;background:rgba(6,12,28,.55);opacity:0;pointer-events:none;transition:opacity .9s ease}
 #bk.open .bk-dim{opacity:1}
 /* chữ trên cảnh */
-.bk-copy{text-shadow:0 2px 18px rgba(4,9,22,.85),0 0 2px rgba(4,9,22,.6);position:absolute;z-index:3;left:clamp(24px,5vw,72px);top:clamp(70px,12vh,130px);max-width:420px;color:#EAF3FB;transition:opacity .5s,transform .8s var(--ease)}
-.bk-copy .k{display:block;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--sun)}
-.bk-copy .h{display:block;margin-top:10px;font-size:clamp(34px,4.4vw,60px);font-weight:300;letter-spacing:-.04em;line-height:1}
+.bk-copy{position:absolute;z-index:3;left:clamp(24px,6vw,96px);top:50%;transform:translateY(-50%);max-width:400px;color:#F4F8FC;transition:opacity .5s,transform .8s var(--ease)}
+.bk-copy .k{display:block;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#9FDDC6}
+.bk-copy .h{display:block;margin-top:14px;font-size:clamp(38px,4.6vw,64px);font-weight:300;letter-spacing:-.04em;line-height:1}
 .bk-copy .h b{font-weight:600}
-.bk-copy .s{display:block;margin-top:14px;font-size:15px;line-height:1.55;color:rgba(234,243,251,.72)}
-#bk.open .bk-copy{opacity:0;transform:translateY(-10px)}
-.bk-copy::before{content:"";position:absolute;inset:-40% -30% -40% -20%;z-index:-1;background:radial-gradient(closest-side,rgba(6,12,28,.55),transparent);pointer-events:none}
+.bk-copy .s{display:block;margin-top:18px;font-size:16px;line-height:1.6;color:rgba(244,248,252,.86)}
+#bk.open .bk-copy{opacity:0;transform:translateY(-50%) translateX(-14px);pointer-events:none}
+.bk-copy .rule{display:block;width:44px;height:2px;margin:22px 0 0;background:var(--sun)}
 .bk-sw.a{opacity:.85}
 /* sách giữa màn hình */
-.bk-wrap{position:absolute;z-index:3;left:50%;top:54%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;transition:transform 1.2s var(--ease),opacity .8s ease}
-.bk-pool{position:absolute;left:50%;top:100%;width:calc(var(--bw) * 1.9);height:60px;transform:translate(-50%,-30%);background:radial-gradient(50% 50% at 50% 50%,rgba(143,211,184,.38),transparent 70%);filter:blur(6px);pointer-events:none;transition:opacity .6s}
+.bk-wrap{position:absolute;z-index:3;left:62%;top:50%;transform:translate(-50%,-50%);perspective:1800px;display:flex;flex-direction:column;align-items:center;transition:left 1s var(--ease),transform .7s var(--ease),opacity .6s ease}
+#bk.open .bk-wrap{left:50%}
+.bk-pool{position:absolute;left:50%;top:100%;width:calc(var(--bw) * 1.9);height:60px;transform:translate(-50%,-30%);background:radial-gradient(50% 50% at 50% 50%,rgba(143,211,184,.38),transparent 70%);pointer-events:none;transition:opacity .6s}
 #bk.open .bk-pool{opacity:0}
-#bk.zoom .bk-wrap{transform:translate(-50%,-50%) scale(1.15);opacity:0}
-.bk-hint{position:absolute;z-index:3;left:50%;bottom:clamp(22px,5vh,48px);transform:translateX(-50%);display:flex;align-items:center;gap:10px;margin:0;font-size:14px;color:rgba(234,243,251,.85);white-space:nowrap;transition:opacity .4s}
-.bk-skip{position:absolute;right:24px;top:20px;z-index:4;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);font:inherit;font-size:13px;font-weight:500;color:#EAF3FB;cursor:pointer;backdrop-filter:blur(6px)}
+#bk.zoom .bk-wrap{transform:translate(-50%,-50%) scale(1.06);opacity:0}
+.bk-hint{position:absolute;z-index:3;left:62%;bottom:clamp(22px,5vh,48px);transform:translateX(-50%);display:flex;align-items:center;gap:10px;margin:0;font-size:14px;color:rgba(244,248,252,.85);white-space:nowrap;transition:opacity .4s}
+.bk-skip{position:absolute;right:24px;top:20px;z-index:4;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(10,22,54,.6);font:inherit;font-size:13px;font-weight:500;color:#EAF3FB;cursor:pointer}
 .bk-skip:hover{background:rgba(255,255,255,.16)}
 /* con trỏ trên intro: ngôi sao phát sáng, hiện chữ "Open" khi sách còn đóng */
 .bk-on .cursor{z-index:10001}
-.bk-on .cursor .plane{fill:#EAF6F0;filter:drop-shadow(0 0 6px rgba(143,211,184,.9))}
-.bk-on .cursor .cur-dot{background:var(--sun);box-shadow:0 0 10px 3px rgba(143,211,184,.8)}
-@media (max-width:700px){.bk-copy{left:22px;right:22px;top:64px}.bk-copy .s{display:none}.bk-wrap{top:57%}.bk-sw.a{width:90vw;left:-10%;top:12%}.bk-sw.b{width:60vw;left:50%;top:34%}.bk-moon{width:14vw;right:12%;top:22%}}
+.bk-on .cursor .plane,.bk-on .cursor .cur-ring{display:none!important}
+.bk-on .cursor .cur-dot{display:block;opacity:1;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:0;background:radial-gradient(circle,#FFFDF2 0 14%,rgba(159,221,198,.75) 34%,rgba(159,221,198,0) 64%);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);transform:scale(var(--cs,1)) rotate(var(--cr,0deg));transition:transform .3s var(--ease);box-shadow:none}
+.bk-on .cursor.hover .cur-dot{--cs:1.5;--cr:45deg}
+
+@media (max-width:700px){.bk-copy{left:22px;right:22px;top:58px;transform:none;max-width:none}.bk-copy .h{font-size:36px;margin-top:8px}.bk-copy .s,.bk-copy .rule{display:none}#bk.open .bk-copy{transform:none}.bk-vig{background:radial-gradient(80% 70% at 50% 55%,transparent 40%,rgba(4,9,22,.6) 100%),linear-gradient(180deg,rgba(5,10,26,.78) 0%,transparent 32%)}.bk-wrap,.bk-hint{left:50%}.bk-wrap{top:57%}.bk-sw.a{width:100vw;left:-15%;top:22%}.bk-sw.b{display:none}.bk-moon{width:12vw;right:12%;top:20%}}
 .bk-tilt{transform-style:preserve-3d;transition:transform .9s var(--ease)}
 .bk-book{position:relative;display:block;pointer-events:none;width:var(--bw);aspect-ratio:3/4.15;transform-style:preserve-3d;transform:rotateX(12deg) rotateY(-26deg) rotateZ(2deg);transition:transform 1.3s var(--ease);animation:bkFloat 5s ease-in-out infinite}
 @keyframes bkFloat{50%{translate:0 -12px}}
@@ -1727,7 +1730,7 @@ html.bk-on,html.bk-on body{overflow:hidden}
 #bk.open .bk-cover,#bk.open .bk-face,#bk.open .bk-spine{pointer-events:none}
 #bk.open .bk-page{transform:translateZ(1px)}
 /* khối giấy + trang phải */
-.bk-page{position:absolute;inset:0;border-radius:3px 12px 12px 3px;background:#FFFEFB;transform:translateZ(-1px);box-shadow:inset 10px 0 18px -10px rgba(20,35,58,.3),0 50px 80px -36px rgba(20,35,58,.6);padding:7% 8% 7% 10%;display:flex;flex-direction:column;text-align:left;color:var(--ink)}
+.bk-page{position:absolute;inset:0;border-radius:3px 12px 12px 3px;background:#FFFEFB;transform:translateZ(-1px);box-shadow:inset 10px 0 18px -10px rgba(20,35,58,.3),0 30px 50px -30px rgba(4,9,22,.7);padding:7% 8% 7% 10%;display:flex;flex-direction:column;text-align:left;color:var(--ink)}
 .bk-page::after{content:"";position:absolute;top:5px;bottom:5px;right:-16px;width:16px;border-radius:0 4px 4px 0;background:repeating-linear-gradient(90deg,#EFEAE0 0 1px,#FFFDF8 1px 3px);transform:rotateY(90deg);transform-origin:left center}
 .bk-k{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--blue-4)}
 .bk-page h3{margin:6px 0 10px;font-size:22px;font-weight:600;letter-spacing:-.03em}
@@ -1753,7 +1756,7 @@ html.bk-on,html.bk-on body{overflow:hidden}
   radial-gradient(circle at 85% 92%,rgba(143,211,184,.22),transparent 45%),
   repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 2px,transparent 2px 6px),
   linear-gradient(160deg,#21375C 0%,#14233A 58%,#0C1626 100%);
-  box-shadow:inset 9px 0 0 rgba(255,255,255,.05),inset 14px 0 22px -8px rgba(0,0,0,.55),0 50px 80px -36px rgba(20,35,58,.7)}
+  box-shadow:inset 9px 0 0 rgba(255,255,255,.05),inset 14px 0 22px -8px rgba(0,0,0,.55),0 30px 50px -30px rgba(4,9,22,.7)}
 .bk-front::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:2px;background:linear-gradient(rgba(255,255,255,.06),rgba(255,255,255,.16),rgba(255,255,255,.06))}
 .bk-frame{position:absolute;inset:14px 14px 14px 24px;border:1px solid rgba(143,211,184,.55);border-radius:4px 10px 10px 4px}
 .bk-frame::before{content:"";position:absolute;inset:5px;border:1px solid rgba(143,211,184,.22);border-radius:2px 7px 7px 2px}
@@ -1813,13 +1816,13 @@ html.bk-on,html.bk-on body{overflow:hidden}
   <div class="bk-scene" id="bk-scene" aria-hidden="true">
     <div class="bk-L" data-d="0.25"><img class="bk-sky" src="sn-sky.webp" alt="" decoding="async" fetchpriority="high"></div>
     <div class="bk-L" data-d="0.5"><img class="bk-sw a" src="sn-sw1.webp" alt="" decoding="async"><img class="bk-sw b" src="sn-sw2.webp" alt="" decoding="async"><img class="bk-sw c" src="sn-sw2.webp" alt="" decoding="async"></div>
-    <div class="bk-L" data-d="0.7"><span class="bk-star" style="left:9%;top:14%;--s:64px;--t:4.2s;--o:-1.0s"></span><span class="bk-star" style="left:22%;top:8%;--s:46px;--t:4.5s;--o:-0.2s"></span><span class="bk-star" style="left:41%;top:12%;--s:54px;--t:4.4s;--o:-0.3s"></span><span class="bk-star" style="left:53%;top:6%;--s:40px;--t:2.9s;--o:-2.1s"></span><span class="bk-star" style="left:70%;top:18%;--s:58px;--t:4.9s;--o:-1.4s"></span><span class="bk-star" style="left:80%;top:40%;--s:70px;--t:4.8s;--o:-3.5s"></span><span class="bk-star" style="left:14%;top:38%;--s:44px;--t:3.8s;--o:-3.0s"></span><span class="bk-star" style="left:48%;top:30%;--s:36px;--t:4.0s;--o:-1.7s"></span><span class="bk-star" style="left:64%;top:46%;--s:40px;--t:2.8s;--o:-3.1s"></span><span class="bk-star" style="left:33%;top:46%;--s:38px;--t:3.4s;--o:-0.3s"></span><span class="bk-star" style="left:90%;top:24%;--s:42px;--t:4.5s;--o:-3.4s"></span><span class="bk-star" style="left:4%;top:56%;--s:36px;--t:4.6s;--o:-3.4s"></span><span class="bk-moon"></span></div>
+    <div class="bk-L" data-d="0.7"><span class="bk-star" style="left:12%;top:16%;--s:46px;--t:4.1s;--o:-4.5s"></span><span class="bk-star" style="left:36%;top:9%;--s:34px;--t:4.5s;--o:-4.2s"></span><span class="bk-star" style="left:52%;top:20%;--s:30px;--t:3.7s;--o:-3.0s"></span><span class="bk-star" style="left:74%;top:12%;--s:40px;--t:5.8s;--o:-1.0s"></span><span class="bk-star" style="left:90%;top:44%;--s:36px;--t:5.4s;--o:-3.9s"></span><span class="bk-star" style="left:46%;top:62%;--s:26px;--t:4.8s;--o:-3.6s"></span><span class="bk-star" style="left:82%;top:70%;--s:28px;--t:3.9s;--o:-4.5s"></span><span class="bk-moon"></span></div>
     <div class="bk-L" data-d="1.1"><img class="bk-city" src="sn-city.webp" alt="" decoding="async"></div>
-    <div class="bk-L bk-fx" data-d="1.6"><span style="left:61%;top:47%;--dx:-60px;--dy:-70px;--t:8.3s;--o:-9.4s"></span><span style="left:93%;top:88%;--dx:-25px;--dy:-63px;--t:10.2s;--o:-3.9s"></span><span style="left:23%;top:92%;--dx:23px;--dy:-63px;--t:12.4s;--o:-8.4s"></span><span style="left:38%;top:49%;--dx:-43px;--dy:-135px;--t:8.8s;--o:-4.8s"></span><span style="left:5%;top:77%;--dx:-19px;--dy:-115px;--t:11.9s;--o:-6.2s"></span><span style="left:33%;top:66%;--dx:25px;--dy:-135px;--t:12.9s;--o:-11.7s"></span><span style="left:72%;top:86%;--dx:-58px;--dy:-77px;--t:9.2s;--o:-5.1s"></span><span style="left:6%;top:43%;--dx:-38px;--dy:-64px;--t:8.2s;--o:-2.9s"></span><span style="left:89%;top:92%;--dx:-19px;--dy:-112px;--t:10.1s;--o:-2.7s"></span><span style="left:15%;top:81%;--dx:36px;--dy:-71px;--t:7.2s;--o:-0.7s"></span><span style="left:13%;top:59%;--dx:13px;--dy:-67px;--t:9.0s;--o:-0.9s"></span><span style="left:54%;top:57%;--dx:-22px;--dy:-126px;--t:7.5s;--o:-10.2s"></span><span style="left:67%;top:95%;--dx:-41px;--dy:-136px;--t:12.9s;--o:-5.6s"></span><span style="left:42%;top:53%;--dx:11px;--dy:-74px;--t:9.7s;--o:-6.9s"></span><span style="left:10%;top:90%;--dx:-56px;--dy:-101px;--t:12.0s;--o:-10.4s"></span><span style="left:71%;top:92%;--dx:16px;--dy:-77px;--t:7.6s;--o:-6.8s"></span><span style="left:18%;top:86%;--dx:-25px;--dy:-104px;--t:13.0s;--o:-1.8s"></span><span style="left:93%;top:65%;--dx:-1px;--dy:-82px;--t:9.9s;--o:-8.5s"></span><span style="left:41%;top:48%;--dx:-15px;--dy:-61px;--t:12.8s;--o:-4.5s"></span><span style="left:50%;top:59%;--dx:-49px;--dy:-118px;--t:11.7s;--o:-1.6s"></span><span style="left:38%;top:83%;--dx:33px;--dy:-84px;--t:11.0s;--o:-2.9s"></span><span style="left:38%;top:79%;--dx:-26px;--dy:-101px;--t:11.6s;--o:-3.7s"></span></div>
+    <div class="bk-L bk-fx" data-d="1.4"><span style="left:52%;top:89%;--dx:26px;--dy:-72px;--t:13.0s;--o:-11.3s"></span><span style="left:57%;top:78%;--dx:19px;--dy:-69px;--t:13.4s;--o:-12.8s"></span><span style="left:73%;top:80%;--dx:0px;--dy:-109px;--t:11.4s;--o:-12.7s"></span><span style="left:91%;top:87%;--dx:4px;--dy:-102px;--t:13.5s;--o:-6.0s"></span><span style="left:89%;top:86%;--dx:1px;--dy:-95px;--t:12.0s;--o:-8.0s"></span><span style="left:49%;top:66%;--dx:25px;--dy:-117px;--t:9.2s;--o:-5.2s"></span><span style="left:55%;top:75%;--dx:-2px;--dy:-99px;--t:14.0s;--o:-11.3s"></span><span style="left:63%;top:62%;--dx:11px;--dy:-103px;--t:10.8s;--o:-3.5s"></span><span style="left:58%;top:76%;--dx:32px;--dy:-114px;--t:9.3s;--o:-10.8s"></span></div>
     <div class="bk-vig"></div>
   </div>
   <div class="bk-dim"></div>
-  <p class="bk-copy"><span class="k">Vol. 01 · A portfolio</span><span class="h" id="bk-hello"><b>Good</b> evening</span><span class="s">Welcome in. Pull up a chair: this book is about brand, communications and research, told in five chapters.</span></p>
+  <p class="bk-copy"><span class="k">Vol. 01 · A portfolio</span><span class="h" id="bk-hello"><b>Good</b> evening</span><span class="s">Welcome in. This book is about brand, communications and research, told in five chapters.</span><span class="rule"></span></p>
   <div class="bk-wrap">
     <span class="bk-pool"></span>
     <div class="bk-tilt" id="bk-tilt">
@@ -1868,13 +1871,12 @@ html.bk-on,html.bk-on body{overflow:hidden}
     var h = new Date().getHours();
     var g = h >= 5 && h < 12 ? "morning" : h >= 12 && h < 18 ? "afternoon" : "evening";
     document.getElementById("bk-hello").innerHTML = "<b>Good</b> " + g;
-    el.setAttribute("data-cursor", "view");
   }
   // Chiều sâu: các lớp trời, xoáy, sao, thành phố lệch theo chuột; khi không có chuột thì tự trôi nhẹ
   var layers = [].slice.call(el.querySelectorAll(".bk-L")).map(function (n) { return { n: n, d: +n.dataset.d }; });
   var tx = 0, ty = 0, cx = 0, cy = 0, lastMove = 0, running = false, t0 = performance.now();
   function loop(now) {
-    if (done) { running = false; return; }
+    if (done || el.classList.contains("open")) { running = false; return; }
     if (touch || now - lastMove > 2500) { var t = (now - t0) / 1000; tx = Math.sin(t * .23) * .55; ty = Math.cos(t * .17) * .4; }
     cx += (tx - cx) * .05; cy += (ty - cy) * .05;
     for (var k = 0; k < layers.length; k++) { var L = layers[k]; L.n.style.transform = "translate3d(" + (-cx * 26 * L.d).toFixed(2) + "px," + (-cy * 18 * L.d).toFixed(2) + "px,0)"; }
@@ -1899,15 +1901,15 @@ html.bk-on,html.bk-on body{overflow:hidden}
     el.classList.add("gone");
     html.classList.remove("bk-on");
     window.__bkOn = false;
-    dispatchEvent(new Event("bk:done"));
+    setTimeout(function () { dispatchEvent(new Event("bk:done")); }, 450);
     if (target) { var t = document.getElementById(target); if (t) setTimeout(function () { t.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }, 250); }
-    setTimeout(function () { if (done) el.hidden = true; }, 950);
+    setTimeout(function () { if (done) el.hidden = true; }, 750);
   }
   function leave() { if (reduce) return finish(); el.classList.add("zoom"); setTimeout(finish, 600); }
   function open() {
     if (done || el.classList.contains("open")) return;
     tilt.style.transform = "";
-    el.classList.add("open"); el.removeAttribute("data-cursor");
+    el.classList.add("open");
     setTimeout(function () { var f = el.querySelector(".bk-toc a"); if (f && !touch) f.focus({ preventScroll: true }); }, reduce ? 0 : 1300);
   }
   // Bấm bất cứ đâu trong cảnh (trừ nút Skip) để mở sách: không cần nhắm trúng cuốn sách
