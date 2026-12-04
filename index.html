@@ -633,7 +633,11 @@ section{position:relative;z-index:1}
 .hero-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 .blob{position:absolute;border-radius:50%;will-change:transform}
 .off,.off *{animation-play-state:paused!important}
-.nav{-webkit-backdrop-filter:saturate(140%) blur(8px)!important;backdrop-filter:saturate(140%) blur(8px)!important}
+.nav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(251,250,247,.96)!important;box-shadow:0 1px 0 rgba(20,35,58,.06)}
+/* hiệu năng: tắt lớp nhiễu hạt phủ toàn màn hình, đưa các lớp chuyển động lên GPU */
+body::after{display:none!important}
+.me img,.blob,#hero-art{will-change:transform}
+.flow{contain:layout style}
 .cur-ring{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .blob.b1{width:62vmax;height:62vmax;right:-18vmax;top:-22vmax;background:radial-gradient(circle at 40% 40%,rgba(207,226,255,.8),transparent 62%)}
 .blob.b2{width:48vmax;height:48vmax;left:-16vmax;top:12%;background:radial-gradient(circle,var(--sun-1),transparent 64%)}
@@ -2847,7 +2851,7 @@ if (G && FL) G.registerPlugin(FL);
 /* Smooth scrolling (Lenis) — tắt nếu giảm chuyển động */
 let lenis = null;
 if (motion && window.Lenis && fine) {
-  lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+  lenis = new Lenis({ lerp: 0.14, smoothWheel: true, wheelMultiplier: 1 });
   lenis.on("scroll", ST.update);
   G.ticker.add(t => lenis.raf(t * 1000));
   G.ticker.lagSmoothing(0);
@@ -3011,6 +3015,8 @@ function updateFlow() {
   else if (front >= lut[hi][2]) lo = hi;
   else while (hi - lo > 1) { const m = (lo + hi) >> 1; lut[m][2] < front ? lo = m : hi = m; }
   const pt = lut[hi];
+  if (pt === updateFlow.last) return;
+  updateFlow.last = pt;
   pDraw.style.strokeDashoffset = total - pt[0];
   head.setAttribute("transform", `translate(${pt[1].toFixed(1)} ${pt[2].toFixed(1)})`);
   nodes.forEach(n => {
@@ -3070,11 +3076,14 @@ if (motion) {
       layers.forEach(l => { l.x(nx * 40 * l.d); l.y(ny * 30 * l.d); });
     });
   }
-  G.to(".blob.b1", { x: "-6vmax", y: "4vmax", duration: 14, ease: "sine.inOut", yoyo: true, repeat: -1 });
-  G.to(".blob.b2", { x: "5vmax", y: "-3vmax", duration: 17, ease: "sine.inOut", yoyo: true, repeat: -1 });
-  G.to(".blob.b3", { x: "-4vmax", y: "6vmax", duration: 12, ease: "sine.inOut", yoyo: true, repeat: -1 });
+  const blobs = [
+    G.to(".blob.b1", { x: "-6vmax", y: "4vmax", duration: 14, ease: "sine.inOut", yoyo: true, repeat: -1 }),
+    G.to(".blob.b2", { x: "5vmax", y: "-3vmax", duration: 17, ease: "sine.inOut", yoyo: true, repeat: -1 }),
+    G.to(".blob.b3", { x: "-4vmax", y: "6vmax", duration: 12, ease: "sine.inOut", yoyo: true, repeat: -1 })
+  ];
+  ST.create({ trigger: ".hero", start: "top top", end: "bottom top", onLeave: () => blobs.forEach(t => t.pause()), onEnterBack: () => blobs.forEach(t => t.resume()) });
   // Khi cuộn khỏi Hero: cụm ảnh trôi lên và xoay nhẹ
-  G.to("#hero-art", { yPercent: -12, rotation: -3, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  if (fine) G.to("#hero-art", { yPercent: -12, rotation: -3, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 
   // Mục lục trên bìa: hiện lần lượt
   G.from(".ag-book", { y: 50, rotateX: 8, transformPerspective: 1200, opacity: 0, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: ".ag-book", start: "top 85%", once: true } });
