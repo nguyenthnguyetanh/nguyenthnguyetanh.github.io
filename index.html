@@ -490,7 +490,7 @@ const DATA = {
       ],
       contextFacts: [
         { text: "PR · SEO · Press", label: "a hook for PR, structure and keywords for SEO, clear facts and quick turnaround for press releases" },
-        { text: "4 kinds of reader", label: "film fans, shoppers searching for a product, business and employee audiences, and the press" }
+        { text: "Many readers", label: "from film fans and shoppers to business readers, employees and the press" }
       ],
       context: "Writing came before marketing for me. I spent my high school years in a specialised literature class, training for national and regional competitions. Those years taught me to read closely and write with care, and writing has stayed with me ever since. At university, it carried into posts and event content for student clubs, then grew through freelance projects, internships and in-house roles. Along the way, I’ve written for very different readers: film fans, shoppers searching for a product, business and employee audiences, and the press. Each format asked for something different. PR needed a hook, SEO needed structure and keywords, and press releases needed clear facts and quick turnaround. Learning to switch between them, often in the same week, became one of my skills.",
       role: "Writer and editor from university to today: student clubs and freelance projects, PR & Marketing Intern at IMC Group, SEO writer for Lam Thao Cosmetics, Account Executive at FBNC Vietnam and Marketing Supervisor at Navigos Search.",
@@ -507,7 +507,7 @@ const DATA = {
       ],
       results: [
         { value: 100, suffix: "+", label: "pieces across PR, SEO and press releases" },
-        { text: "VietnamNet · Dan Tri · ZingNews · Saigon Giai Phong", label: "among the news sites that published my work", wide: true }
+        { text: "VietnamNet · Dan Tri · ZingNews · Saigon Giai Phong & more", label: "some of the news sites that published my work", wide: true }
       ],
       lessons: [
         { t: "One writer, many voices", ic: "people", k: "Start with the reader and let the tone follow.", d: "At first, everything I wrote sounded the same. Switching between film PR, SEO and corporate press releases taught me to start with the reader and let the tone follow." },
@@ -2062,6 +2062,14 @@ html.bk-on,html.bk-on body{overflow:hidden}
 .ev-sl .li-sl small{flex:none}
 
 /* ===== Selected writing ===== */
+.wr-one{padding:8px 24px;border-radius:20px;background:#fff;box-shadow:0 1px 0 var(--hair),0 14px 30px -26px rgba(20,35,58,.4)}
+.wr-one .evl{columns:2;column-gap:36px}
+.wr-one .evr{break-inside:avoid}
+.wr-one .evr-a{grid-template-columns:minmax(0,1fr) 16px}
+.wr-one .evr-t small{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wr-tag{font-style:normal;padding:1px 8px;border-radius:999px;background:var(--blue-1);color:var(--blue-4);font-size:11px;font-weight:600}
+@media (max-width:760px){.wr-one{padding:4px 14px}.wr-one .evl{columns:1}}
+
 .wr-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
 .wr-th{position:relative;display:block;padding:0;border:0;border-radius:16px;overflow:hidden;aspect-ratio:4/3;cursor:zoom-in;background:var(--blue-1);box-shadow:0 1px 0 var(--hair),0 14px 30px -24px rgba(20,35,58,.45)}
 .wr-th .pimg,.wr-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s var(--ease)}
@@ -2809,13 +2817,11 @@ const evidence = p => {
     </div></section>`;
   }
   if (p.articles) {
-    // Bài viết: 3 ảnh mẫu + danh sách link gom theo loại bài
-    const types = [...new Set(p.articles.map(a => a.type))];
-    const gk = p.gallery ? lbReg("wr-" + p.slug, p.gallery.map(g => ({ src: g.src, caption: g.caption }))) : null;
-    h += `<section class="d-sec wide rv"><h3>Selected writing</h3><div>
-      ${p.gallery ? `<div class="wr-g">${p.gallery.map((g, i) => `<button class="wr-th" data-lb="${gk}" data-i="${i}">${thumbImg(g.src, g.alt)}<span>${esc(g.caption)}</span></button>`).join("")}</div>` : ""}
-      <div class="wr-l">${types.map(t => `<div class="wr-c"><h4>${esc(t)}</h4><ul class="evl">${p.articles.filter(a => a.type === t).map(a => { const inner = `<span class="evr-d">${esc(a.date || "")}</span><span class="evr-t"><b>${rich(a.title)}</b><small>${rich(a.outlet)}</small></span>${a.link ? '<span class="evr-go" aria-hidden="true">↗</span>' : "<span></span>"}`; return `<li class="evr">${a.link ? `<a class="evr-a" href="${esc(a.link)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="evr-a">${inner}</div>`}</li>`; }).join("")}</ul></div>`).join("")}</div>
-    </div></section>`;
+    // Bài viết: 1 danh sách gọn, mỗi dòng ghi loại bài + nơi đăng, bấm để mở bài gốc
+    h += `<section class="d-sec wide rv"><h3>Selected writing</h3><div><div class="wr-one"><ul class="evl">${p.articles.map(a => {
+      const inner = `<span class="evr-t"><b>${rich(a.title)}</b><small><em class="wr-tag">${esc(a.type)}</em>${rich(a.outlet)}</small></span>${a.link ? '<span class="evr-go" aria-hidden="true">↗</span>' : "<span></span>"}`;
+      return `<li class="evr">${a.link ? `<a class="evr-a" href="${esc(a.link)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="evr-a">${inner}</div>`}</li>`;
+    }).join("")}</ul></div></div></section>`;
   }
   if (p.designs) {
     const cats = p.designs.map(d => d.category), k = lbReg("des-" + p.slug, p.designs.map(d => ({ src: d.src, caption: d.caption })));
@@ -3703,7 +3709,7 @@ const storyDeep = (p, i, withDivider) => {
   if (p.editions) { evT = "Editions"; ev = `<div class="ed-sl">${p.editions.map(e => `<div>${e.cover ? `<img src="${E(e.cover)}" alt="">` : ""}<b>${E(e.year)}</b><span>${E(e.note)}</span><small>${(e.facts || []).map(f => f.value != null ? num(f) + " " + E(f.label.replace(/ covered it$/, "")) : E(f.text)).filter(Boolean).join(" · ")}</small>${ok(e.url) ? `<a class="lk" href="${E(e.url)}">Read the launch ↗</a>` : ""}</div>`).join("")}</div>`; }
   else if (p.postGroups) { evT = "Selected posts"; ev = `<div class="two"><div class="ph-sl">${(p.posts || []).slice(0, 3).map(x => `<figure><img src="${E(x.src)}" alt=""><figcaption>${E(x.caption)}</figcaption></figure>`).join("")}</div><div>${p.postGroups.map(g => `<p class="sub-sl">${E(g.t)}</p><ul class="li-sl">${g.items.map(x => `<li><a href="${E(x.url)}">${E(x.title || "Facebook post")}</a><small>${E(x.format || "")}</small></li>`).join("")}</ul>`).join("")}</div></div>`; }
   else if (p.events) { evT = "Event archive"; const GR = p.eventGroups || {}; ev = `<div class="ev-sl">${["highlight", "offline", "online"].map(g => { const L = p.events.filter(e => e.group === g); return L.length ? `<div><p class="sub-sl">${g === "online" ? "Online" : g === "offline" ? "Offline" : E((GR[g] || {}).t || g)}</p><ul class="li-sl">${L.map(e => `<li><a href="${E(e.url)}">${E(e.name)}</a><small>${[e.date, e.place].filter(ok).map(E).join(" · ")}</small></li>`).join("")}</ul></div>` : ""; }).join("")}</div>`; }
-  else if (p.articles) { evT = "Selected writing"; ev = `<ul class="li-sl cols">${p.articles.filter(a => ok(a.title)).map(a => `<li>${ok(a.link) ? `<a href="${E(a.link)}">${E(a.title)}</a>` : `<b>${E(a.title)}</b>`}<small>${[a.type, a.outlet, a.date].filter(ok).map(E).join(" · ")}</small></li>`).join("")}</ul>`; }
+  else if (p.articles) { evT = "Selected writing"; ev = `<ul class="li-sl cols">${p.articles.filter(a => ok(a.title)).map(a => `<li>${ok(a.link) ? `<a href="${E(a.link)}">${E(a.title)}</a>` : `<b>${E(a.title)}</b>`}<small>${[a.type, a.outlet].filter(ok).map(E).join(" · ")}</small></li>`).join("")}</ul>`; }
   else if (p.designs) { evT = "Design gallery"; ev = `<div class="ph-sl six">${p.designs.filter(d => d.src).slice(0, 6).map(x => `<figure><img src="${E(x.src)}" alt=""><figcaption>${E(x.caption)}</figcaption></figure>`).join("")}</div>`; }
   if (res.length) S.push(slide(sh("<em>Results</em>") + `${ok(p.resultsHead) ? `<p class="sub-sl">${E(p.resultsHead)}</p>` : ""}<div class="res-sl">${res.map(x => `<div><strong>${num(x)}</strong><span>${E(x.label)}</span></div>`).join("")}</div>${p.editions ? `<p class="sub-sl" style="margin-top:22px">Editions</p>` + ev : ""}`, chap, "tight fit"));
   if (ev && !(res.length && p.editions)) S.push(slide(sh(E(evT).replace(/(\w+)$/, "<em>$1</em>")) + ev, chap, "tight fit"));
