@@ -531,20 +531,26 @@ const DATA = {
       // formats: các định dạng thiết kế, hiện thay cho con số lớn
       formats: ["Slide decks", "Reports", "Social", "Print & festive", "Event sets", "Video", "Web layout"],
       image: "", imageAlt: "Selected design work",
+      // covers: 3 ảnh đại diện trên thẻ câu chuyện (mỗi ảnh 1 nhóm khác nhau)
+      covers: [
+        { src: "ds-pr-tet26.jpg", alt: "Tet 2026 greeting card", caption: "Print & festive" },
+        { src: "ds-so-fobo.jpg", alt: "Social series on #FOBO", caption: "Social" },
+        { src: "ds-ev-20th.jpg", alt: "Backdrop for 20 years of Navigos Search North", caption: "Event sets" }
+      ],
       // designs: sản phẩm thiết kế. category dùng để lọc (có thể thêm loại khác).
       designs: [
         { src: "ds-deck-webinar.jpg", caption: "Webinar deck: Job Market in Vietnam 2024", category: "Slide decks" },
         { src: "ds-deck-strategy.jpg", caption: "Recruitment strategy deck for clients", category: "Slide decks" },
         { src: "ds-deck-company.jpg", caption: "Company presentation deck", category: "Slide decks" },
-        { src: "ds-deck-proposal.jpg", caption: "Training proposal: Effective Communication Skills", category: "Slide decks" },
+        { src: "ds-ev-brochure.jpg", caption: "Event brochure: Effective Communication by using D.I.S.C (internal content blurred)", category: "Events & banners" },
         { src: "ds-deck-sneaker.jpg", caption: "Freelance deck: sneaker brand presentation", category: "Slide decks" },
         { src: "ds-deck-logistics.jpg", caption: "Deck: green logistics for food delivery", category: "Slide decks" },
         { src: "ds-deck-fbnc.jpg", caption: "Content review deck: FBNC Vietnam fanpage (2021)", category: "Slide decks" },
         { src: "ds-deck-ibiz.jpg", caption: "Content review deck: iBiz fanpage (2021)", category: "Slide decks" },
         { src: "ds-deck-vpbank.jpg", caption: "Freelance deck: credit cards and unsecured loans", category: "Slide decks" },
-        { src: "ds-rep-tg-cover.jpg", caption: "Talent Guide 2026: report cover", category: "Reports" },
-        { src: "ds-rep-tg-pages.jpg", caption: "Talent Guide 2026: report pages", category: "Reports" },
-        { src: "ds-rep-tg25.jpg", caption: "Talent Guide: salary and survey pages", category: "Reports" },
+        { src: "ds-rep-tg-cover.jpg", caption: "Talent Guide: report cover", category: "Reports" },
+        { src: "ds-rep-tg-pages.jpg", caption: "Talent Guide 2026: full report", category: "Reports" },
+        { src: "ds-rep-tg25.jpg", caption: "Talent Guide 2025: full report", category: "Reports" },
         { src: "ds-rep-1h2024.jpg", caption: "1H2024 Labour Market Report: pages", category: "Reports" },
         { src: "ds-so-fdi.jpg", caption: "Facebook carousel: FDI growth and talent demand", category: "Social" },
         { src: "ds-so-tg.jpg", caption: "Talent Guide 2026 launch post", category: "Social" },
@@ -565,6 +571,7 @@ const DATA = {
         { src: "ds-pr-xmas26-letter.jpg", caption: "Christmas & New Year 2026 card with letter", category: "Print & festive" },
         { src: "ds-pr-ny25.jpg", caption: "New Year 2025 card, Year of the Snake", category: "Print & festive" },
         { src: "ds-pr-xmas25.jpg", caption: "Christmas & New Year 2025 card", category: "Print & festive" },
+        { src: "ds-pr-leaflet.jpg", caption: "Company leaflet: manufacturing recruitment", category: "Print & festive" },
         { src: "ds-pr-coffee.jpg", caption: "Freelance: coffee packaging label", category: "Print & festive" },
         { src: "ds-pr-flyer.jpg", caption: "Freelance: learning centre flyer", category: "Print & festive" },
         { src: "ds-ev-20th.jpg", caption: "Backdrop: 20 years of Navigos Search North (2.6 × 4.4 m)", category: "Events & banners" },
@@ -575,6 +582,8 @@ const DATA = {
         { src: "ds-ev-email-feedback.jpg", caption: "Email banner: client feedback survey", category: "Events & banners" },
         { src: "ds-ev-email-holiday.jpg", caption: "Email banner: holiday greetings", category: "Events & banners" },
         { src: "ds-ev-email-tet.jpg", caption: "Email banner: Year of the Horse 2026", category: "Events & banners" },
+        { src: "ds-vid-anniversary.jpg", caption: "Video: company anniversary event", category: "Video" },
+        { src: "ds-vid-company.jpg", caption: "Video: company introduction for a client event", category: "Video" },
         { src: "ds-web-navigos.jpg", caption: "Navigos Search website: I contributed ideas and the brief for the new layout; the web team designed and built it", category: "Web layout" }
       ],
       infographic: true,
@@ -2809,7 +2818,10 @@ const coverOf = it => it ? (it.src || (it.video ? `https://img.youtube.com/vi/${
 /* ---------- Bộ ảnh cho lightbox: LBG[tên nhóm] = [{src, caption, link, video}] ---------- */
 const LBG = {};
 const lbReg = (key, items) => { LBG[key] = items; return key; };
-const thumbImg = (src, alt) => src ? `<img src="${esc(src)}" alt="${esc(alt || "")}" loading="lazy" decoding="async">` : `<span>Photo slot</span>`;
+// Ảnh nhỏ (-t.jpg, ~640px) cho thẻ và lưới; ảnh lớn chỉ tải khi mở xem
+const THUMBS = new Set(["ds-ev-brochure.jpg", "ds-pr-leaflet.jpg", "ds-vid-anniversary.jpg", "ds-vid-company.jpg", "design-report.jpg", "design-social.jpg", "design-tet.jpg", "ds-deck-company.jpg", "ds-deck-fbnc.jpg", "ds-deck-ibiz.jpg", "ds-deck-logistics.jpg", "ds-deck-proposal.jpg", "ds-deck-sneaker.jpg", "ds-deck-strategy.jpg", "ds-deck-vpbank.jpg", "ds-deck-webinar.jpg", "ds-ev-20th.jpg", "ds-ev-appreciation.jpg", "ds-ev-disc.jpg", "ds-ev-email-ce.jpg", "ds-ev-email-feedback.jpg", "ds-ev-email-holiday.jpg", "ds-ev-email-tet.jpg", "ds-ev-taitra.jpg", "ds-pr-coffee.jpg", "ds-pr-envelope.jpg", "ds-pr-flyer.jpg", "ds-pr-ny25.jpg", "ds-pr-tet26.jpg", "ds-pr-xmas25.jpg", "ds-pr-xmas26-letter.jpg", "ds-pr-xmas26.jpg", "ds-rep-1h2024.jpg", "ds-rep-tg-cover.jpg", "ds-rep-tg-pages.jpg", "ds-rep-tg25.jpg", "ds-so-4day.jpg", "ds-so-candidate.jpg", "ds-so-chess.jpg", "ds-so-fdi.jpg", "ds-so-fobo.jpg", "ds-so-green.jpg", "ds-so-halloween.jpg", "ds-so-office.jpg", "ds-so-tg.jpg", "ds-web-navigos.jpg", "ev-loyalty.jpg", "ev-webinar.jpg", "ev-workshop.jpg", "portrait2.jpg", "social-facebook.jpg", "social-linkedin.jpg", "social-plan.jpg", "tg-1h2024.jpg", "tg-2023.jpg", "tg-2025.jpg", "tg-cover.jpg", "tg-press.jpg", "tg-spread.jpg", "weekend.jpg", "writing-entertainment.jpg", "writing-seo.jpg"]);
+const tsrc = src => THUMBS.has(src) ? src.replace(/\.jpg$/, "-t.jpg") : src;
+const thumbImg = (src, alt) => src ? `<img src="${esc(tsrc(src))}" alt="${esc(alt || "")}" loading="lazy" decoding="async">` : `<span>Photo slot</span>`;
 // Bộ lọc: các nút data-f, các mục data-cat
 const filterBar = (cats, all) => `<div class="flt" role="group" aria-label="Filter">${["All", ...cats].map(c => `<button type="button" data-f="${esc(c)}" aria-pressed="${c === "All"}">${esc(c)}<span>${c === "All" ? all.length : all.filter(x => x === c).length}</span></button>`).join("")}</div>`;
 
@@ -2822,8 +2834,8 @@ $("#acts").innerHTML = DATA.activities.map((e, i) => rowHTML(e.period, e.title, 
 $("#skills-home").innerHTML = skillsHTML();
 
 // Ảnh có khung trắng kiểu polaroid; chưa có ảnh thì hiện khung chờ
-const photo = (g, cls, style = "") => `<figure class="${cls}"${style}><div class="pimg">${g.src ? `<img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy" decoding="async">` : `<span>Photo slot<br>${esc(g.alt)}</span>`}</div><figcaption>${rich(g.caption || "")}</figcaption></figure>`;
-const collageSrc = p => p.gallery || (p.posts || []).map(x => ({ src: x.src, alt: x.caption, caption: "Post" })) .concat((p.events || []).filter(e => (e.photos || [])[0]).map(e => ({ src: (e.photos[0] || {}).src, alt: e.name, caption: e.format })), (p.designs || []).map(d => ({ src: d.src, alt: d.caption, caption: d.category })));
+const photo = (g, cls, style = "") => `<figure class="${cls}"${style}><div class="pimg">${g.src ? `<img src="${esc(tsrc(g.src))}" alt="${esc(g.alt)}" loading="lazy" decoding="async">` : `<span>Photo slot<br>${esc(g.alt)}</span>`}</div><figcaption>${rich(g.caption || "")}</figcaption></figure>`;
+const collageSrc = p => p.covers || p.gallery || (p.posts || []).map(x => ({ src: x.src, alt: x.caption, caption: "Post" })) .concat((p.events || []).filter(e => (e.photos || [])[0]).map(e => ({ src: (e.photos[0] || {}).src, alt: e.name, caption: e.format })), (p.designs || []).map(d => ({ src: d.src, alt: d.caption, caption: d.category })));
 const collage = g => `<div class="collage" aria-hidden="true">${g.slice(0, 3).map((x, i) => photo(x, `pc pc${i}`)).join("")}</div>`;
 // Gallery "bay": mỗi ảnh bay vào từ một hướng khác nhau, rồi trôi nhẹ khi cuộn (desktop)
 const FLY = [[-160, 80, -7], [40, -140, 4], [180, 60, -3], [-180, 120, 5], [20, 160, -4], [200, 140, 6]];
@@ -3725,6 +3737,7 @@ const secHighlights = () => S.push(slide(head("Chapter III", "Stories behind the
 const secStories = () => S.push(slide(head("Chapter III", "Stories behind the <em>numbers</em>", "Five stories from my work. Each has a full case study on the website.") + `<ul class="sto-sl">${D.projects.map((p, i) => `<li><span class="n">0${i + 1}</span><div><small>${E(p.tag)} · ${E(p.org)}</small><b>${E(p.title)}</b><span>${E(p.hook)}</span></div>${p.highlight ? `<strong>${num(p.highlight)}</strong>` : ""}</li>`).join("")}</ul>`, "Chapter III · Stories behind the numbers", "tight"));
 // 5. Từng dự án
 const picsOf = p => {
+  if (p.covers) return p.covers;
   const g = p.gallery || [];
   const all = [...g, ...(p.posts || []), ...(p.designs || []), ...((p.events || []).flatMap(e => e.photos || []))].filter(x => x && x.src);
   const seen = new Set(); return all.filter(x => !seen.has(x.src) && seen.add(x.src)).slice(0, 3);
