@@ -2819,6 +2819,13 @@ const coverOf = it => it ? (it.src || (it.video ? `https://img.youtube.com/vi/${
 const LBG = {};
 const lbReg = (key, items) => { LBG[key] = items; return key; };
 // Ảnh nhỏ (-t.jpg, ~640px) cho thẻ và lưới; ảnh lớn chỉ tải khi mở xem
+// Nếu thumbnail (-t.jpg) chưa có trên host thì tự tải ảnh gốc
+document.addEventListener("error", e => {
+  const el = e.target;
+  if (!el || el.tagName !== "IMG") return;
+  const u = el.getAttribute("src") || "";
+  if (/-t\.jpg$/.test(u) && !el.dataset.fb) { el.dataset.fb = 1; el.src = u.replace(/-t\.jpg$/, ".jpg"); }
+}, true);
 const THUMBS = new Set(["ds-ev-brochure.jpg", "ds-pr-leaflet.jpg", "ds-vid-anniversary.jpg", "ds-vid-company.jpg", "design-report.jpg", "design-social.jpg", "design-tet.jpg", "ds-deck-company.jpg", "ds-deck-fbnc.jpg", "ds-deck-ibiz.jpg", "ds-deck-logistics.jpg", "ds-deck-proposal.jpg", "ds-deck-sneaker.jpg", "ds-deck-strategy.jpg", "ds-deck-vpbank.jpg", "ds-deck-webinar.jpg", "ds-ev-20th.jpg", "ds-ev-appreciation.jpg", "ds-ev-disc.jpg", "ds-ev-email-ce.jpg", "ds-ev-email-feedback.jpg", "ds-ev-email-holiday.jpg", "ds-ev-email-tet.jpg", "ds-ev-taitra.jpg", "ds-pr-coffee.jpg", "ds-pr-envelope.jpg", "ds-pr-flyer.jpg", "ds-pr-ny25.jpg", "ds-pr-tet26.jpg", "ds-pr-xmas25.jpg", "ds-pr-xmas26-letter.jpg", "ds-pr-xmas26.jpg", "ds-rep-1h2024.jpg", "ds-rep-tg-cover.jpg", "ds-rep-tg-pages.jpg", "ds-rep-tg25.jpg", "ds-so-4day.jpg", "ds-so-candidate.jpg", "ds-so-chess.jpg", "ds-so-fdi.jpg", "ds-so-fobo.jpg", "ds-so-green.jpg", "ds-so-halloween.jpg", "ds-so-office.jpg", "ds-so-tg.jpg", "ds-web-navigos.jpg", "ev-loyalty.jpg", "ev-webinar.jpg", "ev-workshop.jpg", "portrait2.jpg", "social-facebook.jpg", "social-linkedin.jpg", "social-plan.jpg", "tg-1h2024.jpg", "tg-2023.jpg", "tg-2025.jpg", "tg-cover.jpg", "tg-press.jpg", "tg-spread.jpg", "weekend.jpg", "writing-entertainment.jpg", "writing-seo.jpg"]);
 const tsrc = src => THUMBS.has(src) ? src.replace(/\.jpg$/, "-t.jpg") : src;
 const thumbImg = (src, alt) => src ? `<img src="${esc(tsrc(src))}" alt="${esc(alt || "")}" loading="lazy" decoding="async">` : `<span>Photo slot</span>`;
