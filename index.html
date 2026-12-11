@@ -445,7 +445,7 @@ const DATA = {
       results: [
         { value: 100, suffix: "%", label: "satisfaction rate (reported)" },
         { value: 20, suffix: "+", label: "events run" },
-        { text: "30–200", label: "guests per event" }
+        { text: "30–500", label: "guests per event" }
       ],
       lessons: [
         { t: "Plan for what can go wrong", ic: "flag", k: "Keep a plan B for speakers, equipment and timing.", d: "My early plans assumed everything would go smoothly, and the first few surprises on the day taught me otherwise. Now I prepare a plan B for the details that most often slip, like speakers, equipment and timing." },
@@ -2027,6 +2027,7 @@ html.bk-on,html.bk-on body{overflow:hidden}
 .evh .evr-go{color:#9FDDC6}
 .evr-a:hover .evr-go{transform:translate(2px,-2px)}
 .evc{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.evcol h4{margin:0 0 12px!important}
 .evcol{padding:22px 24px 10px;border-radius:20px;background:#fff;box-shadow:0 1px 0 var(--hair),0 14px 30px -26px rgba(20,35,58,.4)}
 .evcol:nth-child(2){background:var(--blue-1);box-shadow:none}
 .evcol .evh-k{color:var(--blue-4)}
@@ -2751,12 +2752,12 @@ const evidence = p => {
     // Lưu trữ sự kiện: 1 khối nổi bật (Appreciation Nights) + 2 cột (offline / online), mỗi dòng có link
     const G = p.eventGroups || {}, by = g => p.events.filter(e => e.group === g);
     const row = (e, i) => { const ph = (e.photos || [])[0]; const k = ph ? lbReg(`ev-${p.slug}-${i}`, e.photos) : null;
-      return `<li class="evr">${ph ? `<button class="evr-th" data-lb="${k}" data-i="0" aria-label="View photo: ${esc(e.name)}">${thumbImg(ph.src, e.name)}</button>` : ""}<a class="evr-a" href="${esc(e.url)}" target="_blank" rel="noopener"><span class="evr-d">${esc(e.date)}</span><span class="evr-t"><b>${esc(e.name)}</b><small>${esc(e.place)}</small></span><span class="evr-go" aria-hidden="true">↗</span></a></li>`; };
+      return `<li class="evr"><a class="evr-a" href="${esc(e.url)}" target="_blank" rel="noopener"><span class="evr-d">${esc(e.date)}</span><span class="evr-t"><b>${esc(e.name)}</b><small>${esc(e.place)}</small></span><span class="evr-go" aria-hidden="true">↗</span></a></li>`; };
     const hl = by("highlight"), gh = G.highlight || {};
-    h += `<section class="d-sec wide rv"><h3>Event archive · ${p.events.length} events</h3><div>
+    h += `<section class="d-sec wide rv"><h3>Event archive</h3><div>
       ${hl.length ? `<div class="evh">${gh.photo ? `<button class="evh-ph" data-lb="${lbReg("evh-" + p.slug, [{ src: gh.photo, caption: gh.t }])}" data-i="0">${thumbImg(gh.photo, gh.t)}<span class="evh-badge">Highlight</span></button>` : ""}
-        <div class="evh-tx"><p class="evh-k">Highlight · ${hl.length} nights</p><h4>${esc(gh.t || "Highlights")}</h4><p class="evh-s">${esc(gh.s || "")}</p><ul class="evl">${hl.map((e) => row(e, p.events.indexOf(e))).join("")}</ul></div></div>` : ""}
-      <div class="evc">${["offline", "online"].map(g => { const L = by(g), gg = G[g] || {}; return L.length ? `<div class="evcol"><p class="evh-k">${g === "online" ? "Online" : "In person"} · ${L.length} events</p><h4>${esc(gg.t || g)}</h4><p class="evh-s">${esc(gg.s || "")}</p><ul class="evl">${L.map(e => row(e, p.events.indexOf(e))).join("")}</ul></div>` : ""; }).join("")}</div>
+        <div class="evh-tx"><p class="evh-k">Highlight · Offline</p><h4>${esc(gh.t || "Highlights")}</h4><p class="evh-s">${esc(gh.s || "")}</p><ul class="evl">${hl.map((e) => row(e, p.events.indexOf(e))).join("")}</ul></div></div>` : ""}
+      <div class="evc">${["offline", "online"].map(g => { const L = by(g), gg = G[g] || {}; return L.length ? `<div class="evcol"><h4>${g === "online" ? "Online" : "Offline"}</h4><ul class="evl">${L.map(e => row(e, p.events.indexOf(e))).join("")}</ul></div>` : ""; }).join("")}</div>
     </div></section>`;
   }
   if (p.articles) {
@@ -3650,7 +3651,7 @@ const storyDeep = (p, i, withDivider) => {
   let ev = "", evT = "";
   if (p.editions) { evT = "Editions"; ev = `<div class="ed-sl">${p.editions.map(e => `<div>${e.cover ? `<img src="${E(e.cover)}" alt="">` : ""}<b>${E(e.year)}</b><span>${E(e.note)}</span><small>${(e.facts || []).map(f => f.value != null ? num(f) + " " + E(f.label.replace(/ covered it$/, "")) : E(f.text)).filter(Boolean).join(" · ")}</small>${ok(e.url) ? `<a class="lk" href="${E(e.url)}">Read the launch ↗</a>` : ""}</div>`).join("")}</div>`; }
   else if (p.postGroups) { evT = "Selected posts"; ev = `<div class="two"><div class="ph-sl">${(p.posts || []).slice(0, 3).map(x => `<figure><img src="${E(x.src)}" alt=""><figcaption>${E(x.caption)}</figcaption></figure>`).join("")}</div><div>${p.postGroups.map(g => `<p class="sub-sl">${E(g.t)}</p><ul class="li-sl">${g.items.map(x => `<li><a href="${E(x.url)}">${E(x.title || "Facebook post")}</a><small>${E(x.format || "")}</small></li>`).join("")}</ul>`).join("")}</div></div>`; }
-  else if (p.events) { evT = "Event archive"; const GR = p.eventGroups || {}; ev = `<div class="ev-sl">${["highlight", "offline", "online"].map(g => { const L = p.events.filter(e => e.group === g); return L.length ? `<div><p class="sub-sl">${E((GR[g] || {}).t || g)}</p><ul class="li-sl">${L.map(e => `<li><a href="${E(e.url)}">${E(e.name)}</a><small>${[e.date, e.place].filter(ok).map(E).join(" · ")}</small></li>`).join("")}</ul></div>` : ""; }).join("")}</div>`; }
+  else if (p.events) { evT = "Event archive"; const GR = p.eventGroups || {}; ev = `<div class="ev-sl">${["highlight", "offline", "online"].map(g => { const L = p.events.filter(e => e.group === g); return L.length ? `<div><p class="sub-sl">${g === "online" ? "Online" : g === "offline" ? "Offline" : E((GR[g] || {}).t || g)}</p><ul class="li-sl">${L.map(e => `<li><a href="${E(e.url)}">${E(e.name)}</a><small>${[e.date, e.place].filter(ok).map(E).join(" · ")}</small></li>`).join("")}</ul></div>` : ""; }).join("")}</div>`; }
   else if (p.articles) { evT = "Selected writing"; ev = `<ul class="li-sl cols">${p.articles.filter(a => ok(a.title)).map(a => `<li>${ok(a.link) ? `<a href="${E(a.link)}">${E(a.title)}</a>` : `<b>${E(a.title)}</b>`}<small>${[a.type, a.outlet, a.date].filter(ok).map(E).join(" · ")}</small></li>`).join("")}</ul>`; }
   else if (p.designs) { evT = "Design gallery"; ev = `<div class="ph-sl six">${p.designs.filter(d => d.src).slice(0, 6).map(x => `<figure><img src="${E(x.src)}" alt=""><figcaption>${E(x.caption)}</figcaption></figure>`).join("")}</div>`; }
   if (res.length) S.push(slide(sh("<em>Results</em>") + `${ok(p.resultsHead) ? `<p class="sub-sl">${E(p.resultsHead)}</p>` : ""}<div class="res-sl">${res.map(x => `<div><strong>${num(x)}</strong><span>${E(x.label)}</span></div>`).join("")}</div>${p.editions ? `<p class="sub-sl" style="margin-top:22px">Editions</p>` + ev : ""}`, chap, "tight fit"));
