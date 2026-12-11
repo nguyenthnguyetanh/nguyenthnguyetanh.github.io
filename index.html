@@ -388,35 +388,73 @@ const DATA = {
       slug: "client-events", pick: "Events",   // pick: tên ngắn trong hộp tải PDF
       title: "Workshops, Webinars & Loyalty Events",
       // events: từng sự kiện. format: "Offline" hoặc "Online". photos: nhiều ảnh (bấm thẻ để xem cả album). video: link YouTube.
+      // events: từng sự kiện. group: "highlight" | "offline" | "online". url: link bài/ trang sự kiện. photos: ảnh (nếu có)
       events: [
-        { name: "TECHAT 2023 · Ep. 4: End2End Data Science", date: "May 2023", format: "Online", place: "Zoom webinar", role: "[CẦN BỔ SUNG: your role]", tasks: "[CẦN BỔ SUNG: what you did]", photos: [{ src: "ev-webinar.jpg", caption: "TECHAT 2023 key visual" }], video: "" },
-        { name: "Effective Communication with DISC", date: "[CẦN BỔ SUNG]", format: "Offline", place: "Ho Chi Minh City", role: "[CẦN BỔ SUNG]", tasks: "[CẦN BỔ SUNG]", photos: [{ src: "ev-workshop.jpg", caption: "Workshop and training participants" }], video: "" },
-        { name: "Appreciation Night", date: "[CẦN BỔ SUNG]", format: "Offline", place: "Ho Chi Minh City", role: "[CẦN BỔ SUNG]", tasks: "[CẦN BỔ SUNG]", photos: [{ src: "ev-loyalty.jpg", caption: "Customer appreciation night" }], video: "" }
+        { group: "highlight", name: "A Night to Remember: Appreciation Night", date: "Feb 2025", place: "Ho Chi Minh City", url: "https://www.facebook.com/share/p/1FtYw5qE8Z/", photos: [] },
+        { group: "highlight", name: "The Art of Networking: Client Appreciation Night", date: "Mar 2025", place: "Hanoi", url: "https://www.facebook.com/share/p/1EByQby9cv/", photos: [] },
+        { group: "highlight", name: "Client Appreciation Night 2026: Insight, Leadership & Meaningful Connections", date: "Mar 2026", place: "Ho Chi Minh City", url: "https://www.facebook.com/share/p/1E94Yi4PkY/", photos: [] },
+        { group: "offline", name: "Coaching, Training & Developing Personnel", date: "Apr 2023", place: "VSIP I, Binh Duong · with VSIP", url: "https://www.navigossearch.com/en/events/coaching-training-vsip", photos: [] },
+        { group: "offline", name: "Unlocking Team Power through Excellent Action", date: "Jun 2024", place: "with Modus Operandi Institute (France)", url: "https://www.facebook.com/share/p/1CRWyvmgWt/", photos: [] },
+        { group: "offline", name: "Effective Communication through DISC", date: "Mar 2025", place: "VSIP I, Binh Duong", url: "https://www.navigossearch.com/en/events/disc-training", photos: [{ src: "ev-workshop.jpg", caption: "Effective Communication through DISC: participants with their certificates" }] },
+        { group: "offline", name: "Build, Nurture, Empower: Building Teams in the Era of Transformation", date: "Nov 2025", place: "70+ business leaders and HR experts", url: "https://www.navigossearch.com/en/events/workshop-build-nurture-empower", photos: [] },
+        { group: "offline", name: "Interview Skills Workshop", date: "Apr 2026", place: "with VSIP", url: "https://www.navigossearch.com/en/events/vsip_binh_duong_2026", photos: [] },
+        { group: "online", name: "TECHAT 2023 · Ep. 1: ChatGPT, Opportunities and Challenges", date: "Feb 2023", place: "Facebook livestream", url: "https://www.navigossearch.com/en/events/techat-event-tap-1", photos: [] },
+        { group: "online", name: "TECHAT 2023 · Ep. 2: Building a Winning Team Culture", date: "Mar 2023", place: "Zoom", url: "https://www.navigossearch.com/en/events/techat-event-tap-2", photos: [] },
+        { group: "online", name: "TECHAT 2023 · Ep. 4: End2End Data Science", date: "May 2023", place: "Zoom", url: "https://www.navigossearch.com/en/events/techat_event_tap_4", photos: [{ src: "ev-webinar.jpg", caption: "TECHAT 2023 · Ep. 4 key visual" }] },
+        { group: "online", name: "TECHAT 2023 · Ep. 5: Digital Transformation, Beyond the Technology", date: "Jun 2023", place: "Zoom", url: "https://www.navigossearch.com/en/events/techat_event_tap_5", photos: [] },
+        { group: "online", name: "TECHAT 2023 · Ep. 6: Career Opportunities in Japan", date: "Jul 2023", place: "Zoom", url: "https://www.navigossearch.com/en/events/techat_event_tap_6", photos: [] }
       ],
+      eventGroups: {
+        highlight: { t: "Client Appreciation Nights", s: "The year’s biggest thank-you to clients, in Ho Chi Minh City and Hanoi", photo: "ev-loyalty.jpg" },
+        offline: { t: "Workshops & training", s: "In person, with partners such as VSIP" },
+        online: { t: "TECHAT 2023 talk series", s: "Monthly online talks for the tech community" }
+      },
       org: "Navigos Search · FBNC Vietnam · Student Clubs", period: "2016 – 2026", tag: "Events & Programmes",
-      hook: "Workshops, training, webinars and loyalty nights, from the first action plan to the last guest out the door.",
+      hook: "20+ workshops, training sessions, webinars and appreciation nights, from the first action plan to the last guest out the door.",
       highlight: { value: 100, suffix: "%", label: "client & participant satisfaction at Navigos Search" },
       image: "", imageAlt: "Photos from Navigos Search client events",
       gallery: [
         { src: "ev-workshop.jpg", alt: "Workshop and training participants with certificates", caption: "Workshop / Training" },
         { src: "ev-webinar.jpg", alt: "TECHAT 2023 webinar key visual", caption: "Webinar" },
-        { src: "ev-loyalty.jpg", alt: "Navigos Search Appreciation Night group photo", caption: "Loyalty Event" }
+        { src: "ev-loyalty.jpg", alt: "Navigos Search Appreciation Night group photo", caption: "Appreciation Night" }
       ],
-      context: "[CẦN BỔ SUNG: event goals and audience]",
-      role: "Planned and ran client and in-house events end to end, at Navigos Search, at FBNC Vietnam (12+ events) and in Student Clubs.",
+      infographic: true,
+      contextLead: "Events have been part of my work since university, for both B2B and B2C audiences: client and in-house, online and offline.",
+      contextSteps: [
+        { ic: "people", t: "Student clubs", s: "First events, from university onwards" },
+        { ic: "mega", t: "FBNC Vietnam (agency)", s: "Logistics, social content and PR articles for client events" },
+        { ic: "cal", t: "Navigos Search (in-house)", s: "Most of the cycle, from planning to on-the-day delivery and follow-up" }
+      ],
+      contextFacts: [
+        { text: "B2B & B2C", label: "client and in-house events, online and offline" },
+        { text: "Hanoi & HCMC", label: "in person, plus online on Zoom and Facebook" }
+      ],
+      context: "Events have been part of my work since university, for both B2B and B2C audiences: client and in-house events, online and offline, from student clubs to a media agency and an executive search firm. My role grew along the way, from handling logistics, social content and PR articles at FBNC Vietnam to running most of the event cycle at Navigos Search, from planning to on-the-day delivery and follow-up, working closely with leadership and internal teams on content.",
+      role: "Grew from supporting client events at an agency to running in-house events end to end, across B2B and B2C audiences.",
+      roleViz: {
+        lead: "From supporting client events to running them end to end",
+        hats: [{ ic: "cal", t: "Plan" }, { ic: "palette", t: "Key visuals" }, { ic: "team", t: "Speakers & suppliers" }, { ic: "flag", t: "On the day" }, { ic: "chart", t: "Follow-up" }],
+        side: { ic: "people", t: "B2B & B2C", s: "Client and in-house events, online and in person in Hanoi and HCMC." }
+      },
       approach: [
-        { t: "Action plan", d: "Developed action plans and content direction for each programme." },
-        { t: "Key visuals", d: "Created the key visuals for event communications." },
-        { t: "Coordination", d: "Coordinated suppliers, speakers and internal departments." },
-        { t: "Delivery", d: "Ran workshops, training, webinars and loyalty events, online and in Hanoi and HCMC." }
+        { t: "Plan", ic: "cal", s: "Goal, audience, action plan and timeline", d: "Set the goal and audience for each event, then built the action plan, timeline and content direction with leadership and internal teams." },
+        { t: "Prepare", ic: "palette", s: "Key visuals, promotion, speakers and suppliers", d: "Created the key visuals and promotional content, and coordinated speakers, suppliers and logistics so every detail was ready before the day." },
+        { t: "Deliver", ic: "flag", s: "Online and in person, in Hanoi and HCMC", d: "Ran workshops, training, webinars and loyalty nights, online and in person in Hanoi and HCMC, and handled on-the-day issues as they came up." },
+        { t: "Follow up", ic: "chart", s: "Feedback, recap content and lessons for next time", d: "Gathered feedback, shared post-event content and PR coverage, and noted what to improve for the next event." }
       ],
       results: [
         { value: 100, suffix: "%", label: "satisfaction rate (reported)" },
-        { text: "2", label: "cities: Hanoi & HCMC" },
-        { text: "[CẦN BỔ SUNG]", label: "number of events / attendees" }
+        { value: 20, suffix: "+", label: "events run" },
+        { text: "30–200", label: "guests per event" }
       ],
-      lessons: "[CẦN BỔ SUNG]",
-      links: [{ label: "[CẦN BỔ SUNG: event photos / recap link]", url: "" }]
+      lessons: [
+        { t: "Plan for what can go wrong", ic: "flag", k: "Keep a plan B for speakers, equipment and timing.", d: "My early plans assumed everything would go smoothly, and the first few surprises on the day taught me otherwise. Now I prepare a plan B for the details that most often slip, like speakers, equipment and timing." },
+        { t: "The small details are the experience", ic: "people", k: "Walk through the event as a guest the day before.", d: "I used to focus on the programme and overlook the guest’s side. I’ve since learned that people remember how they were welcomed, looked after and thanked, so I now walk through the event as a guest the day before, down to the gifts." },
+        { t: "From supporting to leading", ic: "team", k: "Each small task taught a piece of the whole cycle.", d: "At the agency, I started with logistics and press work, securing the coverage clients asked for and writing articles when needed. Each task taught me a piece of how events run, and together they gave me the confidence to take on the whole cycle later." },
+        { t: "Every event teaches the next one", ic: "chart", k: "Look back at what went wrong, even when feedback is good.", d: "Even when feedback was good, I made a habit of looking back at what went wrong behind the scenes. Each event became a little smoother than the last." },
+        { t: "Knowing when to lead and when to team up", ic: "bulb", k: "Move fast alone where you can; bring the team in where it counts.", d: "At first, I tried to handle too much myself. Over time, I learned which tasks I could move fast on alone and which only worked when the whole team pulled together." }
+      ],
+      links: []
     },
     {
       slug: "pr-media", pick: "Writing & PR",   // pick: tên ngắn trong hộp tải PDF
@@ -1962,6 +2000,41 @@ html.bk-on,html.bk-on body{overflow:hidden}
 .br-shelf i b:nth-child(1){height:9px}.br-shelf i b:nth-child(2){height:12px;background:var(--sun)}.br-shelf i b:nth-child(3){height:8px;background:#5BB6C8}
 @media (max-width:700px){.to-shelf{left:50%;bottom:16px;transform:translate(-50%,14px)}.to-shelf.on{transform:translate(-50%,0)}.br-shelf{display:flex;margin:0 0 10px}}
 @media print{.br-shelf{display:none}}
+
+/* ===== Lưu trữ sự kiện ===== */
+.evh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0;border-radius:20px;overflow:hidden;background:var(--ink);color:#F4F8FC;margin-bottom:16px}
+.evh-ph{position:relative;padding:0;border:0;cursor:zoom-in;min-height:320px;background:#0E1828}
+.evh-ph .pimg,.evh-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.evh-badge{position:absolute;left:16px;top:16px;padding:4px 12px;border-radius:999px;background:var(--sun);color:var(--ink);font-size:12px;font-weight:600}
+.evh-tx{padding:26px 28px}
+.evh-k{margin:0!important;font-size:11.5px!important;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#9FDDC6}
+.evh h4,.evcol h4{margin:6px 0 4px;font-size:clamp(20px,2vw,26px);font-weight:600;letter-spacing:-.02em}
+.evh-s{margin:0 0 14px!important;font-size:14px!important;line-height:1.5;opacity:.75}
+.evl{list-style:none;margin:0;padding:0}
+.evr{display:flex;align-items:center;gap:12px;border-top:1px solid rgba(20,35,58,.1)}
+.evh .evr{border-top-color:rgba(255,255,255,.14)}
+.evr-th{flex:none;width:56px;height:56px;padding:0;border:0;border-radius:10px;overflow:hidden;cursor:zoom-in;background:var(--blue-1)}
+.evr-th .pimg,.evr-th img{width:100%;height:100%;object-fit:cover;display:block}
+.evr-a{flex:1;min-width:0;display:grid;grid-template-columns:78px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 4px;color:inherit;text-decoration:none;transition:background .25s}
+.evr-a:hover{background:rgba(74,123,200,.07)}
+.evh .evr-a:hover{background:rgba(255,255,255,.06)}
+.evr-d{font-size:13px;font-weight:600;color:var(--blue-4);font-variant-numeric:tabular-nums}
+.evh .evr-d{color:#9FDDC6}
+.evr-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.evr-t b{font-size:15px;font-weight:600;line-height:1.3}
+.evr-t small{font-size:12.5px;opacity:.7}
+.evr-go{font-size:15px;color:var(--blue-4);transition:transform .25s var(--ease)}
+.evh .evr-go{color:#9FDDC6}
+.evr-a:hover .evr-go{transform:translate(2px,-2px)}
+.evc{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.evcol{padding:22px 24px 10px;border-radius:20px;background:#fff;box-shadow:0 1px 0 var(--hair),0 14px 30px -26px rgba(20,35,58,.4)}
+.evcol:nth-child(2){background:var(--blue-1);box-shadow:none}
+.evcol .evh-k{color:var(--blue-4)}
+.evcol .evh-s{color:var(--muted);opacity:1}
+@media (max-width:860px){.evh,.evc{grid-template-columns:1fr}.evh-ph{min-height:220px}.evr-a{grid-template-columns:66px minmax(0,1fr) auto;gap:10px}.evh-tx,.evcol{padding:20px 18px 8px}}
+.ev-sl{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ev-sl .li-sl li{flex-direction:column;gap:2px;padding:7px 0}
+.ev-sl .li-sl small{flex:none}
 /* ===== Giá sách trong intro ===== */
 .bk-acts{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
 .bk-acts .bk-begin{margin-top:0}
@@ -2632,7 +2705,7 @@ $("#skills-home").innerHTML = skillsHTML();
 
 // Ảnh có khung trắng kiểu polaroid; chưa có ảnh thì hiện khung chờ
 const photo = (g, cls, style = "") => `<figure class="${cls}"${style}><div class="pimg">${g.src ? `<img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy" decoding="async">` : `<span>Photo slot<br>${esc(g.alt)}</span>`}</div><figcaption>${rich(g.caption || "")}</figcaption></figure>`;
-const collageSrc = p => p.gallery || (p.posts || []).map(x => ({ src: x.src, alt: x.caption, caption: "Post" })) .concat((p.events || []).map(e => ({ src: (e.photos[0] || {}).src, alt: e.name, caption: e.format })), (p.designs || []).map(d => ({ src: d.src, alt: d.caption, caption: d.category })));
+const collageSrc = p => p.gallery || (p.posts || []).map(x => ({ src: x.src, alt: x.caption, caption: "Post" })) .concat((p.events || []).filter(e => (e.photos || [])[0]).map(e => ({ src: (e.photos[0] || {}).src, alt: e.name, caption: e.format })), (p.designs || []).map(d => ({ src: d.src, alt: d.caption, caption: d.category })));
 const collage = g => `<div class="collage" aria-hidden="true">${g.slice(0, 3).map((x, i) => photo(x, `pc pc${i}`)).join("")}</div>`;
 // Gallery "bay": mỗi ảnh bay vào từ một hướng khác nhau, rồi trôi nhẹ khi cuộn (desktop)
 const FLY = [[-160, 80, -7], [40, -140, 4], [180, 60, -3], [-180, 120, 5], [20, 160, -4], [200, 140, 6]];
@@ -2675,11 +2748,16 @@ const evidence = p => {
     h += `<section class="d-sec wide rv"><h3>Selected posts</h3><div class="grid-ev">${p.posts.map((x, i) => `<div><button class="thumb" data-lb="${k}" data-i="${i}"><span class="pimg">${thumbImg(x.src, x.caption)}</span></button><span class="thumb"><span class="cap">${rich(x.caption)}</span>${x.link ? `<a class="ext" href="${esc(x.link)}" target="_blank" rel="noopener">View post ↗</a>` : ""}</span></div>`).join("")}</div>${p.postGroups ? `<div class="ig-pg">${p.postGroups.map(g => `<div class="pg"><h4>${icon(g.ic)}${esc(g.t)}<small>${g.items.length} posts</small></h4><ul class="${g.items.some(x => x.thumb) ? "has-th" : "chips-l"}">${g.items.map((x, n) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${esc(g.t)}, Facebook post ${n + 1} (opens Facebook)">${x.thumb ? `<img src="${esc(x.thumb)}" alt="" loading="lazy">` : ""}<span class="pnum">${String(n + 1).padStart(2, "0")}</span><span class="go" aria-hidden="true">↗</span></a></li>`).join("")}</ul><p class="pg-note">${icon("fb")}Opens the post on Facebook</p></div>`).join("")}</div>` : ""}</section>`;
   }
   if (p.events) {
-    const fm = p.events.map(e => e.format);
-    h += `<section class="d-sec wide rv fltwrap"><h3>Event archive · ${p.events.length} events</h3><div>${filterBar([...new Set(fm)], fm)}<div class="grid-ev">${p.events.map((e, i) => {
-      const items = mediaItems(e.photos, e.video, `${e.name} · ${e.role}${e.tasks ? " — " + e.tasks : ""}`), k = lbReg(`ev-${p.slug}-${i}`, items);
-      return `<button class="thumb" data-cat="${esc(e.format)}" data-lb="${k}" data-i="0"><span class="pimg">${thumbImg(coverOf(items[0]), e.name)}</span><span class="badge">${esc(e.format)}</span><span class="cnt">${items.length} ${items.length === 1 ? "item" : "items"}${e.video ? " · ▶" : ""}</span><span class="cap"><b>${rich(e.name)}</b></span><span class="sm">${rich(e.date)} · ${rich(e.place)} · ${rich(e.role)}</span></button>`;
-    }).join("")}</div></div></section>`;
+    // Lưu trữ sự kiện: 1 khối nổi bật (Appreciation Nights) + 2 cột (offline / online), mỗi dòng có link
+    const G = p.eventGroups || {}, by = g => p.events.filter(e => e.group === g);
+    const row = (e, i) => { const ph = (e.photos || [])[0]; const k = ph ? lbReg(`ev-${p.slug}-${i}`, e.photos) : null;
+      return `<li class="evr">${ph ? `<button class="evr-th" data-lb="${k}" data-i="0" aria-label="View photo: ${esc(e.name)}">${thumbImg(ph.src, e.name)}</button>` : ""}<a class="evr-a" href="${esc(e.url)}" target="_blank" rel="noopener"><span class="evr-d">${esc(e.date)}</span><span class="evr-t"><b>${esc(e.name)}</b><small>${esc(e.place)}</small></span><span class="evr-go" aria-hidden="true">↗</span></a></li>`; };
+    const hl = by("highlight"), gh = G.highlight || {};
+    h += `<section class="d-sec wide rv"><h3>Event archive · ${p.events.length} events</h3><div>
+      ${hl.length ? `<div class="evh">${gh.photo ? `<button class="evh-ph" data-lb="${lbReg("evh-" + p.slug, [{ src: gh.photo, caption: gh.t }])}" data-i="0">${thumbImg(gh.photo, gh.t)}<span class="evh-badge">Highlight</span></button>` : ""}
+        <div class="evh-tx"><p class="evh-k">Highlight · ${hl.length} nights</p><h4>${esc(gh.t || "Highlights")}</h4><p class="evh-s">${esc(gh.s || "")}</p><ul class="evl">${hl.map((e) => row(e, p.events.indexOf(e))).join("")}</ul></div></div>` : ""}
+      <div class="evc">${["offline", "online"].map(g => { const L = by(g), gg = G[g] || {}; return L.length ? `<div class="evcol"><p class="evh-k">${g === "online" ? "Online" : "In person"} · ${L.length} events</p><h4>${esc(gg.t || g)}</h4><p class="evh-s">${esc(gg.s || "")}</p><ul class="evl">${L.map(e => row(e, p.events.indexOf(e))).join("")}</ul></div>` : ""; }).join("")}</div>
+    </div></section>`;
   }
   if (p.articles) {
     h += `<section class="d-sec wide rv"><h3>Writing samples</h3><div class="arts">${p.articles.map(a => {
@@ -2850,7 +2928,7 @@ if (G && FL) G.registerPlugin(FL);
 
 /* Smooth scrolling (Lenis) — tắt nếu giảm chuyển động */
 let lenis = null;
-if (motion && window.Lenis && fine) {
+if (false && motion && window.Lenis && fine) {   // tắt cuộn mượt giả lập: cuộn gốc của trình duyệt mượt và nhẹ hơn
   lenis = new Lenis({ lerp: 0.14, smoothWheel: true, wheelMultiplier: 1 });
   lenis.on("scroll", ST.update);
   G.ticker.add(t => lenis.raf(t * 1000));
@@ -3572,7 +3650,7 @@ const storyDeep = (p, i, withDivider) => {
   let ev = "", evT = "";
   if (p.editions) { evT = "Editions"; ev = `<div class="ed-sl">${p.editions.map(e => `<div>${e.cover ? `<img src="${E(e.cover)}" alt="">` : ""}<b>${E(e.year)}</b><span>${E(e.note)}</span><small>${(e.facts || []).map(f => f.value != null ? num(f) + " " + E(f.label.replace(/ covered it$/, "")) : E(f.text)).filter(Boolean).join(" · ")}</small>${ok(e.url) ? `<a class="lk" href="${E(e.url)}">Read the launch ↗</a>` : ""}</div>`).join("")}</div>`; }
   else if (p.postGroups) { evT = "Selected posts"; ev = `<div class="two"><div class="ph-sl">${(p.posts || []).slice(0, 3).map(x => `<figure><img src="${E(x.src)}" alt=""><figcaption>${E(x.caption)}</figcaption></figure>`).join("")}</div><div>${p.postGroups.map(g => `<p class="sub-sl">${E(g.t)}</p><ul class="li-sl">${g.items.map(x => `<li><a href="${E(x.url)}">${E(x.title || "Facebook post")}</a><small>${E(x.format || "")}</small></li>`).join("")}</ul>`).join("")}</div></div>`; }
-  else if (p.events) { evT = "Event archive"; ev = `<ul class="li-sl cols">${p.events.filter(e => ok(e.name)).map(e => `<li><b>${E(e.name)}</b><small>${[e.date, e.format, e.place, e.role].filter(ok).map(E).join(" · ")}</small>${ok(e.tasks) ? `<small>${E(e.tasks)}</small>` : ""}</li>`).join("")}</ul>`; }
+  else if (p.events) { evT = "Event archive"; const GR = p.eventGroups || {}; ev = `<div class="ev-sl">${["highlight", "offline", "online"].map(g => { const L = p.events.filter(e => e.group === g); return L.length ? `<div><p class="sub-sl">${E((GR[g] || {}).t || g)}</p><ul class="li-sl">${L.map(e => `<li><a href="${E(e.url)}">${E(e.name)}</a><small>${[e.date, e.place].filter(ok).map(E).join(" · ")}</small></li>`).join("")}</ul></div>` : ""; }).join("")}</div>`; }
   else if (p.articles) { evT = "Selected writing"; ev = `<ul class="li-sl cols">${p.articles.filter(a => ok(a.title)).map(a => `<li>${ok(a.link) ? `<a href="${E(a.link)}">${E(a.title)}</a>` : `<b>${E(a.title)}</b>`}<small>${[a.type, a.outlet, a.date].filter(ok).map(E).join(" · ")}</small></li>`).join("")}</ul>`; }
   else if (p.designs) { evT = "Design gallery"; ev = `<div class="ph-sl six">${p.designs.filter(d => d.src).slice(0, 6).map(x => `<figure><img src="${E(x.src)}" alt=""><figcaption>${E(x.caption)}</figcaption></figure>`).join("")}</div>`; }
   if (res.length) S.push(slide(sh("<em>Results</em>") + `${ok(p.resultsHead) ? `<p class="sub-sl">${E(p.resultsHead)}</p>` : ""}<div class="res-sl">${res.map(x => `<div><strong>${num(x)}</strong><span>${E(x.label)}</span></div>`).join("")}</div>${p.editions ? `<p class="sub-sl" style="margin-top:22px">Editions</p>` + ev : ""}`, chap, "tight fit"));
