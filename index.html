@@ -529,26 +529,82 @@ const DATA = {
       hook: "The visuals behind many of these stories are mine: freelance slide decks since university, social graphics, Tet cards, event sets, simple event videos and a new website layout.",
       highlight: null,   // không dùng con số cho phần Design
       // formats: các định dạng thiết kế, hiện thay cho con số lớn
-      formats: ["Slide decks", "Social", "Internal print", "Event sets", "Video", "Web layout"],
+      formats: ["Slide decks", "Reports", "Social", "Print & festive", "Event sets", "Video", "Web layout"],
       image: "", imageAlt: "Selected design work",
       // designs: sản phẩm thiết kế. category dùng để lọc (có thể thêm loại khác).
       designs: [
-        { src: "design-report.jpg", caption: "Labour market report, first half of 2024", category: "Report" },
-        { src: "design-tet.jpg", caption: "Year of the Snake greeting cards, 2025", category: "Social & internal print" },
-        { src: "design-social.jpg", caption: "Talent Guide 2026 social post", category: "Social & internal print" },
-        { src: "design-event.jpg", caption: "Invitation for Navigos Search North’s 20th anniversary", category: "Event" }
+        { src: "ds-deck-webinar.jpg", caption: "Webinar deck: Job Market in Vietnam 2024", category: "Slide decks" },
+        { src: "ds-deck-strategy.jpg", caption: "Recruitment strategy deck for clients", category: "Slide decks" },
+        { src: "ds-deck-company.jpg", caption: "Company presentation deck", category: "Slide decks" },
+        { src: "ds-deck-proposal.jpg", caption: "Training proposal: Effective Communication Skills", category: "Slide decks" },
+        { src: "ds-deck-sneaker.jpg", caption: "Freelance deck: sneaker brand presentation", category: "Slide decks" },
+        { src: "ds-deck-logistics.jpg", caption: "Deck: green logistics for food delivery", category: "Slide decks" },
+        { src: "ds-deck-fbnc.jpg", caption: "Content review deck: FBNC Vietnam fanpage (2021)", category: "Slide decks" },
+        { src: "ds-deck-ibiz.jpg", caption: "Content review deck: iBiz fanpage (2021)", category: "Slide decks" },
+        { src: "ds-deck-vpbank.jpg", caption: "Freelance deck: credit cards and unsecured loans", category: "Slide decks" },
+        { src: "ds-rep-tg-cover.jpg", caption: "Talent Guide 2026: report cover", category: "Reports" },
+        { src: "ds-rep-tg-pages.jpg", caption: "Talent Guide 2026: report pages", category: "Reports" },
+        { src: "ds-rep-tg25.jpg", caption: "Talent Guide: salary and survey pages", category: "Reports" },
+        { src: "ds-rep-1h2024.jpg", caption: "1H2024 Labour Market Report: pages", category: "Reports" },
+        { src: "ds-so-fdi.jpg", caption: "Facebook carousel: FDI growth and talent demand", category: "Social" },
+        { src: "ds-so-tg.jpg", caption: "Talent Guide 2026 launch post", category: "Social" },
+        { src: "ds-so-fobo.jpg", caption: "Data insight series: Fear of Being Obsolete (#FOBO)", category: "Social" },
+        { src: "ds-so-green.jpg", caption: "Green jobs and upskilling series", category: "Social" },
+        { src: "ds-so-genz.jpg", caption: "Gen Z & Millennials: a stress-free workday", category: "Social" },
+        { src: "ds-so-playlist.jpg", caption: "Playlist series for HR and headhunters", category: "Social" },
+        { src: "ds-so-weekend.jpg", caption: "Long weekend and office-life posts", category: "Social" },
+        { src: "ds-so-bulletin.jpg", caption: "Navigos Search Bulletin: news posts", category: "Social" },
+        { src: "ds-so-4day.jpg", caption: "Insight post: the four-day working week", category: "Social" },
+        { src: "ds-so-chess.jpg", caption: "Employer post: hiring is like chess", category: "Social" },
+        { src: "ds-so-halloween.jpg", caption: "Halloween recruitment post", category: "Social" },
+        { src: "ds-so-candidate.jpg", caption: "Ad: find the right candidate", category: "Social" },
+        { src: "ds-so-office.jpg", caption: "Light-hearted office-life post", category: "Social" },
+        { src: "ds-pr-tet26.jpg", caption: "Tet 2026 greeting card, Year of the Horse", category: "Print & festive" },
+        { src: "ds-pr-envelope.jpg", caption: "Tet 2026 lucky-money envelopes, printed", category: "Print & festive" },
+        { src: "ds-pr-xmas26.jpg", caption: "Christmas & New Year 2026 card", category: "Print & festive" },
+        { src: "ds-pr-xmas26-letter.jpg", caption: "Christmas & New Year 2026 card with letter", category: "Print & festive" },
+        { src: "ds-pr-ny25.jpg", caption: "New Year 2025 card, Year of the Snake", category: "Print & festive" },
+        { src: "ds-pr-xmas25.jpg", caption: "Christmas & New Year 2025 card", category: "Print & festive" },
+        { src: "ds-pr-coffee.jpg", caption: "Freelance: coffee packaging label", category: "Print & festive" },
+        { src: "ds-pr-flyer.jpg", caption: "Freelance: learning centre flyer", category: "Print & festive" },
+        { src: "ds-ev-20th.jpg", caption: "Backdrop: 20 years of Navigos Search North (2.6 × 4.4 m)", category: "Events & banners" },
+        { src: "ds-ev-appreciation.jpg", caption: "Appreciation Night 2025: stage backdrop", category: "Events & banners" },
+        { src: "ds-ev-disc.jpg", caption: "Standee: Effective Communication through DISC", category: "Events & banners" },
+        { src: "ds-ev-taitra.jpg", caption: "Event invitation with TAITRA", category: "Events & banners" },
+        { src: "ds-ev-email-ce.jpg", caption: "Email banner: client experience 2025", category: "Events & banners" },
+        { src: "ds-ev-email-feedback.jpg", caption: "Email banner: client feedback survey", category: "Events & banners" },
+        { src: "ds-ev-email-holiday.jpg", caption: "Email banner: holiday greetings", category: "Events & banners" },
+        { src: "ds-ev-email-tet.jpg", caption: "Email banner: Year of the Horse 2026", category: "Events & banners" },
+        { src: "ds-web-navigos.jpg", caption: "Navigos Search website: I contributed ideas and the brief for the new layout; the web team designed and built it", category: "Web layout" }
       ],
-      context: "Design started as a side skill at university, with freelance PowerPoint work, and became part of how I run campaigns: when a project needs visuals fast and on a small budget, I make them.",
-      role: "Designer for my own projects and for colleagues: slide decks, social and internal print, event design sets, basic videos and web layout.",
+      infographic: true,
+      contextLead: "Design was never my main role, but it has always been close to it. My design skills didn’t come from luck but from years of learning on my own, refining my taste and always asking who the work is for.",
+      contextSteps: [
+        { ic: "people", t: "University", s: "Slides for group projects and club teams, working with designers early" },
+        { ic: "palette", t: "Freelance", s: "PowerPoint work that sharpened my eye with every deck" },
+        { ic: "mega", t: "Marketing roles", s: "When designers were busy, or there was none, every visual was mine to make" }
+      ],
+      context: "Design was never my main role, but it has always been close to it. At university, I was usually the one designing slides for group projects and club teams. Being in student clubs meant working with designers early, and freelance PowerPoint work later sharpened my eye with every deck. In my marketing roles, design support wasn’t always there. Sometimes the designers were busy or the request was urgent. Other times, there was no designer on the team at all, and every visual was mine to make. My design skills didn’t come from luck but from years of learning on my own, refining my taste and always asking who the work is for.",
+      role: "Designer for my own projects and, when needed, for colleagues, teams and directors: slide decks, social graphics, internal print, event design sets, basic videos and web layout.",
+      roleViz: {
+        lead: "Designer for my own projects, and for colleagues, teams and directors when needed",
+        hats: [{ ic: "outline", t: "Slide decks" }, { ic: "mega", t: "Social graphics" }, { ic: "palette", t: "Internal print" }, { ic: "flag", t: "Event design sets" }, { ic: "cal", t: "Basic videos" }, { ic: "chart", t: "Web layout" }],
+        side: { ic: "team", t: "With the team", s: "Working with designers when we had them, and stepping in when we didn’t." }
+      },
       approach: [
-        { t: "Slide decks", d: "Freelance PowerPoint design since university." },
-        { t: "Social & print", d: "Social graphics and internal print: Tet envelopes, holiday cards and more." },
-        { t: "Event sets", d: "Full design sets for events, plus basic videos for loyalty and internal events." },
-        { t: "Reports & web", d: "Visual assets for Navigos Group’s flagship reports, and new content and layout for the website with other departments." }
+        { t: "Know the audience", ic: "people", s: "Who will see it, and what they need to take away", d: "Started each piece by asking who would see it and what they needed to take away, whether a client, a candidate or a colleague." },
+        { t: "Learn from good work", ic: "bulb", s: "Study strong designs and work alongside designers", d: "Studied strong designs and worked alongside designers to build taste, then applied it to every new project." },
+        { t: "Keep it simple and consistent", ic: "outline", s: "Clear layouts, few fonts and colours, reusable templates", d: "Used clear layouts, a small set of fonts and colours, and reusable templates so the work stayed on-brand even under time pressure." },
+        { t: "Deliver across formats", ic: "palette", s: "Slides, social, print, event sets, video, reports, web", d: "Designed for student clubs, freelance clients and in-house teams: slide decks, social graphics, festive print such as Tet envelopes and holiday cards, full event design sets, basic videos, visual assets for research reports, and website layouts with other departments." }
       ],
       results: [],
-      lessons: "[CẦN BỔ SUNG]",
-      links: [{ label: "[CẦN BỔ SUNG: Behance / Canva portfolio link, if any]", url: "" }]
+      lessons: [
+        { t: "Taste is trained, not given", ic: "bulb", k: "Learn why some designs work.", d: "At first, I relied on what looked nice to me. Working with designers and studying good work taught me why some designs work, and my eye has kept improving since." },
+        { t: "Design for someone, not for yourself", ic: "people", k: "Start with the audience.", d: "A slide for leadership and a post for job seekers need different choices. Starting with the audience made my design decisions easier and better." },
+        { t: "Simple beats clever under pressure", ic: "cal", k: "Clean and on time beats ambitious and late.", d: "In urgent cases, a clean, consistent design delivered on time served the project better than an ambitious one delivered late." },
+        { t: "Knowing my limits, and stepping up anyway", ic: "flag", k: "Know when to call a designer, and when to just deliver.", d: "Design isn’t my main strength. I keep learning, and I know when a project needs a professional designer, which has made me a better partner to the designers I work with. Still, when a big project came with no designer at all, I didn’t wait. I learned what I needed, worked through the pressure and delivered the best I could." }
+      ],
+      links: []
     }
   ]
 };
@@ -3663,7 +3719,7 @@ const divider = (k, title, lead, list, chap) => S.push(slide(`<span class="sl-no
   <p class="sl-chap">${E(k)}</p><h2 class="sl-t">${title}</h2><div class="sl-rule"></div><p class="sl-lead">${E(lead)}</p>
   ${list && list.length ? `<ol class="dv-list">${list.map(x => `<li>${E(x)}</li>`).join("")}</ol>` : ""}</div>`, chap, "sl-blue sl-dv"));
 // Trình đọc · Chapter III: trang đầu là lưới điểm nhấn (ảnh + con số), bấm 1 ô để lật tới câu chuyện
-const HL_PIC = { "talent-guide": ["tg-cover.jpg", "18% 50%"], "social-growth": ["social-facebook.jpg", "50% 30%"], "client-events": ["ev-workshop.jpg", "50% 60%"], "pr-media": ["writing-entertainment.jpg", "50% 22%"], "visual-design": ["design-tet.jpg", "40% 100%"] };
+const HL_PIC = { "talent-guide": ["tg-cover.jpg", "18% 50%"], "social-growth": ["social-facebook.jpg", "50% 30%"], "client-events": ["ev-workshop.jpg", "50% 60%"], "pr-media": ["writing-entertainment.jpg", "50% 22%"], "visual-design": ["ds-pr-tet26.jpg", "50% 40%"] };
 const secHighlights = () => S.push(slide(head("Chapter III", "Stories behind the <em>numbers</em>", "Five stories, five numbers. Pick one to turn to it.") + `<div class="hl-sl">${D.projects.map((p, i) => { const hp = HL_PIC[p.slug] || [p.image || (picsOf(p)[0] || {}).src, "50% 50%"]; return `<div class="hl-c" data-story="${i}" style="--c:${["#1F3F7A", "#2F5FA8", "#2F7F6E", "#2C7F8F", "#16305E"][i % 5]}">${hp[0] ? `<img src="${E(hp[0])}" alt="" style="object-position:${hp[1]}">` : ""}<span class="sh"></span><span class="tg">0${i + 1} · ${E(p.pick || p.tag)}</span><div class="tx">${p.highlight ? `<strong>${num(p.highlight)}</strong><span class="l">${E(p.highlight.label)}</span>` : p.formats ? `<strong class="w">${p.formats.length} formats</strong><span class="l">${p.formats.slice(0, 4).map(E).join(" · ")}</span>` : ""}<b>${E(p.title)}</b><i class="go">Read the story →</i></div></div>`; }).join("")}</div>`, "Chapter III · Stories behind the numbers", "tight"));
 // Chapter III: 1 slide tổng quan cả 5 câu chuyện
 const secStories = () => S.push(slide(head("Chapter III", "Stories behind the <em>numbers</em>", "Five stories from my work. Each has a full case study on the website.") + `<ul class="sto-sl">${D.projects.map((p, i) => `<li><span class="n">0${i + 1}</span><div><small>${E(p.tag)} · ${E(p.org)}</small><b>${E(p.title)}</b><span>${E(p.hook)}</span></div>${p.highlight ? `<strong>${num(p.highlight)}</strong>` : ""}</li>`).join("")}</ul>`, "Chapter III · Stories behind the numbers", "tight"));
