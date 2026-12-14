@@ -1559,7 +1559,7 @@ footer{padding:48px 0 36px;text-align:center;font-size:13.5px;color:var(--muted)
 .xp-sl.xp-2 .d{padding:0;font-size:12.5px}
 /* Trang bìa chương / câu chuyện: dùng đúng khung tiêu đề và thẻ câu chuyện của trang chủ, đổi nền xanh */
 .sl-blue{background:linear-gradient(150deg,#2C5AA8 0%,#1E3F7E 55%,#14233A 100%);color:#fff}
-.sl-blue::before{background:linear-gradient(var(--sun),rgba(255,255,255,.35))}
+.sl-blue::before{background:linear-gradient(var(--sun),#9DB6DA)}
 .sl-blue .sl-node{background:var(--sun);border-color:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.14)}
 .sl-blue .sl-chap{color:var(--sun)}
 .sl-blue .sl-t em,.sl-blue h2 em{color:#BCD8F3}
@@ -1567,9 +1567,9 @@ footer{padding:48px 0 36px;text-align:center;font-size:13.5px;color:var(--muted)
 .sl-blue .meta .t{color:var(--sun)!important}
 .sl-blue .sl-foot{color:rgba(255,255,255,.55)}.sl-blue .sl-foot b{color:#fff}
 .sl-blue .res div{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.18)!important}
-.sl-blue .role b{color:#fff}
+.sl-blue .role b{color:#fff!important}
 .sl-blue figure{background:#fff}
-.sl-blue .fmt-sl li{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff}
+.sl-blue .pj .fmt-sl li,.sl-blue .fmt-sl li{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff}
 .dv{display:flex;flex-direction:column;justify-content:center;height:100%;max-width:900px}
 .sl-dv .sl-t{font-size:84px;letter-spacing:-.045em}
 .sl-dv .sl-lead{font-size:21px;max-width:760px}
@@ -1643,6 +1643,16 @@ footer{padding:48px 0 36px;text-align:center;font-size:13.5px;color:var(--muted)
 .sl-chap{margin:0 0 8px;font-size:15px;font-weight:600;color:var(--blue-4)}
 .sl-t{margin:0;font-size:46px;line-height:1.05;letter-spacing:-.035em;font-weight:600}
 .sl-t em{font-style:normal;font-weight:300;color:var(--blue-4)}
+.pk-sec{margin-top:24px;padding-top:18px;border-top:1px solid var(--hair)}
+.sl-in>.ls-sl p{font-size:14.5px}.sl-in>.ls-sl b{font-size:19px}.sl-in>.ls-sl small{font-size:12px}
+.toc-sl li>a{display:grid;grid-template-columns:70px 300px 1fr;gap:16px;align-items:baseline;color:inherit}
+.sto-sl b a{color:inherit}.go-sl{font-style:normal;color:var(--blue-4);font-weight:500}
+.pj .web-sl{display:inline-block;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--blue-4);border-bottom:1px solid currentColor}
+.sl-blue .pj .web-sl{color:var(--sun)}
+.fp-sl .count a{display:block;margin-top:8px;font-size:12.5px;font-weight:600;color:var(--sun)}
+.sl-foot a{color:inherit}
+.pk-h em{font-style:normal;color:var(--blue-4)}
+.pk-h{margin:0 0 12px;font-size:24px;line-height:1.1;letter-spacing:-.025em;font-weight:600}
 .sl-rule{width:44px;height:2px;background:var(--sun);margin:16px 0 18px}
 .sl.tight{padding-top:44px}.sl.tight .sl-t{font-size:38px}.sl.tight .sl-rule{margin:10px 0 12px}.sl.tight .sl-lead{margin-bottom:12px;font-size:15.5px}.sl.tight .sl-node{top:50px !important}
 .sl.tight .pubs li{padding:5px 0}.sl.tight .pubs b{font-size:13px}
@@ -1654,18 +1664,46 @@ footer{padding:48px 0 36px;text-align:center;font-size:13.5px;color:var(--muted)
 .sl .arch::after{content:"";position:absolute;inset:-14px;border-radius:999px 999px 36px 36px;border:1px solid rgba(20,35,58,.22)}
 .sl .cut{position:absolute;height:auto;filter:drop-shadow(0 14px 20px rgba(20,35,58,.16))}
 /* Bìa */
+.sl-cover .cv-proof{list-style:none;margin:22px 0 0;padding:0;display:flex}
+.sl-cover .cv-proof li{padding:0 22px;border-left:1px solid var(--hair);max-width:190px}
+.sl-cover .cv-proof li:first-child{padding-left:0;border-left:0}
+.sl-cover .cv-proof b{display:block;font-size:32px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.sl-cover .cv-proof span{font-size:12.5px;color:var(--muted);line-height:1.35;display:block;margin-top:2px}
+.sl-cover .sl-contacts{margin-top:20px}
+.sl-cover .cv-note{position:absolute;right:340px;top:96px;font-family:var(--hand);font-weight:300;font-size:26px;transform:rotate(-8deg);display:flex;align-items:flex-end;gap:4px;white-space:nowrap}
+.sl-cover .cv-note svg{width:44px;height:32px;transform:scaleX(1)}
+.sl-cover .cv-star{position:absolute}.sl-cover .cv-star svg{display:block;width:100%}
+.sl-cover .cv-cap{position:absolute;right:96px;width:330px;top:612px;text-align:center;font-family:var(--hand);font-style:italic;font-weight:300;font-size:16px;color:var(--muted)}
 .sl-cover .eyebrow{font-size:15px;font-weight:600;color:var(--blue-4);margin:0 0 16px}
 .sl-cover .hi{display:inline-block;background:#fff;border:1px solid var(--hair);border-radius:999px;padding:7px 14px;font-size:14px;rotate:-2deg;margin-bottom:18px}
 .sl-cover h1{margin:0;font-size:86px;line-height:.98;letter-spacing:-.035em;font-weight:600}
 .sl-cover h1 span{display:block;font-weight:300;color:var(--blue-4);letter-spacing:-.03em}
 .sl-cover .pos{margin:26px 0 8px;font-size:18px;font-weight:600}
 .sl-cover .q{margin:0;font-size:24px;font-weight:300;line-height:1.35;max-width:560px}
-.sl-cover .q mark{background:linear-gradient(transparent 60%,var(--sun) 60%);color:inherit}
+.sl-cover .q mark{background:linear-gradient(#FBFAF7 60%,var(--sun) 60%);color:inherit}
+.sl-cover.sl-blue h1{color:#fff}.sl-cover.sl-blue h1 span{color:#BCD8F3}
+.sl-cover.sl-blue .eyebrow{color:var(--sun)}
+.sl-cover.sl-blue .hi{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+.sl-cover.sl-blue .pos{color:#fff}.sl-cover.sl-blue .q{color:rgba(255,255,255,.85)}
+.sl-cover.sl-blue .q mark{background:linear-gradient(transparent 60%,rgba(143,203,178,.55) 60%)}
+.sl-cover.sl-blue .glow{opacity:.18}
+.sl-cover.sl-blue .arch{background:linear-gradient(170deg,#D6E6FB,#A9C7EE 60%,#DCEFE7)}
+.sl-cover.sl-blue .arch::after{border-color:rgba(255,255,255,.35)}
+.sl-blue .sl-contacts a{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
+.dg-sl{display:grid;gap:14px}
+.dg-row>small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-4);margin:0 0 6px}
+.dg-g{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.dg-g.c4{grid-template-columns:repeat(4,1fr)}
+.dg-g figure{margin:0}
+.dg-g img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--hair);background:#fff}
+.dg-g.c4 img{aspect-ratio:4/3}
+.dg-g figcaption{font-size:10.5px;line-height:1.3;color:var(--muted);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dg-g.c4 figcaption{font-size:11.5px}
 .sl-contacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
 .sl-contacts a{padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--hair);font-size:13.5px;font-weight:500}
 /* Mục lục */
 .toc-sl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:0;max-width:900px}
-.toc-sl li{display:grid;grid-template-columns:70px 300px 1fr;gap:16px;align-items:baseline;padding:17px 0;border-bottom:1px solid rgba(20,35,58,.14)}
+.toc-sl li{display:block;padding:17px 0;border-bottom:1px solid rgba(20,35,58,.14)}
 .toc-sl li:first-child{border-top:1px solid rgba(20,35,58,.14)}
 .toc-sl .n{font-size:15px;font-weight:600;color:var(--blue-4)}
 .toc-sl b{font-size:22px;font-weight:600;letter-spacing:-.015em}
@@ -1702,6 +1740,8 @@ footer{padding:48px 0 36px;text-align:center;font-size:13.5px;color:var(--muted)
 .pj .fmt-sl{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:420px}
 .pj .fmt-sl li{text-align:center;padding:8px 10px;border-radius:999px;background:#fff;border:1px solid var(--hair);font-size:13.5px;font-weight:500}
 .pics{position:relative;height:100%}
+@media print{.pics figure{box-shadow:none!important;border:1px solid #D5DCE8}.sl-blue .pics figure{border-color:#fff}}
+.sl::before{z-index:1}
 .pics figure{position:absolute;margin:0;background:#fff;padding:9px 9px 32px;border-radius:6px;box-shadow:0 18px 30px -18px rgba(20,35,58,.45)}
 .pics img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:3px;background:var(--blue-1)}
 .pics img[src*="design-"]{object-fit:contain;background:#fff}
@@ -2831,6 +2871,7 @@ document.addEventListener("error", e => {
 }, true);
 const THUMBS = new Set(["ds-web-xhs.jpg", "ds-ev-brochure.jpg", "ds-pr-leaflet.jpg", "ds-vid-anniversary.jpg", "ds-vid-company.jpg", "design-report.jpg", "design-social.jpg", "design-tet.jpg", "ds-deck-company.jpg", "ds-deck-fbnc.jpg", "ds-deck-ibiz.jpg", "ds-deck-logistics.jpg", "ds-deck-proposal.jpg", "ds-deck-sneaker.jpg", "ds-deck-strategy.jpg", "ds-deck-vpbank.jpg", "ds-deck-webinar.jpg", "ds-ev-20th.jpg", "ds-ev-appreciation.jpg", "ds-ev-disc.jpg", "ds-ev-email-ce.jpg", "ds-ev-email-feedback.jpg", "ds-ev-email-holiday.jpg", "ds-ev-email-tet.jpg", "ds-ev-taitra.jpg", "ds-pr-coffee.jpg", "ds-pr-envelope.jpg", "ds-pr-flyer.jpg", "ds-pr-ny25.jpg", "ds-pr-tet26.jpg", "ds-pr-xmas25.jpg", "ds-pr-xmas26-letter.jpg", "ds-pr-xmas26.jpg", "ds-rep-1h2024.jpg", "ds-rep-tg-cover.jpg", "ds-rep-tg-pages.jpg", "ds-rep-tg25.jpg", "ds-so-4day.jpg", "ds-so-candidate.jpg", "ds-so-chess.jpg", "ds-so-fdi.jpg", "ds-so-fobo.jpg", "ds-so-green.jpg", "ds-so-halloween.jpg", "ds-so-office.jpg", "ds-so-tg.jpg", "ds-web-navigos.jpg", "ev-loyalty.jpg", "ev-webinar.jpg", "ev-workshop.jpg", "portrait2.jpg", "social-facebook.jpg", "social-linkedin.jpg", "social-plan.jpg", "tg-1h2024.jpg", "tg-2023.jpg", "tg-2025.jpg", "tg-cover.jpg", "tg-press.jpg", "tg-spread.jpg", "weekend.jpg", "writing-entertainment.jpg", "writing-seo.jpg"]);
 const tsrc = src => THUMBS.has(src) ? src.replace(/\.jpg$/, "-t.jpg") : src;
+window.__tsrc = tsrc;
 const thumbImg = (src, alt) => src ? `<img src="${esc(tsrc(src))}" alt="${esc(alt || "")}" loading="lazy" decoding="async">` : `<span>Photo slot</span>`;
 // Bộ lọc: các nút data-f, các mục data-cat
 const filterBar = (cats, all) => `<div class="flt" role="group" aria-label="Filter">${["All", ...cats].map(c => `<button type="button" data-f="${esc(c)}" aria-pressed="${c === "All"}">${esc(c)}<span>${c === "All" ? all.length : all.filter(x => x === c).length}</span></button>`).join("")}</div>`;
@@ -3676,12 +3717,16 @@ const ok = s => s != null && String(s).trim() !== "" && !/CẦN BỔ SUNG/.test(
 const num = st => st.value != null ? `${E(st.prefix || "")}${(+st.value).toLocaleString("en-GB")}${E(st.suffix || "")}` : E(st.text);
 const site = D.site.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 let page = 0;
-const foot = chap => `<div class="sl-foot"><span><b>${E(P.name)}</b> · Portfolio</span><span>${E(chap)}</span><span>${String(++page).padStart(2, "0")}</span></div>`;
+const foot = chap => `<div class="sl-foot"><a href="${E(D.site.url)}"><b>${E(P.name)}</b> · Portfolio</a><span>${E(chap)}</span><span>${String(++page).padStart(2, "0")}</span></div>`;
 const head = (chap, titleHTML, lead) => `<span class="sl-node" style="top:66px"></span><p class="sl-chap">${E(chap)}</p><h2 class="sl-t">${titleHTML}</h2><div class="sl-rule"></div>${lead ? `<p class="sl-lead">${E(lead)}</p>` : ""}`;
 // QR tới https://nguyenthnguyetanh.github.io/ (vẽ sẵn để luôn hiện, kể cả khi không tải được thư viện)
 const QR_SVG = D.site.url === "https://nguyenthnguyetanh.github.io/" ? `<svg viewBox="-2 -2 33 33" shape-rendering="crispEdges"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM11 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM16 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM17 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM0 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM13 11h1v1h-1zM18 11h1v1h-1zM21 11h1v1h-1zM25 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM22 12h1v1h-1zM28 12h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM1 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM15 15h1v1h-1zM18 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM26 15h1v1h-1zM28 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM12 16h1v1h-1zM17 16h1v1h-1zM20 16h1v1h-1zM23 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM0 17h1v1h-1zM5 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM3 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM19 18h1v1h-1zM22 18h1v1h-1zM25 18h1v1h-1zM28 18h1v1h-1zM0 19h1v1h-1zM3 19h1v1h-1zM4 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM9 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM9 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM12 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM15 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM28 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM12 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM26 28h1v1h-1z" fill="#14233A"/></svg>` : "";
 // Slide có class "fit": nội dung tự thu nhỏ vừa 1 trang (xem fitPass)
 const slide = (inner, chap, cls = "") => `<section class="sl ${cls}">${/\bfit\b/.test(cls) ? `<span class="sl-node" style="top:50px"></span><div class="sl-in">${inner}</div>` : inner}${foot(chap)}</section>`;
+// Liên kết trong PDF: id cho trang đầu mỗi chương / câu chuyện, đường dẫn tới bản web của từng câu chuyện
+let deckStories = [];
+const storyUrl = p => D.site.url.replace(/#.*$/, "").replace(/\/?$/, "/") + "#/project/" + p.slug;
+const markId = (id, fn) => { const k = S.length; fn(); if (S[k]) S[k] = S[k].replace('<section class="sl', `<section id="${id}" class="sl`); };
 const contacts = () => `<div class="sl-contacts"><a href="mailto:${E(P.email)}">${E(P.email)}</a><a href="${E(P.linkedin)}">LinkedIn</a><a href="${E(P.orcid)}">ORCID ${E(P.orcidId)}</a><a href="${E(D.site.url)}">${E(site)}</a></div>`;
 
 const tg = E(P.tagline), hl = E(P.taglineHighlight || "");
@@ -3692,21 +3737,28 @@ const SK = D.skills;
 const closing = (document.querySelector("#contact .lead") || {}).textContent || "";
 let S = [];
 const secCover = () => {
-// 1. Bìa
+// 1. Bìa: giống phần mở đầu của web (nền kem, quầng xanh nhạt, ảnh trong khung vòm, 3 con số)
+const STAR = '<svg viewBox="0 0 40 40"><path d="M20 2c1.4 10 8 16.6 18 18-10 1.4-16.6 8-18 18-1.4-10-8-16.6-18-18 10-1.4 16.6-8 18-18z" fill="none" stroke="#14233A" stroke-width="1.3"/></svg>';
+const STAR_G = '<svg viewBox="0 0 40 40"><path d="M20 2c1.4 10 8 16.6 18 18-10 1.4-16.6 8-18 18-1.4-10-8-16.6-18-18 10-1.4 16.6-8 18-18z" fill="#8FCBB2"/></svg>';
 S.push(slide(`
-  <span class="glow" style="width:760px;height:760px;right:-220px;top:-300px;background:radial-gradient(circle,rgba(207,226,255,.9),transparent 62%)"></span>
-  <span class="glow" style="width:420px;height:420px;right:300px;bottom:-200px;background:radial-gradient(circle,rgba(143,203,178,.35),transparent 66%)"></span>
+  <span class="glow" style="width:900px;height:900px;right:-300px;top:-330px;background:radial-gradient(circle at 42% 42%,#D3E4FD,#E5EEFA 45%,#FBFAF7 66%)"></span>
+  <span class="glow" style="width:620px;height:620px;left:-260px;top:200px;background:radial-gradient(circle,var(--sun-1),#FBFAF7 64%)"></span>
   <span class="sl-node" style="top:66px"></span>
-  <div style="position:relative;max-width:640px">
+  <div style="position:relative;max-width:660px">
     <p class="eyebrow">A portfolio in five chapters</p>
     <span class="hi">${E(P.greeting)}</span>
     <h1>${E(P.name.split(" ").slice(0, -2).join(" "))}<span>${E(P.name.split(" ").slice(-2).join(" "))}</span></h1>
     <p class="pos">${E(P.positioning)}</p>
     <p class="q">${hl && tg.includes(hl) ? tg.replace(hl, `<mark>${hl}</mark>`) : tg}</p>
+    ${(P.proof || []).length ? `<ul class="cv-proof">${P.proof.map(x => `<li><b>${E(x.v)}</b><span>${E(x.l)}</span></li>`).join("")}</ul>` : ""}
     ${contacts()}
   </div>
-  <span class="arch" style="right:96px;top:150px;width:330px;height:470px"></span>
-  <img class="cut" src="${E(P.photo)}" alt="" style="right:104px;bottom:100px;width:314px">
+  <span class="arch" style="right:96px;top:150px;width:330px;height:450px"></span>
+  <img class="cut" src="${E(P.photo)}" alt="" style="right:104px;bottom:120px;width:314px">
+  <span class="cv-note">the author<svg viewBox="0 0 56 40"><path d="M4 6c18 2 34 10 44 26M48 32l-10-2M48 32l1-10" fill="none" stroke="#14233A" stroke-width="2" stroke-linecap="round"/></svg></span>
+  <span class="cv-star" style="right:405px;top:255px;width:30px">${STAR}</span>
+  <span class="cv-star" style="right:46px;top:150px;width:22px">${STAR_G}</span>
+  <span class="cv-cap">Ho Chi Minh City · GMT+7</span>
 `, "Cover", "sl-cover"));
 
 };
@@ -3744,7 +3796,7 @@ const divider = (k, title, lead, list, chap) => S.push(slide(`<span class="sl-no
 const HL_PIC = { "talent-guide": ["tg-cover.jpg", "18% 50%"], "social-growth": ["social-facebook.jpg", "50% 30%"], "client-events": ["ev-workshop.jpg", "50% 60%"], "pr-media": ["writing-entertainment.jpg", "50% 22%"], "visual-design": ["ds-pr-tet26.jpg", "50% 40%"] };
 const secHighlights = () => S.push(slide(head("Chapter III", "Stories behind the <em>numbers</em>", "Five stories, five numbers. Pick one to turn to it.") + `<div class="hl-sl">${D.projects.map((p, i) => { const hp = HL_PIC[p.slug] || [p.image || (picsOf(p)[0] || {}).src, "50% 50%"]; return `<div class="hl-c" data-story="${i}" style="--c:${["#1F3F7A", "#2F5FA8", "#2F7F6E", "#2C7F8F", "#16305E"][i % 5]}">${hp[0] ? `<img src="${E(hp[0])}" alt="" style="object-position:${hp[1]}">` : ""}<span class="sh"></span><span class="tg">0${i + 1} · ${E(p.pick || p.tag)}</span><div class="tx">${p.highlight ? `<strong>${num(p.highlight)}</strong><span class="l">${E(p.highlight.label)}</span>` : p.formats ? `<strong class="w">${p.formats.length} formats</strong><span class="l">${p.formats.slice(0, 4).map(E).join(" · ")}</span>` : ""}<b>${E(p.title)}</b><i class="go">Read the story →</i></div></div>`; }).join("")}</div>`, "Chapter III · Stories behind the numbers", "tight"));
 // Chapter III: 1 slide tổng quan cả 5 câu chuyện
-const secStories = () => S.push(slide(head("Chapter III", "Stories behind the <em>numbers</em>", "Five stories from my work. Each has a full case study on the website.") + `<ul class="sto-sl">${D.projects.map((p, i) => `<li><span class="n">0${i + 1}</span><div><small>${E(p.tag)} · ${E(p.org)}</small><b>${E(p.title)}</b><span>${E(p.hook)}</span></div>${p.highlight ? `<strong>${num(p.highlight)}</strong>` : ""}</li>`).join("")}</ul>`, "Chapter III · Stories behind the numbers", "tight"));
+const secStories = () => S.push(slide(head("Chapter III", "Stories behind the <em>numbers</em>", "Five stories from my work. Each has a full case study on the website.") + `<ul class="sto-sl">${D.projects.map((p, i) => `<li><span class="n">0${i + 1}</span><div><small>${E(p.tag)} · ${E(p.org)}</small><b><a href="${deckStories.includes(p) ? "#st-" + E(p.slug) : E(storyUrl(p))}">${E(p.title)} <i class="go-sl">${deckStories.includes(p) ? "→" : "↗"}</i></a></b><span>${E(p.hook)}</span></div>${p.highlight ? `<strong>${num(p.highlight)}</strong>` : ""}</li>`).join("")}</ul>`, "Chapter III · Stories behind the numbers", "tight"));
 // 5. Từng dự án
 const picsOf = p => {
   if (p.covers) return p.covers;
@@ -3762,47 +3814,70 @@ const storySummary = (p, i, blue) => {
       ${p.highlight ? `<div class="big"><strong>${num(p.highlight)}</strong><span>${E(p.highlight.label)}</span></div>` : p.formats ? `<ul class="fmt-sl">${p.formats.map(f => `<li>${E(f)}</li>`).join("")}</ul>` : ""}
       ${res.length > 1 ? `<div class="res">${res.map(x => `<div><strong>${num(x)}</strong><span>${E(x.label)}</span></div>`).join("")}</div>` : ""}
       ${ok(p.role) ? `<p class="role"><b>My role · </b>${E(p.roleShort || p.role)}</p>` : ""}
+      <a class="web-sl" href="${E(storyUrl(p))}">View the interactive case study ↗</a>
     </div>
     <div class="pics">${pics.length === 1 ? `<figure class="solo"><img src="${E(pics[0].src)}" alt=""><figcaption>${E(pics[0].caption || "")}</figcaption></figure>` : pics.map((x, k) => `<figure class="p${k}"><img src="${E(x.src)}" alt=""><figcaption>${ok(x.caption) ? E(x.caption) : ""}</figcaption></figure>`).join("")}</div>
   </div>`, "Chapter III · Stories behind the numbers", blue ? "sl-blue" : ""));
 };
 // Một câu chuyện đầy đủ: tóm tắt + bối cảnh & vai trò + cách làm & kết quả + bằng chứng + bài học
 const storyDeep = (p, i, withDivider) => {
-  storySummary(p, i, withDivider);
+  markId("st-" + p.slug, () => storySummary(p, i, withDivider));
   const chap = "Chapter III · " + p.title;
   const sh = t => `<span class="sl-node" style="top:50px"></span><p class="sl-chap">Story ${i + 1} · ${E(p.tag)}</p><h2 class="sl-t">${t}</h2><div class="sl-rule"></div>`;
+  const pushPk = h => S.push(h.replace('<section class="sl ', `<section data-pk="${E(p.slug)}" class="sl `));
   const P2 = t => ok(t) ? `<p class="p-sl">${E(t)}</p>` : "";
   // 1) Bối cảnh: toàn bộ chữ (kể cả phần ẩn trên web)
   const ctxRows = p.contextList ? p.contextList.map(c => `<li><b>${E(c.year)}</b><span>${E(c.q)}${ok(c.data) ? `<em>${E(c.data)}</em>` : ""}</span></li>`).join("")
     : p.contextSteps ? p.contextSteps.map(c => `<li><b>${E(c.t)}</b><span>${E(c.s)}</span></li>`).join("") : "";
   const facts = p.contextFacts ? `<div class="res-sl mini">${p.contextFacts.map(f => `<div><strong>${E(f.text)}</strong><span>${E(f.label)}</span></div>`).join("")}</div>` : "";
   const ctxTxt = ok(p.context) ? p.context : ok(p.contextLead) ? p.contextLead : "";
-  if (ctxTxt || ctxRows) S.push(slide(sh("<em>Context</em>") + `<div class="two">
-    <div>${P2(ctxTxt)}${P2(p.contextAfter)}</div>
-    <div>${ctxRows ? `<p class="sub-sl">${p.contextList ? "The question each edition answered" : "How it grew"}</p><ul class="q-sl">${ctxRows}</ul>` : ""}${facts}</div></div>`, chap, "tight fit"));
+  if (ctxTxt || ctxRows) pushPk(slide(sh("<em>Context</em>") + `<div class="two">
+    <div>${P2(ctxTxt)}${P2(p.contextAfter)}${ctxRows ? facts : ""}</div>
+    <div>${ctxRows ? `<p class="sub-sl">${p.contextList ? "The question each edition answered" : "How it grew"}</p><ul class="q-sl">${ctxRows}</ul>` : facts}</div></div>`, chap, "tight fit"));
   // 2) Vai trò & cách làm
   const ap = (p.approach || []).filter(a => ok(a.t || a));
   const R = p.roleViz;
   const role = ok(p.role) ? `<p class="p-sl">${E(p.role)}</p>` : "";
   const hats = R && R.hats ? `<ul class="chips-sl">${R.hats.map(h => `<li>${E(h.t)}</li>`).join("")}</ul>${R.team ? `<p class="note-sl">Supervised ${R.team.exec} marketing executive + ${R.team.interns} interns · ${E(R.team.note)}</p>` : ""}${R.from ? `<p class="note-sl">${E(R.from)} → ${E(R.to)} across three editions</p>` : ""}` : "";
-  if (role || ap.length) S.push(slide(sh("My role &amp; <em>approach</em>") + `${role || hats ? `<div class="role-sl">${role}${hats}</div>` : ""}
+  if (role || ap.length) pushPk(slide(sh("My role &amp; <em>approach</em>") + `${role || hats ? `<div class="role-sl">${role}${hats}</div>` : ""}
     ${ap.length ? `<ol class="ap-sl">${ap.map((a, k) => `<li><span class="n">${k + 1}</span><b>${E(a.t || a)}</b><span>${ok(a.d) ? E(a.d) : ok(a.s) ? E(a.s) : ""}</span></li>`).join("")}</ol>` : ""}`, chap, "tight fit"));
   // 3) Kết quả + bằng chứng
   const res = (p.results || []).filter(x => ok(x.label) && (x.value != null || ok(x.text)));
   let ev = "", evT = "";
-  if (p.editions) { evT = "Editions"; ev = `<div class="ed-sl">${p.editions.map(e => `<div>${e.cover ? `<img src="${E(e.cover)}" alt="">` : ""}<b>${E(e.year)}</b><span>${E(e.note)}</span><small>${(e.facts || []).map(f => f.value != null ? num(f) + " " + E(f.label.replace(/ covered it$/, "")) : E(f.text)).filter(Boolean).join(" · ")}</small>${ok(e.url) ? `<a class="lk" href="${E(e.url)}">Read the launch ↗</a>` : ""}</div>`).join("")}</div>`; }
-  else if (p.postGroups) { evT = "Selected posts"; ev = `<div class="two"><div class="ph-sl">${(p.posts || []).slice(0, 3).map(x => `<figure><img src="${E(x.src)}" alt=""><figcaption>${E(x.caption)}</figcaption></figure>`).join("")}</div><div>${p.postGroups.map(g => `<p class="sub-sl">${E(g.t)}</p><ul class="li-sl">${g.items.map(x => `<li><a href="${E(x.url)}">${E(x.title || "Facebook post")}</a><small>${E(x.format || "")}</small></li>`).join("")}</ul>`).join("")}</div></div>`; }
+  if (p.editions) { evT = "Editions"; ev = `<div class="ed-sl">${p.editions.map(e => `<div>${e.cover ? (ok(e.url) ? `<a href="${E(e.url)}"><img src="${E(e.cover)}" alt=""></a>` : `<img src="${E(e.cover)}" alt="">`) : ""}<b>${E(e.year)}</b><span>${E(e.note)}</span><small>${(e.facts || []).map(f => f.value != null ? num(f) + " " + E(f.label.replace(/ covered it$/, "")) : E(f.text)).filter(Boolean).join(" · ")}</small>${ok(e.url) ? `<a class="lk" href="${E(e.url)}">Read the launch ↗</a>` : ""}</div>`).join("")}</div>`; }
+  else if (p.postGroups) { evT = "Selected posts"; ev = `<div class="two"><div class="ph-sl">${(p.posts || []).slice(0, 3).map(x => `<figure>${ok(x.link) ? `<a href="${E(x.link)}"><img src="${E(x.src)}" alt=""></a>` : `<img src="${E(x.src)}" alt="">`}<figcaption>${E(x.caption)}</figcaption></figure>`).join("")}</div><div>${p.postGroups.map(g => `<p class="sub-sl">${E(g.t)}</p><ul class="li-sl">${g.items.map(x => `<li><a href="${E(x.url)}">${E(x.title || "Facebook post")}</a><small>${E(x.format || "")}</small></li>`).join("")}</ul>`).join("")}</div></div>`; }
   else if (p.events) { evT = "Event archive"; const GR = p.eventGroups || {}; ev = `<div class="ev-sl">${["highlight", "offline", "online"].map(g => { const L = p.events.filter(e => e.group === g); return L.length ? `<div><p class="sub-sl">${g === "online" ? "Online" : g === "offline" ? "Offline" : E((GR[g] || {}).t || g)}</p><ul class="li-sl">${L.map(e => `<li><a href="${E(e.url)}">${E(e.name)}</a><small>${[e.date, e.place].filter(ok).map(E).join(" · ")}</small></li>`).join("")}</ul></div>` : ""; }).join("")}</div>`; }
   else if (p.articles) { evT = "Selected writing"; ev = `<ul class="li-sl cols">${p.articles.filter(a => ok(a.title)).map(a => `<li>${ok(a.link) ? `<a href="${E(a.link)}">${E(a.title)}</a>` : `<b>${E(a.title)}</b>`}<small>${[a.type, a.outlet].filter(ok).map(E).join(" · ")}</small></li>`).join("")}</ul>`; }
-  else if (p.designs) { evT = "Design gallery"; ev = `<div class="ph-sl six">${p.designs.filter(d => d.src).slice(0, 6).map(x => `<figure><img src="${E(x.src)}" alt=""><figcaption>${E(x.caption)}</figcaption></figure>`).join("")}</div>`; }
-  if (res.length) S.push(slide(sh("<em>Results</em>") + `${ok(p.resultsHead) ? `<p class="sub-sl">${E(p.resultsHead)}</p>` : ""}<div class="res-sl">${res.map(x => `<div><strong>${num(x)}</strong><span>${E(x.label)}</span></div>`).join("")}</div>${p.editions ? `<p class="sub-sl" style="margin-top:22px">Editions</p>` + ev : ""}`, chap, "tight fit"));
-  if (ev && !(res.length && p.editions)) S.push(slide(sh(E(evT).replace(/(\w+)$/, "<em>$1</em>")) + ev, chap, "tight fit"));
+  else if (p.designs) { evT = "Design gallery"; }
+  if (res.length) pushPk(slide(sh("<em>Results</em>") + `${ok(p.resultsHead) ? `<p class="sub-sl">${E(p.resultsHead)}</p>` : ""}<div class="res-sl">${res.map(x => `<div><strong>${num(x)}</strong><span>${E(x.label)}</span></div>`).join("")}</div>${p.editions ? `<p class="sub-sl" style="margin-top:22px">Editions</p>` + ev : ""}`, chap, "tight fit"));
+  const fig = x => `<figure>${ok(x.link) ? `<a href="${E(x.link)}">` : ""}<img src="${E((window.__tsrc || (x => x))(x.src))}" alt="">${ok(x.link) ? "</a>" : ""}<figcaption>${E(x.caption || "")}</figcaption></figure>`;
+  if (p.designs) {
+    // Minh chứng design: mỗi nhóm 1 hàng (tối đa 6 mẫu), 4 nhóm mỗi trang
+    const cats = [...new Set(p.designs.map(d => d.category))].map(c => ({ c, L: p.designs.filter(d => d.category === c && d.src) })).filter(x => x.L.length);
+    // xếp nhóm vào trang: mỗi nhóm tối đa 12 mẫu (2 hàng × 6); nhóm nhỏ (≤3 mẫu) đứng chung 1 hàng; mỗi trang tối đa 3 hàng ảnh
+    const units = [];
+    cats.forEach(x => { const last = units[units.length - 1];
+      if (x.L.length <= 3 && last && last.small && last.w + x.L.length <= 6) { last.cats.push(x); last.w += x.L.length; }
+      else units.push({ cats: [x], rows: Math.ceil(Math.min(x.L.length, 12) / 6), small: x.L.length <= 3, w: x.L.length }); });
+    const pages = [];
+    units.forEach(u => { const pg = pages.find(q => q.rows + u.rows <= 3); pg ? (pg.L.push(u), pg.rows += u.rows) : pages.push({ L: [u], rows: u.rows }); });
+    const unitHTML = u => u.cats.length === 1 ? `<div class="dg-row"><small>${E(u.cats[0].c)} · ${u.cats[0].L.length}</small><div class="dg-g">${u.cats[0].L.slice(0, 12).map(fig).join("")}</div></div>`
+      : `<div class="dg-g">${u.cats.map(x => `<div class="dg-row" style="grid-column:span ${x.L.length}"><small>${E(x.c)} · ${x.L.length}</small><div class="dg-g" style="grid-template-columns:repeat(${x.L.length},1fr)">${x.L.map(fig).join("")}</div></div>`).join("")}</div>`;
+    pages.forEach((pg, k) => pushPk(slide(sh(k ? "Design gallery <em>(continued)</em>" : "Design <em>gallery</em>") + `<div class="dg-sl">${pg.L.map(unitHTML).join("")}</div>`, chap, "tight fit")));
+  }
+  if (ev && !(res.length && p.editions)) pushPk(slide(sh(E(evT).replace(/(\w+)$/, "<em>$1</em>")) + ev, chap, "tight fit"));
+  if (p.events) {
+    const seen = new Set(), ph = [...(p.gallery || []), ...p.events.flatMap(e => e.photos || [])].filter(x => x && x.src && !seen.has(x.src) && seen.add(x.src));
+    const dsP = D.projects.find(q => q.designs), vis = dsP ? dsP.designs.filter(d => d.category === "Events & banners" && d.src) : [];
+    const items = [...ph, ...vis].slice(0, 8);
+    if (items.length) pushPk(slide(sh("Photos &amp; <em>event visuals</em>") + `<div class="dg-g c4">${items.map(fig).join("")}</div>`, chap, "tight fit"));
+  }
   // 4) Bài học: đủ câu chuyện
   const ls = Array.isArray(p.lessons) ? p.lessons : ok(p.lessons) ? [{ t: "", d: p.lessons }] : [];
-  if (ls.length) S.push(slide(sh("What I <em>learned</em>") + `<div class="ls-sl">${ls.map(l => `<div>${l.t ? `<small>${E(l.t)}</small>` : ""}${ok(l.k) ? `<b>${E(l.k)}</b>` : ""}<p>${E(l.d)}</p></div>`).join("")}</div>`, chap, "tight fit"));
+  if (ls.length) pushPk(slide(sh("What I <em>learned</em>") + `<div class="ls-sl">${ls.map(l => `<div>${l.t ? `<small>${E(l.t)}</small>` : ""}${ok(l.k) ? `<b>${E(l.k)}</b>` : ""}<p>${E(l.d)}</p></div>`).join("")}</div>`, chap, "tight fit"));
   // 5) Đường dẫn (nếu có)
   const lk = (p.links || []).filter(l => ok(l.url) && ok(l.label));
-  if (lk.length && !p.editions) S.push(slide(sh("<em>Links</em>") + `<ul class="li-sl">${lk.map(l => `<li><a href="${E(l.url)}">${E(l.label)}</a></li>`).join("")}</ul>`, chap, "tight fit"));
+  if (lk.length && !p.editions) pushPk(slide(sh("<em>Links</em>") + `<ul class="li-sl">${lk.map(l => `<li><a href="${E(l.url)}">${E(l.label)}</a></li>`).join("")}</ul>`, chap, "tight fit"));
 };
 const secResearch = () => {
 // 6. Nghiên cứu: hướng nghiên cứu + bài nổi bật
@@ -3810,11 +3885,11 @@ S.push(slide(head("Chapter IV", "Research &amp; <em>insights</em>", R.intro) + `
   <p class="sub-sl">Research interests</p>
   <ul class="ri-sl">${(R.interests || []).map((x, k) => `<li><span class="n">0${k + 1}</span><b>${E(x.t)}</b><span>${E(x.d)}</span></li>`).join("")}</ul>
   <div class="fp-sl">${R.items.filter(x => x.featured).slice(0, 2).map(x => `<div class="card"><small>Featured · ${E(x.type)} · ${E(x.year)}</small><h3>${E(x.title)}</h3><p>${E(x.venue)}${ok(x.isbn) ? " · " + E(x.isbn) : ""}</p></div>`).join("")}
-    <div class="count"><strong>${pub.length}</strong><span>published papers since 2020${wip ? ` · ${wip} in progress` : ""}</span></div></div>`, "Chapter IV · Research & insights"));
+    <div class="count"><strong>${pub.length}</strong><span>published papers since 2020${wip ? ` · ${wip} in progress` : ""}</span><a href="${E(P.orcid)}">Full record on ORCID ↗</a></div></div>`, "Chapter IV · Research & insights"));
 };
 const secPapers = () => {
 // 7. Danh sách bài đã công bố
-S.push(slide(head("Chapter IV", "Published <em>papers</em>", "") + `<ul class="pubs">${pub.slice().sort((a, b) => b.year - a.year).map(x => `<li><span class="y">${E(x.year)}</span><div><b>${E(x.title)}</b><span class="v">${E(x.type)} · ${E(x.venue)}</span></div><span class="id">${E(x.isbn || "")}</span></li>`).join("")}</ul>`, "Chapter IV · Research & insights", "tight"));
+S.push(slide(head("Chapter IV", "Published <em>papers</em>", "") + `<p class="sl-lead" style="margin-top:-4px">Full record on <a class="lk" href="${E(P.orcid)}">ORCID ${E(P.orcidId)} ↗</a></p>` + `<ul class="pubs">${pub.slice().sort((a, b) => b.year - a.year).map(x => `<li><span class="y">${E(x.year)}</span><div><b>${E(x.title)}</b><span class="v">${E(x.type)} · ${E(x.venue)}</span></div><span class="id">${E(x.isbn || "")}</span></li>`).join("")}</ul>`, "Chapter IV · Research & insights", "tight"));
 
 };
 const secAwards = () => {
@@ -3844,26 +3919,50 @@ S.push(slide(`<span class="sl-node" style="top:66px"></span><div class="end"><di
 };
 // Mục lục động theo nội dung của bản tải
 const secContents = (stories) => {
+  const ids = ["ch-about", "ch-exp", "ch-work", "ch-research", "ch-awards", "ch-contact"];
   const ch = [["I", "About me", "Where the story begins"], ["II", "Experience", D.experience.length + " roles, in full"], ["III", "Stories behind the numbers", stories.length === D.projects.length ? "All " + stories.length + " stories in full" : stories.length ? "At a glance, plus in full: " + stories.map(p => p.pick || p.tag).join(", ") : D.projects.length + " stories at a glance"], ["IV", "Research & insights", "Research interests and published papers"], ["V", "Awards & foundations", "Recognition, education, activities and skills"], ["·", "Let’s talk", "Contact and the interactive version"]];
-  S.push(slide(head("In this book", "Contents", "") + `<ol class="toc-sl">${ch.map(c => `<li><span class="n">${c[0]}</span><b>${E(c[1])}</b><span>${E(c[2])}</span></li>`).join("")}</ol>`, "Contents"));
+  S.push(slide(head("In this book", "Contents", "") + `<ol class="toc-sl">${ch.map((c, k) => `<li><a href="#${ids[k]}"><span class="n">${c[0]}</span><b>${E(c[1])}</b><span>${E(c[2])}</span></a></li>`).join("")}</ol>`, "Contents"));
 };
 
 /* buildDeck(opts)
    mode "overview": mỗi chương 1 slide, Experience đầy đủ
    mode "stories": overview + bản đầy đủ của các câu chuyện được chọn (opts.slugs)
    mode "full": toàn bộ, gồm mọi câu chuyện và danh sách bài báo */
+const setZ = (el, z) => { el.style.zoom = z; };
 // Co chữ cho vừa 1 trang (đo theo tỉ lệ thật của slide, dùng được cả khi slide đang được phóng/thu)
 const fitIn = root => root.querySelectorAll(".sl.fit").forEach(sl => {
   const inn = sl.querySelector(".sl-in"); if (!inn) return;
   const room = () => { const a = sl.getBoundingClientRect(), k = a.height / 720 || 1; return (inn.getBoundingClientRect().bottom - a.top) / k <= 652; };
-  let z = 1; inn.style.zoom = 1;
-  while (!room() && z > 0.62) { z = +(z - 0.03).toFixed(2); inn.style.zoom = z; }
+  let z = 1; setZ(inn, 1);
+  while (!room() && z > 0.62) { z = +(z - 0.03).toFixed(2); setZ(inn, z); }
 });
 window.__fitSlides = fitIn;
+// Gộp các trang ngắn liền nhau của cùng 1 câu chuyện vào 1 trang (nếu vừa), để PDF gọn, ít khoảng trống
+const roomOf = sl => { const inn = sl.querySelector(".sl-in"), a = sl.getBoundingClientRect(), k = a.height / 720 || 1; return (inn.getBoundingClientRect().bottom - a.top) / k <= 652; };
+const mergePk = root => {
+  let base = null;
+  [...root.querySelectorAll(".sl")].forEach(sl => {
+    if (!sl.dataset.pk) { base = null; return; }
+    if (base && base.dataset.pk === sl.dataset.pk) {
+      const a = base.querySelector(".sl-in"), b = sl.querySelector(".sl-in"), keep = b.innerHTML;
+      const sec = document.createElement("div"); sec.className = "pk-sec";
+      while (b.firstChild) sec.appendChild(b.firstChild);
+      sec.querySelectorAll(".sl-node,.sl-chap,.sl-rule").forEach(n => n.remove());
+      const h = sec.querySelector("h2.sl-t"); if (h) h.className = "pk-h";
+      a.appendChild(sec);
+      let z = 1; setZ(a, 1);
+      while (!roomOf(base) && z > 0.84) { z = +(z - 0.02).toFixed(2); setZ(a, z); }
+      if (roomOf(base)) { sl.remove(); return; }
+      sec.remove(); b.innerHTML = keep; setZ(a, 1);
+    }
+    base = sl;
+  });
+  root.querySelectorAll(".sl .sl-foot span:last-child").forEach((x, k) => x.textContent = String(k + 1).padStart(2, "0"));
+};
 const fitPass = () => {
   const deck = document.getElementById("deck"), prev = deck.getAttribute("style");
   if (getComputedStyle(deck).display === "none") deck.setAttribute("style", "display:block;position:fixed;left:-30000px;top:0;visibility:hidden");
-  fitIn(deck);
+  mergePk(deck); fitIn(deck);
   prev ? deck.setAttribute("style", prev) : deck.removeAttribute("style");
 };
 // Trình đọc trên kệ sách: trả về các trang (slide) của 1 chương, dùng chung thiết kế với bản PDF
@@ -3881,17 +3980,18 @@ window.buildDeck = (opts = { mode: "overview" }) => {
   S = []; page = 0;
   const full = opts.mode === "full";
   const stories = full ? D.projects : opts.mode === "stories" ? D.projects.filter(p => (opts.slugs || []).includes(p.slug)) : [];
-  const dv = full ? divider : () => {};
+  const dv = () => {};   // bỏ trang chia chương toàn trang: mỗi câu chuyện đã có trang bìa xanh làm phần tách
+  deckStories = stories;
   secCover(); secContents(stories);
-  dv("Chapter I", "About <em>me</em>", "Where the story begins: who I am, how I work and where I’m headed next.", [], "Chapter I"); secAbout();
-  dv("Chapter II", "<em>Experience</em>", D.experienceLead, D.experience.map(x => x.role + " · " + x.org.split(" (")[0]), "Chapter II"); secExperience();
+  dv("Chapter I", "About <em>me</em>", "Where the story begins: who I am, how I work and where I’m headed next.", [], "Chapter I"); markId("ch-about", secAbout);
+  dv("Chapter II", "<em>Experience</em>", D.experienceLead, D.experience.map(x => x.role + " · " + x.org.split(" (")[0]), "Chapter II"); markId("ch-exp", secExperience);
   dv("Chapter III", "Stories behind the <em>numbers</em>", "Five stories from my work. Each covers where it started, what I did and what I took away.", D.projects.map(p => p.title), "Chapter III");
-  secStories();
+  markId("ch-work", secStories);
   stories.forEach(p => storyDeep(p, D.projects.indexOf(p), stories.length > 1));
   dv("Chapter IV", "Research &amp; <em>insights</em>", "Research interests and published papers since 2020.", [], "Chapter IV");
-  secResearch(); if (full) secPapers();
+  markId("ch-research", secResearch); if (full) secPapers();
   dv("Chapter V", "Awards &amp; <em>foundations</em>", "Recognition, education, activities and skills.", [], "Chapter V");
-  secAwards(); secSkills(); secContact();
+  markId("ch-awards", secAwards); secSkills(); markId("ch-contact", secContact);
   document.getElementById("deck").innerHTML = S.join("");
   fitPass();
   return S.length;
