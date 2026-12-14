@@ -3139,13 +3139,16 @@ const dl = $("#dl"), dlForm = $("#dl-form");
 $("#dl-pick").innerHTML = DATA.projects.map(p => `<label><input type="checkbox" name="story" value="${esc(p.slug)}">${esc(p.pick || p.tag)}</label>`).join("");
 let dlLast = null;
 const dlOpts = () => { const f = new FormData(dlForm); return { mode: f.get("mode"), slugs: f.getAll("story") }; };
+// Đếm số trang: tính sau khi hộp chọn đã hiện (không chặn giao diện), nhớ kết quả để lần sau mở ngay
+const dlCache = new Map(); let dlTick = 0;
+const dlCount = o => { const k = o.mode + ":" + (o.slugs || []).slice().sort().join(","); if (!dlCache.has(k)) dlCache.set(k, window.buildDeck(o)); return dlCache.get(k) + " slides"; };
 const dlCounts = () => {
-  const n = o => { const k = window.buildDeck(o); return k + " slides"; };
-  const o = dlOpts();
-  $('[data-count="overview"]').textContent = n({ mode: "overview" });
-  $('[data-count="full"]').textContent = n({ mode: "full" });
-  $('[data-count="stories"]').textContent = o.slugs.length ? n({ mode: "stories", slugs: o.slugs }) : "pick below";
-  window.buildDeck(o.mode === "stories" && !o.slugs.length ? { mode: "overview" } : o);
+  const o = dlOpts(), my = ++dlTick, set = (sel, txt) => { const el = $(`[data-count="${sel}"]`); if (el) el.textContent = txt; };
+  const job = [["overview", () => dlCount({ mode: "overview" })], ["full", () => dlCount({ mode: "full" })], ["stories", () => o.slugs.length ? dlCount({ mode: "stories", slugs: o.slugs }) : "pick below"]];
+  job.forEach(([k]) => { const key = k === "stories" ? "stories:" + o.slugs.slice().sort().join(",") : k + ":"; if (!(k === "stories" && !o.slugs.length) && !dlCache.has(key)) set(k, "…"); });
+  let i = 0;
+  const step = () => { if (my !== dlTick || dl.hidden) return; if (i < job.length) { const [k, f] = job[i++]; set(k, f()); setTimeout(step, 30); } };
+  requestAnimationFrame(() => setTimeout(step, 60));
 };
 const openDl = (slug, from) => {
   dlLast = from || document.activeElement;
@@ -3889,7 +3892,7 @@ S.push(slide(head("Chapter IV", "Research &amp; <em>insights</em>", R.intro) + `
 };
 const secPapers = () => {
 // 7. Danh sách bài đã công bố
-S.push(slide(head("Chapter IV", "Published <em>papers</em>", "") + `<p class="sl-lead" style="margin-top:-4px">Full record on <a class="lk" href="${E(P.orcid)}">ORCID ${E(P.orcidId)} ↗</a></p>` + `<ul class="pubs">${pub.slice().sort((a, b) => b.year - a.year).map(x => `<li><span class="y">${E(x.year)}</span><div><b>${E(x.title)}</b><span class="v">${E(x.type)} · ${E(x.venue)}</span></div><span class="id">${E(x.isbn || "")}</span></li>`).join("")}</ul>`, "Chapter IV · Research & insights", "tight"));
+S.push(slide(head("Chapter IV", "Published <em>papers</em>", "") + `<a href="${E(P.orcid)}" style="position:absolute;right:80px;top:62px;font-size:14px;font-weight:600;color:var(--blue-4)">Full record on ORCID ${E(P.orcidId)} ↗</a>` + `<ul class="pubs">${pub.slice().sort((a, b) => b.year - a.year).map(x => `<li><span class="y">${E(x.year)}</span><div><b>${E(x.title)}</b><span class="v">${E(x.type)} · ${E(x.venue)}</span></div><span class="id">${E(x.isbn || "")}</span></li>`).join("")}</ul>`, "Chapter IV · Research & insights", "tight"));
 
 };
 const secAwards = () => {
@@ -3994,9 +3997,10 @@ window.buildDeck = (opts = { mode: "overview" }) => {
   markId("ch-awards", secAwards); secSkills(); markId("ch-contact", secContact);
   document.getElementById("deck").innerHTML = S.join("");
   fitPass();
-  return S.length;
+  return document.getElementById("deck").querySelectorAll(".sl").length;
 };
-window.buildDeck({ mode: "overview" });
+// Không dựng sẵn khi tải trang (để trang mở nhanh); nếu người xem bấm Ctrl+P mà chưa chọn bản nào thì dựng bản Overview
+addEventListener("beforeprint", () => { if (!document.querySelector("#deck .sl")) window.buildDeck({ mode: "overview" }); });
 
 }
 </script>
