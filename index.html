@@ -584,6 +584,7 @@ const DATA = {
         { src: "ds-ev-email-tet.jpg", caption: "Email banner: Year of the Horse 2026", category: "Events & banners" },
         { src: "ds-vid-anniversary.jpg", caption: "Video: company anniversary event", category: "Video" },
         { src: "ds-vid-company.jpg", caption: "Video: company introduction for a client event", category: "Video" },
+        { src: "ds-web-xhs.jpg", tall: true, caption: "Freelance: long-form data story layout on the Xiaohongshu travel trend in Vietnam", category: "Web layout" },
         { src: "ds-web-navigos.jpg", caption: "Navigos Search website: I contributed ideas and the brief for the new layout; the web team designed and built it", category: "Web layout" }
       ],
       infographic: true,
@@ -968,6 +969,8 @@ img[src*="writing-"]{object-position:50% 0}
 .lb-img{max-width:100%;display:grid;place-items:center}
 .lb-img img{max-width:min(1100px,100%);max-height:78vh;object-fit:contain;border-radius:10px}
 .lb-vid{width:min(1000px,86vw);aspect-ratio:16/9}.lb-vid iframe{width:100%;height:100%;border:0;border-radius:10px;background:#000}
+.lb-tall{width:min(820px,88vw);max-height:78vh;overflow-y:auto;overscroll-behavior:contain;border-radius:10px;-webkit-overflow-scrolling:touch}
+.lb-img .lb-tall img{width:100%;max-width:100%;max-height:none;display:block;border-radius:0}
 .lb-img .ph{width:min(720px,80vw);aspect-ratio:16/9;background:rgba(255,255,255,.08);border-radius:12px;color:#cfd8e6}
 .lb-fig figcaption{color:#fff;font-size:15px;text-align:center;max-width:60ch}
 .lb-fig figcaption a{color:#BFD6F7;margin-left:10px}
@@ -2826,7 +2829,7 @@ document.addEventListener("error", e => {
   const u = el.getAttribute("src") || "";
   if (/-t\.jpg$/.test(u) && !el.dataset.fb) { el.dataset.fb = 1; el.src = u.replace(/-t\.jpg$/, ".jpg"); }
 }, true);
-const THUMBS = new Set(["ds-ev-brochure.jpg", "ds-pr-leaflet.jpg", "ds-vid-anniversary.jpg", "ds-vid-company.jpg", "design-report.jpg", "design-social.jpg", "design-tet.jpg", "ds-deck-company.jpg", "ds-deck-fbnc.jpg", "ds-deck-ibiz.jpg", "ds-deck-logistics.jpg", "ds-deck-proposal.jpg", "ds-deck-sneaker.jpg", "ds-deck-strategy.jpg", "ds-deck-vpbank.jpg", "ds-deck-webinar.jpg", "ds-ev-20th.jpg", "ds-ev-appreciation.jpg", "ds-ev-disc.jpg", "ds-ev-email-ce.jpg", "ds-ev-email-feedback.jpg", "ds-ev-email-holiday.jpg", "ds-ev-email-tet.jpg", "ds-ev-taitra.jpg", "ds-pr-coffee.jpg", "ds-pr-envelope.jpg", "ds-pr-flyer.jpg", "ds-pr-ny25.jpg", "ds-pr-tet26.jpg", "ds-pr-xmas25.jpg", "ds-pr-xmas26-letter.jpg", "ds-pr-xmas26.jpg", "ds-rep-1h2024.jpg", "ds-rep-tg-cover.jpg", "ds-rep-tg-pages.jpg", "ds-rep-tg25.jpg", "ds-so-4day.jpg", "ds-so-candidate.jpg", "ds-so-chess.jpg", "ds-so-fdi.jpg", "ds-so-fobo.jpg", "ds-so-green.jpg", "ds-so-halloween.jpg", "ds-so-office.jpg", "ds-so-tg.jpg", "ds-web-navigos.jpg", "ev-loyalty.jpg", "ev-webinar.jpg", "ev-workshop.jpg", "portrait2.jpg", "social-facebook.jpg", "social-linkedin.jpg", "social-plan.jpg", "tg-1h2024.jpg", "tg-2023.jpg", "tg-2025.jpg", "tg-cover.jpg", "tg-press.jpg", "tg-spread.jpg", "weekend.jpg", "writing-entertainment.jpg", "writing-seo.jpg"]);
+const THUMBS = new Set(["ds-web-xhs.jpg", "ds-ev-brochure.jpg", "ds-pr-leaflet.jpg", "ds-vid-anniversary.jpg", "ds-vid-company.jpg", "design-report.jpg", "design-social.jpg", "design-tet.jpg", "ds-deck-company.jpg", "ds-deck-fbnc.jpg", "ds-deck-ibiz.jpg", "ds-deck-logistics.jpg", "ds-deck-proposal.jpg", "ds-deck-sneaker.jpg", "ds-deck-strategy.jpg", "ds-deck-vpbank.jpg", "ds-deck-webinar.jpg", "ds-ev-20th.jpg", "ds-ev-appreciation.jpg", "ds-ev-disc.jpg", "ds-ev-email-ce.jpg", "ds-ev-email-feedback.jpg", "ds-ev-email-holiday.jpg", "ds-ev-email-tet.jpg", "ds-ev-taitra.jpg", "ds-pr-coffee.jpg", "ds-pr-envelope.jpg", "ds-pr-flyer.jpg", "ds-pr-ny25.jpg", "ds-pr-tet26.jpg", "ds-pr-xmas25.jpg", "ds-pr-xmas26-letter.jpg", "ds-pr-xmas26.jpg", "ds-rep-1h2024.jpg", "ds-rep-tg-cover.jpg", "ds-rep-tg-pages.jpg", "ds-rep-tg25.jpg", "ds-so-4day.jpg", "ds-so-candidate.jpg", "ds-so-chess.jpg", "ds-so-fdi.jpg", "ds-so-fobo.jpg", "ds-so-green.jpg", "ds-so-halloween.jpg", "ds-so-office.jpg", "ds-so-tg.jpg", "ds-web-navigos.jpg", "ev-loyalty.jpg", "ev-webinar.jpg", "ev-workshop.jpg", "portrait2.jpg", "social-facebook.jpg", "social-linkedin.jpg", "social-plan.jpg", "tg-1h2024.jpg", "tg-2023.jpg", "tg-2025.jpg", "tg-cover.jpg", "tg-press.jpg", "tg-spread.jpg", "weekend.jpg", "writing-entertainment.jpg", "writing-seo.jpg"]);
 const tsrc = src => THUMBS.has(src) ? src.replace(/\.jpg$/, "-t.jpg") : src;
 const thumbImg = (src, alt) => src ? `<img src="${esc(tsrc(src))}" alt="${esc(alt || "")}" loading="lazy" decoding="async">` : `<span>Photo slot</span>`;
 // Bộ lọc: các nút data-f, các mục data-cat
@@ -2904,7 +2907,7 @@ const evidence = p => {
     }).join("")}</ul></div></div></section>`;
   }
   if (p.designs) {
-    const cats = p.designs.map(d => d.category), k = lbReg("des-" + p.slug, p.designs.map(d => ({ src: d.src, caption: d.caption })));
+    const cats = p.designs.map(d => d.category), k = lbReg("des-" + p.slug, p.designs.map(d => ({ src: d.src, caption: d.caption, tall: d.tall })));
     h += `<section class="d-sec wide rv fltwrap"><h3>Design gallery</h3><div>${filterBar([...new Set(cats)], cats)}<div class="grid-ev">${p.designs.map((d, i) => `<button class="thumb" data-cat="${esc(d.category)}" data-lb="${k}" data-i="${i}"><span class="pimg">${thumbImg(d.src, d.caption)}</span><span class="badge">${esc(d.category)}</span><span class="cap">${rich(d.caption)}</span></button>`).join("")}</div></div></section>`;
   }
   if (p.gallery && !p.posts && !p.events && !p.designs && !p.articles) h += gallery(p.gallery);
@@ -3601,7 +3604,7 @@ const lb = $("#lb"); let lbItems = [], lbI = 0, lbPrevFocus = null, lbLocked = f
 const lbShow = () => {
   const it = lbItems[lbI] || {};
   $("#lb-img").innerHTML = it.video ? `<div class="lb-vid"><iframe src="https://www.youtube-nocookie.com/embed/${ytId(it.video)}?autoplay=1&rel=0" title="${esc(it.caption || "Video")}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`
-    : it.src ? `<img src="${esc(it.src)}" alt="${esc(it.caption || "")}">` : `<div class="ph">Photo slot · add the image file in DATA</div>`;
+    : it.src && it.tall ? `<div class="lb-tall"><img src="${esc(it.src)}" alt="${esc(it.caption || "")}"></div>` : it.src ? `<img src="${esc(it.src)}" alt="${esc(it.caption || "")}">` : `<div class="ph">Photo slot · add the image file in DATA</div>`;
   $("#lb-cap").innerHTML = `${rich(it.caption || "")}${it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">View original ↗</a>` : ""}${it.video ? `<a href="${esc(it.video)}" target="_blank" rel="noopener">Open on YouTube ↗</a>` : ""}`;
   $("#lb-n").textContent = `${lbI + 1} / ${lbItems.length}`;
   $("#lb-prev").hidden = $("#lb-next").hidden = lbItems.length < 2;
